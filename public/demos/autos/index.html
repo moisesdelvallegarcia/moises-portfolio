@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Seminuevos Morelia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#e63946; --rojo-osc:#c22f3b; --negro:#14161a; --texto:#2b2f36; --gris:#6b7280;
+  --borde:#e5e7eb; --fondo:#f4f5f7; --tarjeta:#fff; --verde:#25d366; --aviso:#fff6d6; --aviso-t:#6b5200;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.45}
+h1,h2,h3{font-family:Archivo,sans-serif;color:var(--negro);margin:0}
+a{color:inherit}
+.demo{background:var(--aviso);color:var(--aviso-t);font-size:.85rem;padding:8px 16px;text-align:center}
+header{background:var(--negro);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-family:Archivo,sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:.5px}
+.logo span{color:var(--rojo)}
+header nav{margin-left:auto;display:flex;gap:6px}
+header nav a{text-decoration:none;font-size:.9rem;padding:8px 10px;border-radius:8px}
+header nav a:hover{background:rgba(255,255,255,.1)}
+.hero{background:linear-gradient(135deg,#14161a 0%,#2a2f3a 100%);color:#fff;padding:36px 16px 44px}
+.hero .in{max-width:1100px;margin:0 auto}
+.hero h1{color:#fff;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--rojo)}
+.hero p{opacity:.8;max-width:560px;margin:12px 0 20px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px;font-size:.85rem}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--rojo);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:var(--rojo-osc)}
+.btn.wa{background:var(--verde);color:#08351a}
+.btn.sec{background:transparent;border:1.5px solid var(--borde);color:var(--negro)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.filtros{background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:14px;display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin-top:-30px;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+@media(min-width:800px){.filtros{grid-template-columns:2fr 1fr 1fr 1fr 1fr}}
+.filtros .full{grid-column:1/-1}
+@media(min-width:800px){.filtros .full{grid-column:auto}}
+label{display:block;font-size:.75rem;font-weight:700;color:var(--gris);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+input,select{font:inherit;width:100%;padding:10px;border:1px solid var(--borde);border-radius:8px;background:#fff;color:var(--negro)}
+input:focus,select:focus{outline:2px solid var(--rojo);border-color:var(--rojo)}
+.barra{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px;gap:10px;flex-wrap:wrap}
+.barra h2{font-size:1.3rem}
+.barra small{color:var(--gris)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:950px){.grid{grid-template-columns:repeat(3,1fr)}}
+.auto{background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.auto:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.foto{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative}
+.foto svg{width:78%;height:auto}
+.etq{position:absolute;top:10px;left:10px;background:var(--negro);color:#fff;font-size:.72rem;font-weight:700;padding:4px 8px;border-radius:6px}
+.etq.rebaja{background:var(--rojo)}
+.cuerpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cuerpo h3{font-size:1.08rem}
+.datos{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem;color:var(--gris)}
+.datos span{background:var(--fondo);padding:3px 8px;border-radius:6px}
+.precio{font-family:Archivo,sans-serif;font-weight:800;font-size:1.35rem;color:var(--negro);margin-top:auto}
+.precio s{font-size:.85rem;color:var(--gris);font-weight:600;margin-left:6px}
+.mes{font-size:.8rem;color:var(--gris)}
+.vacio{text-align:center;color:var(--gris);padding:40px 0;grid-column:1/-1}
+section.bloque{background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:18px;margin-top:22px}
+section.bloque h2{font-size:1.25rem;margin-bottom:4px}
+section.bloque p.sub{color:var(--gris);margin:0 0 14px;font-size:.92rem}
+.dos{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.tres{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:700px){.tres{grid-template-columns:repeat(3,1fr)}}
+.ventaja{display:flex;gap:10px;align-items:flex-start}
+.ventaja b{display:block;color:var(--negro)}
+.ventaja .ico{font-size:1.5rem}
+footer{text-align:center;color:var(--gris);font-size:.85rem;padding:30px 16px 90px}
+.flotante{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none;font-size:1.6rem}
+dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 32px);max-height:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg-foto{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative}
+.dlg-foto svg{width:75%}
+.cerrar{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.dlg-cuerpo{padding:16px;display:grid;gap:12px}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.9rem}
+.ficha div{background:var(--fondo);border-radius:8px;padding:8px 10px}
+.ficha small{display:block;color:var(--gris);font-size:.72rem;text-transform:uppercase}
+.calc{border:1px dashed var(--borde);border-radius:12px;padding:12px;display:grid;gap:10px}
+.calc .res{font-family:Archivo,sans-serif;font-size:1.3rem;font-weight:800;color:var(--negro)}
+input[type=range]{padding:0;accent-color:var(--rojo)}
+.nota{font-size:.75rem;color:var(--gris)}
+</style>
+</head>
+<body>
+<div class="demo">Demo de ejemplo · autos, precios y fotos de muestra</div>
+<header>
+  <div class="logo">SEMINUEVOS <span>MORELIA</span></div>
+  <nav>
+    <a href="#inventario">Autos</a>
+    <a href="#financiamiento">Crédito</a>
+    <a href="#vende">Vende el tuyo</a>
+  </nav>
+</header>
+
+<div class="hero"><div class="in">
+  <h1>Tu próximo auto, <em>revisado y con papeles en regla</em></h1>
+  <p>Seminuevos con factura, revisión mecánica y opciones de crédito. Agenda tu prueba de manejo por WhatsApp.</p>
+  <div class="pills"><span class="pill">✔ Factura original</span><span class="pill">✔ Revisión de 120 puntos</span><span class="pill">✔ Recibimos tu auto a cuenta</span></div>
+</div></div>
+
+<main>
+  <div class="filtros" role="search">
+    <div class="full"><label for="q">Buscar</label><input id="q" type="search" placeholder="Marca o modelo, ej. Jetta"></div>
+    <div><label for="tipo">Tipo</label><select id="tipo"><option value="">Todos</option><option>Sedán</option><option>SUV</option><option>Hatchback</option><option>Pickup</option></select></div>
+    <div><label for="max">Precio máx.</label><select id="max"><option value="">Cualquiera</option><option value="200000">$200,000</option><option value="300000">$300,000</option><option value="400000">$400,000</option><option value="600000">$600,000</option></select></div>
+    <div><label for="trans">Transmisión</label><select id="trans"><option value="">Todas</option><option>Automática</option><option>Estándar</option></select></div>
+    <div><label for="orden">Ordenar</label><select id="orden"><option value="rec">Recientes</option><option value="pa">Precio ↑</option><option value="pd">Precio ↓</option><option value="km">Menos km</option></select></div>
+  </div>
+
+  <div class="barra" id="inventario"><h2>Inventario</h2><small id="cuenta"></small></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="bloque" id="financiamiento">
+    <h2>¿Cuánto pagarías al mes?</h2>
+    <p class="sub">Calcula tu mensualidad aproximada. Toca cualquier auto para calcular con su precio.</p>
+    <div class="calc" id="calcGeneral"></div>
+  </section>
+
+  <section class="bloque" id="vende">
+    <h2>Vende o deja tu auto a cuenta</h2>
+    <p class="sub">Mándanos los datos y te damos una oferta el mismo día.</p>
+    <form id="formVende" class="tres">
+      <div><label for="vMarca">Marca y modelo</label><input id="vMarca" required placeholder="Ej. Nissan Versa"></div>
+      <div><label for="vAnio">Año</label><input id="vAnio" type="number" min="1990" max="2027" required placeholder="2019"></div>
+      <div><label for="vKm">Kilometraje</label><input id="vKm" type="number" min="0" required placeholder="65000"></div>
+      <div style="grid-column:1/-1"><button class="btn wa" type="submit">Enviar por WhatsApp</button></div>
+    </form>
+  </section>
+
+  <section class="bloque">
+    <div class="tres">
+      <div class="ventaja"><span class="ico">🛠️</span><div><b>Revisión mecánica</b>Motor, frenos, suspensión y eléctrico antes de publicarlo.</div></div>
+      <div class="ventaja"><span class="ico">📄</span><div><b>Papeles en regla</b>Factura, tenencias y verificación al corriente.</div></div>
+      <div class="ventaja"><span class="ico">🤝</span><div><b>Trato directo</b>Sin intermediarios. Te atiende el dueño.</div></div>
+    </div>
+  </section>
+</main>
+
+<footer>Seminuevos Morelia · Morelia, Michoacán<br>Demo hecho por <a href="https://moisesdelvalle.com">moisesdelvalle.com</a></footer>
+<a class="flotante" id="waFlot" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<dialog id="dlg"><div id="dlgIn"></div></dialog>
+
+<script>
+// ===== Configuración: cambiar por los datos reales del cliente =====
+const WHATSAPP = '';          // 10 dígitos, ej. '4431234567'. Vacío = el usuario elige el contacto.
+const TASA_ANUAL = 14.9;      // % anual de ejemplo
+const AUTOS = [
+  {id:1, marca:'Volkswagen', modelo:'Jetta Comfortline', anio:2021, km:42000, precio:349900, antes:369900, tipo:'Sedán', trans:'Automática', motor:'1.4 L turbo', color:'#c7ccd4', combustible:'Gasolina', duenos:1},
+  {id:2, marca:'Nissan', modelo:'Versa Advance', anio:2022, km:31000, precio:279900, tipo:'Sedán', trans:'Estándar', motor:'1.6 L', color:'#e63946', combustible:'Gasolina', duenos:1},
+  {id:3, marca:'Mazda', modelo:'CX-5 i Grand Touring', anio:2020, km:58000, precio:439900, tipo:'SUV', trans:'Automática', motor:'2.5 L', color:'#7a1e2c', combustible:'Gasolina', duenos:2},
+  {id:4, marca:'Toyota', modelo:'Hilux Doble Cabina', anio:2019, km:89000, precio:459000, tipo:'Pickup', trans:'Estándar', motor:'2.7 L', color:'#f1f1f1', combustible:'Gasolina', duenos:1},
+  {id:5, marca:'Chevrolet', modelo:'Aveo LT', anio:2020, km:61000, precio:189900, antes:204900, tipo:'Sedán', trans:'Automática', motor:'1.5 L', color:'#2b2f36', combustible:'Gasolina', duenos:2},
+  {id:6, marca:'Kia', modelo:'Rio Hatchback EX', anio:2023, km:18000, precio:309900, tipo:'Hatchback', trans:'Automática', motor:'1.6 L', color:'#3a6ea5', combustible:'Gasolina', duenos:1},
+  {id:7, marca:'Honda', modelo:'CR-V Touring', anio:2019, km:74000, precio:419900, tipo:'SUV', trans:'Automática', motor:'1.5 L turbo', color:'#8c939d', combustible:'Gasolina', duenos:1},
+  {id:8, marca:'Volkswagen', modelo:'Vento Starline', anio:2018, km:96000, precio:169900, tipo:'Sedán', trans:'Estándar', motor:'1.6 L', color:'#f1f1f1', combustible:'Gasolina', duenos:2},
+  {id:9, marca:'Ford', modelo:'Ranger XLT', anio:2021, km:52000, precio:529900, tipo:'Pickup', trans:'Automática', motor:'2.5 L', color:'#1f4e79', combustible:'Gasolina', duenos:1},
+];
+// ====================================================================
+
+const $ = id => document.getElementById(id);
+const peso = n => '$' + Math.round(n).toLocaleString('es-MX');
+const kmFmt = n => n.toLocaleString('es-MX') + ' km';
+
+function waLink(texto){
+  const num = WHATSAPP.replace(/\D/g,'');
+  const pref = num.length === 10 ? '52' + num : num;
+  return 'https://wa.me/' + pref + '?text=' + encodeURIComponent(texto);
+}
+
+// Silueta lateral simple según el tipo de carrocería.
+function dibujo(a){
+  const c = a.color, oscuro = '#1d2026';
+  const cuerpos = {
+    'Sedán':    'M20 78 L40 60 L80 56 L110 36 L190 34 L222 56 L268 62 L282 78 L282 92 L20 92 Z',
+    'Hatchback':'M20 78 L40 60 L78 56 L108 34 L200 32 L250 58 L278 64 L282 92 L20 92 Z',
+    'SUV':      'M18 80 L30 54 L74 50 L100 26 L214 24 L250 50 L278 56 L284 92 L18 92 Z',
+    'Pickup':   'M16 80 L26 56 L70 52 L96 28 L158 26 L170 52 L286 52 L288 92 L16 92 Z'
+  };
+  const vidrio = {
+    'Sedán':'M88 56 L114 40 L148 39 L148 56 Z M154 56 L154 39 L186 39 L210 56 Z',
+    'Hatchback':'M86 56 L112 38 L150 37 L150 56 Z M156 56 L156 37 L196 37 L232 58 Z',
+    'SUV':'M80 50 L104 30 L152 29 L152 50 Z M158 50 L158 29 L210 29 L240 50 Z',
+    'Pickup':'M76 52 L100 32 L150 31 L156 52 Z'
+  };
+  const fondo = 'linear-gradient(180deg,#eef0f3 0%,#dfe3e8 100%)';
+  return {fondo, svg:`<svg viewBox="0 0 300 120" aria-hidden="true">
+    <ellipse cx="150" cy="104" rx="135" ry="8" fill="rgba(0,0,0,.12)"/>
+    <path d="${cuerpos[a.tipo]}" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>
+    <path d="${vidrio[a.tipo]}" fill="#9fb4c7" opacity=".9"/>
+    <circle cx="74" cy="92" r="15" fill="${oscuro}"/><circle cx="74" cy="92" r="6" fill="#9aa1ab"/>
+    <circle cx="230" cy="92" r="15" fill="${oscuro}"/><circle cx="230" cy="92" r="6" fill="#9aa1ab"/>
+    <rect x="270" y="66" width="10" height="5" rx="2" fill="#ffd166"/>
+  </svg>`};
+}
+
+function mensualidad(precio, engancheP, meses){
+  const financiado = precio * (1 - engancheP/100);
+  const r = TASA_ANUAL/100/12;
+  return financiado * r / (1 - Math.pow(1+r, -meses));
+}
+
+function filtrados(){
+  const q = $('q').value.trim().toLowerCase();
+  const tipo = $('tipo').value, max = Number($('max').value) || Infinity, trans = $('trans').value;
+  let l = AUTOS.filter(a =>
+    (!q || (a.marca+' '+a.modelo).toLowerCase().includes(q)) &&
+    (!tipo || a.tipo === tipo) && a.precio <= max && (!trans || a.trans === trans));
+  const o = $('orden').value;
+  if (o === 'pa') l.sort((a,b)=>a.precio-b.precio);
+  if (o === 'pd') l.sort((a,b)=>b.precio-a.precio);
+  if (o === 'km') l.sort((a,b)=>a.km-b.km);
+  return l;
+}
+
+function pintar(){
+  const l = filtrados();
+  $('cuenta').textContent = l.length + (l.length === 1 ? ' auto' : ' autos');
+  $('grid').innerHTML = l.length ? l.map(a => {
+    const d = dibujo(a);
+    return `<article class="auto" tabindex="0" data-id="${a.id}">
+      <div class="foto" style="background:${d.fondo}">${d.svg}
+        ${a.antes ? '<span class="etq rebaja">Rebajado</span>' : (a.km < 30000 ? '<span class="etq">Pocos km</span>' : '')}</div>
+      <div class="cuerpo">
+        <h3>${a.marca} ${a.modelo}</h3>
+        <div class="datos"><span>${a.anio}</span><span>${kmFmt(a.km)}</span><span>${a.trans}</span></div>
+        <div class="precio">${peso(a.precio)}${a.antes ? `<s>${peso(a.antes)}</s>` : ''}</div>
+        <div class="mes">Desde ${peso(mensualidad(a.precio,20,48))}/mes*</div>
+      </div></article>`;
+  }).join('') : '<p class="vacio">No hay autos con esos filtros. Escríbenos y te conseguimos uno.</p>';
+}
+
+function calcHTML(precio, idp){
+  return `<div class="dos">
+      <div><label for="${idp}p">Precio del auto</label><input id="${idp}p" type="number" min="50000" step="1000" value="${precio}"></div>
+      <div><label for="${idp}m">Plazo</label><select id="${idp}m">${[12,24,36,48,60].map(m=>`<option ${m===48?'selected':''} value="${m}">${m} meses</option>`).join('')}</select></div>
+    </div>
+    <div><label for="${idp}e">Enganche: <span id="${idp}ev">20%</span></label><input id="${idp}e" type="range" min="10" max="60" step="5" value="20"></div>
+    <div>Mensualidad aproximada: <span class="res" id="${idp}r"></span></div>
+    <div class="nota">*Tasa de ejemplo ${TASA_ANUAL}% anual. Sujeto a aprobación de crédito.</div>`;
+}
+function calcActivar(idp){
+  const act = () => {
+    const p = Number($(idp+'p').value)||0, e = Number($(idp+'e').value), m = Number($(idp+'m').value);
+    $(idp+'ev').textContent = e + '% (' + peso(p*e/100) + ')';
+    $(idp+'r').textContent = peso(mensualidad(p,e,m));
+  };
+  [idp+'p',idp+'e',idp+'m'].forEach(i => $(i).addEventListener('input', act));
+  act();
+}
+
+function abrir(id){
+  const a = AUTOS.find(x => x.id === id); if (!a) return;
+  const d = dibujo(a);
+  const msg = `Hola, me interesa el ${a.marca} ${a.modelo} ${a.anio} de ${peso(a.precio)}. ¿Sigue disponible?`;
+  $('dlgIn').innerHTML = `
+    <div class="dlg-foto" style="background:${d.fondo}">${d.svg}<button class="cerrar" aria-label="Cerrar" id="cerrar">✕</button></div>
+    <div class="dlg-cuerpo">
+      <div><h2>${a.marca} ${a.modelo}</h2><div class="precio">${peso(a.precio)}${a.antes?`<s>${peso(a.antes)}</s>`:''}</div></div>
+      <div class="ficha">
+        <div><small>Año</small>${a.anio}</div><div><small>Kilometraje</small>${kmFmt(a.km)}</div>
+        <div><small>Transmisión</small>${a.trans}</div><div><small>Motor</small>${a.motor}</div>
+        <div><small>Tipo</small>${a.tipo}</div><div><small>Dueños</small>${a.duenos}</div>
+      </div>
+      <div class="calc">${calcHTML(a.precio,'d')}</div>
+      <a class="btn wa" target="_blank" rel="noopener" href="${waLink(msg)}">💬 Me interesa</a>
+      <a class="btn sec" target="_blank" rel="noopener" href="${waLink(`Hola, quiero agendar una prueba de manejo del ${a.marca} ${a.modelo} ${a.anio}.`)}">Agendar prueba de manejo</a>
+    </div>`;
+  calcActivar('d');
+  $('cerrar').onclick = () => $('dlg').close();
+  $('dlg').showModal();
+}
+
+$('grid').addEventListener('click', e => { const c = e.target.closest('.auto'); if (c) abrir(Number(c.dataset.id)); });
+$('grid').addEventListener('keydown', e => { const c = e.target.closest('.auto'); if (c && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); abrir(Number(c.dataset.id)); } });
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+['q','tipo','max','trans','orden'].forEach(i => $(i).addEventListener('input', pintar));
+
+$('formVende').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = `Hola, quiero vender (o dejar a cuenta) mi auto: ${$('vMarca').value} ${$('vAnio').value}, ${Number($('vKm').value).toLocaleString('es-MX')} km. ¿Cuánto me ofrecen?`;
+  window.open(waLink(t), '_blank', 'noopener');
+});
+
+$('waFlot').href = waLink('Hola, vi su página y quiero información de sus autos.');
+$('calcGeneral').innerHTML = calcHTML(300000,'g');
+calcActivar('g');
+pintar();
+</script>
+</body>
+</html>
