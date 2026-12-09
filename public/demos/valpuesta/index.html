@@ -89,6 +89,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .calc .res{font-family:Archivo,sans-serif;font-size:1.3rem;font-weight:800;color:var(--negro)}
 input[type=range]{padding:0;accent-color:var(--rojo)}
 .nota{font-size:.75rem;color:var(--gris)}
+.vendedor{border:1px dashed var(--borde);border-radius:12px;padding:10px 12px;background:var(--fondo)}
+.vendedor summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--negro)}
+.vend-in{display:grid;gap:10px;margin-top:10px}
+.vend-in textarea{font:inherit;font-size:.85rem;width:100%;padding:10px;border:1px solid var(--borde);border-radius:8px;resize:vertical;background:#fff;color:var(--negro)}
 </style>
 </head>
 <body>
@@ -275,15 +279,74 @@ function abrir(id){
       <div class="calc">${calcHTML(a.precio,'d')}</div>
       <a class="btn wa" target="_blank" rel="noopener" href="${waLink(msg)}">💬 Me interesa</a>
       <a class="btn sec" target="_blank" rel="noopener" href="${waLink(`Hola, quiero agendar una prueba de manejo del ${a.marca} ${a.modelo} ${a.anio}.`)}">Agendar prueba de manejo</a>
+      <details class="vendedor">
+        <summary>Para el vendedor: publicar en Marketplace</summary>
+        <div class="vend-in">
+          <p class="nota">Copia el texto y pégalo en la descripción de tu publicación. Ya lleva el enlace a esta ficha.</p>
+          <textarea id="mpTexto" rows="11" readonly>${textoMarketplace(a)}</textarea>
+          <div class="dos">
+            <button class="btn" type="button" id="mpCopiar">📋 Copiar texto</button>
+            <button class="btn sec" type="button" id="mpEnlace">🔗 Copiar enlace</button>
+          </div>
+          <p class="nota" id="mpAviso" aria-live="polite"></p>
+        </div>
+      </details>
     </div>`;
   calcActivar('d');
   $('cerrar').onclick = () => $('dlg').close();
-  $('dlg').showModal();
+  $('mpCopiar').onclick = () => copiar($('mpTexto').value, 'Texto copiado. Pégalo en Marketplace.', $('mpTexto'));
+  $('mpEnlace').onclick = () => copiar(enlaceAuto(a), 'Enlace copiado.');
+  try { history.replaceState(null, '', '#' + slug(a)); } catch (e) {}
+  if (!$('dlg').open) $('dlg').showModal();
+}
+
+// ===== Enlace propio por auto (#volkswagen-jetta-comfortline-2021) =====
+function slug(a){
+  return (a.marca + ' ' + a.modelo + ' ' + a.anio).toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+function enlaceAuto(a){ return location.origin + location.pathname + '#' + slug(a); }
+function abrirDesdeEnlace(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const a = h && AUTOS.find(x => slug(x) === h);
+  if (a) abrir(a.id);
+}
+
+// ===== Texto listo para Facebook Marketplace =====
+function textoMarketplace(a){
+  const tel = WHATSAPP.replace(/\D/g,'').replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
+  return [
+    `${a.marca} ${a.modelo} ${a.anio}`,
+    `${peso(a.precio)}${a.antes ? ` (antes ${peso(a.antes)})` : ''}`,
+    '',
+    `• ${kmFmt(a.km)}`,
+    `• ${a.trans} · ${a.motor} · ${a.combustible}`,
+    `• ${a.duenos === 1 ? 'Un solo dueño' : a.duenos + ' dueños'} · Factura original`,
+    '• Revisión mecánica de 120 puntos',
+    '',
+    'Recibimos tu auto a cuenta y hay crédito.',
+    `Más fotos y calcula tu mensualidad: ${enlaceAuto(a)}`,
+    tel ? `WhatsApp ${tel}` : '',
+    'Autos Valpuesta · Morelia'
+  ].filter((l, i, arr) => l !== '' || arr[i-1] !== '').join('\n');
+}
+
+function copiar(texto, ok, campo){
+  const aviso = m => { const el = $('mpAviso'); if (el) el.textContent = m; };
+  const respaldo = () => {
+    if (campo) { campo.focus(); campo.select(); aviso('Selecciona y copia el texto manualmente.'); }
+    else aviso(texto);
+  };
+  try {
+    navigator.clipboard.writeText(texto).then(() => aviso(ok), respaldo);
+  } catch (e) { respaldo(); }
 }
 
 $('grid').addEventListener('click', e => { const c = e.target.closest('.auto'); if (c) abrir(Number(c.dataset.id)); });
 $('grid').addEventListener('keydown', e => { const c = e.target.closest('.auto'); if (c && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); abrir(Number(c.dataset.id)); } });
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+$('dlg').addEventListener('close', () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} });
+window.addEventListener('hashchange', abrirDesdeEnlace);
 ['q','tipo','max','trans','orden'].forEach(i => $(i).addEventListener('input', pintar));
 
 $('formVende').addEventListener('submit', e => {
@@ -296,6 +359,7 @@ $('waFlot').href = waLink('Hola, vi su página y quiero información de sus auto
 $('calcGeneral').innerHTML = calcHTML(300000,'g');
 calcActivar('g');
 pintar();
+abrirDesdeEnlace();
 </script>
 </body>
 </html>
