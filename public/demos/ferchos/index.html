@@ -174,7 +174,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
     </div>
     <div class="tabs" id="tabs"></div>
     <div class="grid" id="grid"></div>
-    <p class="nota-precios">Precios de ejemplo para la demo.</p>
+    <p class="nota-precios">Todos los tacos a $15. Precios en pesos.</p>
   </div>
 </section>
 
@@ -233,15 +233,15 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <script>
 // Número de WhatsApp de Fercho (10 dígitos). Vacío = WhatsApp deja elegir el contacto.
 const WHATSAPP = '';
-// Precios de ejemplo; cambiar por los reales.
+// Precios de la lona del camioncito (9-dic).
 const MENU = [
-  {id:'bistec', cat:'Tacos', emo:'🥩', nombre:'Bistec', desc:'Res a la plancha, picadito, con cebolla y cilantro.', precio:22, badge:''},
-  {id:'pastor', cat:'Tacos', emo:'🔥', nombre:'Pastor', desc:'Del trompo, con su piña. El favorito de la casa.', precio:20, badge:'FAVORITO', opc:['Con piña','Sin piña']},
-  {id:'chorizo', cat:'Tacos', emo:'🌶️', nombre:'Chorizo', desc:'Chorizo dorado, jugosito y con sabor.', precio:20, badge:''},
-  {id:'tripa', cat:'Tacos', emo:'😋', nombre:'Tripa', desc:'Doradita o suave, como te guste.', precio:25, badge:'', opc:['Dorada','Suave']},
-  {id:'volcan', cat:'Volcanes', emo:'🌋', nombre:'Volcán', desc:'Tostada con queso gratinado y la carne que quieras encima.', precio:35, badge:'', opc:['Bistec','Pastor','Chorizo']},
-  {id:'quesadilla', cat:'Quesadillas', emo:'🧀', nombre:'Quesadilla', desc:'Tortilla grande con mucho queso y tu carne favorita.', precio:45, badge:'', opc:['Bistec','Pastor','Chorizo','Sola']},
-  {id:'agua', cat:'Bebidas', emo:'🥤', nombre:'Agua de sabor', desc:'Fresca, del día. Pregunta por los sabores.', precio:25, badge:'', opc:['Chica','Grande']},
+  {id:'bistec', cat:'Tacos', emo:'🥩', nombre:'Bistec', desc:'Res a la plancha, picadito, con cebolla y cilantro.', precio:15, badge:''},
+  {id:'pastor', cat:'Tacos', emo:'🔥', nombre:'Pastor', desc:'Del trompo, con su piña. El favorito de la casa.', precio:15, badge:'FAVORITO', opc:['Con piña','Sin piña']},
+  {id:'chorizo', cat:'Tacos', emo:'🌶️', nombre:'Chorizo', desc:'Chorizo dorado, jugosito y con sabor.', precio:15, badge:''},
+  {id:'tripa', cat:'Tacos', emo:'😋', nombre:'Tripa', desc:'Doradita o suave, como te guste.', precio:15, badge:'', opc:['Dorada','Suave']},
+  {id:'volcan', cat:'Volcanes', emo:'🌋', nombre:'Volcán', desc:'Tostada con queso gratinado y la carne que quieras encima.', precio:20, badge:'', opc:['Bistec','Pastor','Chorizo']},
+  {id:'quesadilla', cat:'Quesadillas', emo:'🧀', nombre:'Quesadilla', desc:'Tortilla grande con mucho queso y tu carne favorita.', precio:30, badge:'', opc:['Bistec','Pastor','Chorizo','Sola']},
+  {id:'agua', cat:'Bebidas', emo:'🥤', nombre:'Agua de sabor', desc:'Fresca, del día. Pregunta por los sabores.', precio:15, badge:''},
 ];
 const HORARIO = [ // 0=domingo
   ['Domingo','6:00 pm – 12:00 am',18,24],['Lunes','Descanso',null,null],['Martes','7:00 pm – 12:00 am',19,24],
