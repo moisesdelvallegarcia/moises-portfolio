@@ -318,7 +318,7 @@ $('form').addEventListener('submit', e=>{
   let t = `Hola Fercho's, quiero hacer un pedido 🌮\n\n` + l.map(x=>`• ${x.cant} ${x.nom}: ${fmt(x.sub)}`).join('\n') + `\n\nTotal: ${fmt(tot)}\n${modo}\nA nombre de: ${$('nombre').value.trim()}`;
   if ($('hora').value) t += `\nPaso a las: ${$('hora').value}`;
   if ($('notas').value.trim()) t += `\nNotas: ${$('notas').value.trim()}`;
-  window.open(`https://wa.me/${WHATSAPP?'52'+WHATSAPP:''}?text=${encodeURIComponent(t)}`, '_blank');
+  location.href = `https://wa.me/52${WHATSAPP}?text=${encodeURIComponent(t)}`;
   $('dlg').close();
 });
 
