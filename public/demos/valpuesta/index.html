@@ -288,7 +288,7 @@ function calcActivar(idp){
 function abrir(id){
   const a = AUTOS.find(x => x.id === id); if (!a) return;
   const d = dibujo(a);
-  const msg = `Hola, me interesa el ${a.marca} ${a.modelo} ${a.color.toLowerCase()}${a.precio ? ' de ' + peso(a.precio) : ''}. ¿Sigue disponible y en cuánto está?`;
+  const msg = `Hola, vi este auto en su página. Me interesa el ${a.marca} ${a.modelo} ${a.color.toLowerCase()}${a.precio ? ' de ' + peso(a.precio) : ''}. ¿Sigue disponible y en cuánto está?`;
   $('dlgIn').innerHTML = `
     <div class="dlg-foto" style="background:${d.fondo}">${a.foto ? `<img src="${a.foto}" alt="${a.marca} ${a.modelo}" loading="lazy">` : d.svg}<button class="cerrar" aria-label="Cerrar" id="cerrar">✕</button></div>
     <div class="dlg-cuerpo">
@@ -303,7 +303,7 @@ function abrir(id){
       <p class="nota">Características de fábrica de esta versión. Confirma el equipo exacto con nosotros.</p>
       ${a.precio ? `<div class="calc">${calcHTML(a.precio,'d')}</div>` : ''}
       <a class="btn wa" target="_blank" rel="noopener" href="${waLink(msg)}">💬 Me interesa</a>
-      <a class="btn sec" target="_blank" rel="noopener" href="${waLink(`Hola, quiero agendar una prueba de manejo del ${a.marca} ${a.modelo} ${a.color.toLowerCase()}.`)}">Agendar prueba de manejo</a>
+      <a class="btn sec" target="_blank" rel="noopener" href="${waLink(`Hola, vi este auto en su página. Quiero agendar una prueba de manejo del ${a.marca} ${a.modelo} ${a.color.toLowerCase()}.`)}">Agendar prueba de manejo</a>
       <details class="vendedor">
         <summary>Para el vendedor: publicar en Marketplace</summary>
         <div class="vend-in">
@@ -377,11 +377,11 @@ window.addEventListener('hashchange', abrirDesdeEnlace);
 
 $('formVende').addEventListener('submit', e => {
   e.preventDefault();
-  const t = `Hola, quiero vender (o dejar a cuenta) mi auto: ${$('vMarca').value} ${$('vAnio').value}, ${Number($('vKm').value).toLocaleString('es-MX')} km. ¿Cuánto me ofrecen?`;
+  const t = `Hola, vi su página. Quiero vender (o dejar a cuenta) mi auto: ${$('vMarca').value} ${$('vAnio').value}, ${Number($('vKm').value).toLocaleString('es-MX')} km. ¿Cuánto me ofrecen?`;
   window.open(waLink(t), '_blank', 'noopener');
 });
 
-$('waFlot').href = waLink('Hola, vi su página y quiero información de sus autos.');
+$('waFlot').href = waLink('Hola, vi su página. Quiero información de sus autos.');
 $('calcGeneral').innerHTML = calcHTML(300000,'g');
 calcActivar('g');
 pintar();
