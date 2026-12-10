@@ -246,7 +246,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 // WhatsApp de Fercho (10 dígitos).
 const WHATSAPP = '4431006860';
 // Precios de la lona del camioncito (9-dic).
-const CARNES = ['Bistec','Pastor','Chorizo','Tripa'];
+const CARNES = ['Bistec','Pastor','Chorizo','Tripa dorada','Tripa suave'];
 const MENU = [
   {id:'taco', cat:'Tacos', emo:'🌮', nombre:'Taco', desc:'Escoge una carne, o varias para tu campechano.', precio:15, badge:"S'TAN RICOS", carnes:true, min:1, def:['Pastor']},
   {id:'volcan', cat:'Volcanes', emo:'🌋', nombre:'Volcán', desc:'Tostada con queso gratinado y la carne que quieras encima.', precio:20, badge:'', carnes:true, min:1, def:['Bistec']},
@@ -265,12 +265,11 @@ let cat = 'Todo';
 $('franja').innerHTML = Array(2).fill(['Bistec','Pastor','Chorizo','Tripa','Campechanos','Volcanes','Quesadillas','Agua de sabor',"S'tan ricos 🚚"].map(t=>`<span>${t}</span>`).join('<span>★</span>')).join('<span>★</span>');
 
 function carnesDe(m){ return [...document.querySelectorAll(`input[name="ca-${m.id}"]:checked`)].map(x=>x.value); }
-function tripaDe(m){ const s=document.querySelector(`input[name="tr-${m.id}"]:checked`); return s?s.value:'Dorada'; }
-function clave(m){ if(!m.carnes) return m.id+'||'; const c=carnesDe(m); return m.id+'|'+c.join('+')+'|'+(c.includes('Tripa')?tripaDe(m):''); }
+function clave(m){ if(!m.carnes) return m.id+'||'; const c=carnesDe(m); return m.id+'|'+c.join('+'); }
 function cantDe(m){ return Object.entries(pedido).filter(([k])=>k.startsWith(m.id+'|')).reduce((s,[,v])=>s+v,0); }
-function nombreDe(m,carnes,tripa){
+function nombreDe(m,carnes){
   if(!m.carnes) return {nom:m.nombre, combo:false};
-  const lst = carnes.map(c=>c==='Tripa'&&tripa?`tripa ${tripa.toLowerCase()}`:c.toLowerCase());
+  const lst = carnes.map(c=>c.toLowerCase());
   if(!carnes.length) return {nom:`${m.nombre} sola`, combo:false};
   if(carnes.length===1) return {nom:`${m.nombre} de ${lst[0]}`, combo:false};
   return {nom:`${m.nombre} campechano (${lst.join(' + ')})`, combo:true};
@@ -287,7 +286,6 @@ function pintaMenu(){
       <h3>${m.cat==='Tacos'?'Tacos':m.nombre}</h3>
       <p>${m.desc}</p>
       ${m.carnes?`<div class="opc">${CARNES.map(c=>`<label><input type="checkbox" name="ca-${m.id}" value="${c}" ${m.def.includes(c)?'checked':''}>${c}</label>`).join('')}</div>
-      <div class="opc tripa" id="tr-${m.id}" hidden><small>Tripa:</small>${['Dorada','Suave'].map((o,i)=>`<label><input type="radio" name="tr-${m.id}" value="${o}" ${i?'':'checked'}>${o}</label>`).join('')}</div>
       <div class="sel" id="sel-${m.id}"></div>`:''}
       <div class="pie">
         <div class="precio">${fmt(m.precio)} <small>c/u</small></div>
@@ -302,15 +300,15 @@ function pintaMenu(){
 }
 function actualizaSel(m){
   const s=$('sel-'+m.id); if(!s) return;
-  const c=carnesDe(m); $('tr-'+m.id).hidden = !c.includes('Tripa');
-  const n=nombreDe(m,c,c.includes('Tripa')?tripaDe(m):'');
+  const c=carnesDe(m);
+  const n=nombreDe(m,c);
   s.className = 'sel'+(n.combo?' combo':'');
   s.textContent = c.length<m.min ? 'Escoge al menos una carne' : (n.combo?'🔀 ':'')+n.nom;
 }
 function lineas(){
   return Object.entries(pedido).filter(([,v])=>v>0).map(([k,v])=>{
-    const [id,cs,tr] = k.split('|'); const m = MENU.find(x=>x.id===id);
-    const n = nombreDe(m, cs?cs.split('+'):[], tr);
+    const [id,cs] = k.split('|'); const m = MENU.find(x=>x.id===id);
+    const n = nombreDe(m, cs?cs.split('+'):[]);
     return {nom:n.nom, combo:n.combo, cant:v, sub:v*m.precio};
   });
 }
