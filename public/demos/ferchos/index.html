@@ -195,7 +195,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
       <img src="camioncito.jpg" alt="El camioncito de Fercho's">
       <div>
         <h2>Búscanos en el camioncito</h2>
-        <p>Dirección pendiente: aquí va la ubicación y el botón de Google Maps.</p>
+        <p style="font-size:18px;font-weight:800">📍 Av. Gertrudis Sánchez #1812, Morelia</p><p style="margin:4px 0 12px">De miércoles a domingo, de 7 a 11 de la noche.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-am" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avenida+Gertrudis+S%C3%A1nchez+1812+Morelia+Michoac%C3%A1n">Cómo llegar</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/524431006860">WhatsApp</a></div>
         <div class="horario" id="horario"></div>
       </div>
     </div>
@@ -204,7 +204,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 
 <footer>
   <p><b class="lil" style="font-size:18px;color:#fff">Fercho's Taquería</b> · Los del camioncito</p>
-  <p style="margin-top:6px">Página de muestra hecha por <a href="https://moisesdelvalle.com">Moisés del Valle</a></p>
+  <p>Av. Gertrudis Sánchez #1812, Morelia · WhatsApp <a href="https://wa.me/524431006860">443 100 6860</a></p><p style="margin-top:6px">Página de muestra hecha por <a href="https://moisesdelvalle.com">Moisés del Valle</a></p>
 </footer>
 
 <div class="carro" id="carro">
@@ -231,8 +231,8 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 </dialog>
 
 <script>
-// Número de WhatsApp de Fercho (10 dígitos). Vacío = WhatsApp deja elegir el contacto.
-const WHATSAPP = '';
+// WhatsApp de Fercho (10 dígitos).
+const WHATSAPP = '4431006860';
 // Precios de la lona del camioncito (9-dic).
 const MENU = [
   {id:'bistec', cat:'Tacos', emo:'🥩', nombre:'Bistec', desc:'Res a la plancha, picadito, con cebolla y cilantro.', precio:15, badge:''},
@@ -244,8 +244,8 @@ const MENU = [
   {id:'agua', cat:'Bebidas', emo:'🥤', nombre:'Agua de sabor', desc:'Fresca, del día. Pregunta por los sabores.', precio:15, badge:''},
 ];
 const HORARIO = [ // 0=domingo
-  ['Domingo','6:00 pm – 12:00 am',18,24],['Lunes','Descanso',null,null],['Martes','7:00 pm – 12:00 am',19,24],
-  ['Miércoles','7:00 pm – 12:00 am',19,24],['Jueves','7:00 pm – 12:00 am',19,24],['Viernes','7:00 pm – 1:00 am',19,25],['Sábado','6:00 pm – 1:00 am',18,25]];
+  ['Domingo','7:00 – 11:00 pm',19,23],['Lunes','Descanso',null,null],['Martes','Descanso',null,null],
+  ['Miércoles','7:00 – 11:00 pm',19,23],['Jueves','7:00 – 11:00 pm',19,23],['Viernes','7:00 – 11:00 pm',19,23],['Sábado','7:00 – 11:00 pm',19,23]];
 
 const $ = id => document.getElementById(id);
 const fmt = n => '$' + n.toLocaleString('es-MX');
