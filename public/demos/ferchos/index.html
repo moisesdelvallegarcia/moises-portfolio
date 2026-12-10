@@ -85,6 +85,16 @@ section{padding:56px 0}
 .opc{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .opc label{font-size:12px;font-weight:800;background:rgba(255,255,255,.08);border-radius:999px;padding:4px 10px;cursor:pointer}
 .opc input{accent-color:var(--amarillo);margin-right:4px}
+.item .tripa small{font-weight:800;color:var(--gris);align-self:center;margin-right:2px}
+.sel{font-size:13px;font-weight:800;color:var(--verde);min-height:18px}
+.sel.combo{color:var(--amarillo)}
+.sel.aviso{color:#ff8a7a;animation:sacude .4s 2}
+.confirma.aviso{animation:sacude .4s 2;border-color:var(--rojo)}
+@keyframes sacude{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.linea-combo{color:#b06a00}
+.confirma{background:#fff4d1;border:2px solid var(--amarillo);border-radius:14px;padding:12px;margin-bottom:14px;font-size:14px}
+.confirma label{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:900;cursor:pointer}
+.confirma input{width:20px;height:20px;accent-color:var(--rojo)}
 .nota-precios{margin-top:16px;font-size:13px;color:var(--gris);opacity:.8}
 
 /* como pedir */
@@ -174,7 +184,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
     </div>
     <div class="tabs" id="tabs"></div>
     <div class="grid" id="grid"></div>
-    <p class="nota-precios">Todos los tacos a $15. Precios en pesos.</p>
+    <p class="nota-precios">Todos los tacos a $15. Marca varias carnes para tu campechano. Precios en pesos.</p>
   </div>
 </section>
 
@@ -216,6 +226,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
   <form class="dlg" method="dialog" id="form">
     <h2>Tu pedido</h2>
     <div class="lista" id="lista"></div>
+    <div class="confirma" id="confirma" hidden><p id="confirmaTxt"></p><label><input type="checkbox" id="okCombo"> Sí, los quiero combinados</label></div>
     <div class="seg">
       <label><input type="radio" name="modo" value="Para llevar" checked> 🛍️ Para llevar</label>
       <label><input type="radio" name="modo" value="Para comer aquí"> 🍽️ Aquí</label>
@@ -234,13 +245,11 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 // WhatsApp de Fercho (10 dígitos).
 const WHATSAPP = '4431006860';
 // Precios de la lona del camioncito (9-dic).
+const CARNES = ['Bistec','Pastor','Chorizo','Tripa'];
 const MENU = [
-  {id:'bistec', cat:'Tacos', emo:'🥩', nombre:'Bistec', desc:'Res a la plancha, picadito, con cebolla y cilantro.', precio:15, badge:''},
-  {id:'pastor', cat:'Tacos', emo:'🔥', nombre:'Pastor', desc:'Del trompo, bien sazonado. El favorito de la casa.', precio:15, badge:'FAVORITO'},
-  {id:'chorizo', cat:'Tacos', emo:'🌶️', nombre:'Chorizo', desc:'Chorizo dorado, jugosito y con sabor.', precio:15, badge:''},
-  {id:'tripa', cat:'Tacos', emo:'😋', nombre:'Tripa', desc:'Doradita o suave, como te guste.', precio:15, badge:'', opc:['Dorada','Suave']},
-  {id:'volcan', cat:'Volcanes', emo:'🌋', nombre:'Volcán', desc:'Tostada con queso gratinado y la carne que quieras encima.', precio:20, badge:'', opc:['Bistec','Pastor','Chorizo','Tripa']},
-  {id:'quesadilla', cat:'Quesadillas', emo:'🧀', nombre:'Quesadilla', desc:'Tortilla grande con mucho queso y tu carne favorita.', precio:30, badge:'', opc:['Bistec','Pastor','Chorizo','Tripa','Sola']},
+  {id:'taco', cat:'Tacos', emo:'🌮', nombre:'Taco', desc:'Escoge una carne, o varias para tu campechano.', precio:15, badge:"S'TAN RICOS", carnes:true, min:1, def:['Pastor']},
+  {id:'volcan', cat:'Volcanes', emo:'🌋', nombre:'Volcán', desc:'Tostada con queso gratinado y la carne que quieras encima.', precio:20, badge:'', carnes:true, min:1, def:['Bistec']},
+  {id:'quesadilla', cat:'Quesadillas', emo:'🧀', nombre:'Quesadilla', desc:'Mucho queso y tu carne favorita. Sin carne = sola.', precio:30, badge:'', carnes:true, min:0, def:[]},
   {id:'agua', cat:'Bebidas', emo:'🥤', nombre:'Agua de sabor', desc:'Fresca, del día. Pregunta por los sabores.', precio:15, badge:''},
 ];
 const HORARIO = [ // 0=domingo
@@ -249,27 +258,36 @@ const HORARIO = [ // 0=domingo
 
 const $ = id => document.getElementById(id);
 const fmt = n => '$' + n.toLocaleString('es-MX');
-const pedido = {}; // clave "id|opcion" -> cantidad
+const pedido = {}; // clave "id|carne+carne|tripa" -> cantidad
 let cat = 'Todo';
 
-$('franja').innerHTML = Array(2).fill(['Bistec','Pastor','Chorizo','Tripa','Volcanes','Quesadillas','Agua de sabor',"S'tan ricos 🚚"].map(t=>`<span>${t}</span>`).join('<span>★</span>')).join('<span>★</span>');
+$('franja').innerHTML = Array(2).fill(['Bistec','Pastor','Chorizo','Tripa','Campechanos','Volcanes','Quesadillas','Agua de sabor',"S'tan ricos 🚚"].map(t=>`<span>${t}</span>`).join('<span>★</span>')).join('<span>★</span>');
 
-function opcionDe(m){ const s = document.querySelector(`input[name="op-${m.id}"]:checked`); return s ? s.value : ''; }
-function clave(m){ return m.id + '|' + opcionDe(m); }
+function carnesDe(m){ return [...document.querySelectorAll(`input[name="ca-${m.id}"]:checked`)].map(x=>x.value); }
+function tripaDe(m){ const s=document.querySelector(`input[name="tr-${m.id}"]:checked`); return s?s.value:'Dorada'; }
+function clave(m){ if(!m.carnes) return m.id+'||'; const c=carnesDe(m); return m.id+'|'+c.join('+')+'|'+(c.includes('Tripa')?tripaDe(m):''); }
 function cantDe(m){ return Object.entries(pedido).filter(([k])=>k.startsWith(m.id+'|')).reduce((s,[,v])=>s+v,0); }
-
+function nombreDe(m,carnes,tripa){
+  if(!m.carnes) return {nom:m.nombre, combo:false};
+  const lst = carnes.map(c=>c==='Tripa'&&tripa?`tripa ${tripa.toLowerCase()}`:c.toLowerCase());
+  if(!carnes.length) return {nom:`${m.nombre} sola`, combo:false};
+  if(carnes.length===1) return {nom:`${m.nombre} de ${lst[0]}`, combo:false};
+  return {nom:`${m.nombre} campechano (${lst.join(' + ')})`, combo:true};
+}
 function pintaTabs(){
   const cats = ['Todo', ...new Set(MENU.map(m=>m.cat))];
   $('tabs').innerHTML = cats.map(c=>`<button class="tab ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
 }
 function pintaMenu(){
   $('grid').innerHTML = MENU.filter(m=>cat==='Todo'||m.cat===cat).map(m=>`
-    <article class="item">
+    <article class="item" data-item="${m.id}">
       ${m.badge?`<span class="badge">${m.badge}</span>`:''}
       <div class="emo">${m.emo}</div>
-      <h3>${m.cat==='Tacos'?'Taco de '+m.nombre.toLowerCase():m.nombre}</h3>
+      <h3>${m.cat==='Tacos'?'Tacos':m.nombre}</h3>
       <p>${m.desc}</p>
-      ${m.opc?`<div class="opc">${m.opc.map((o,i)=>`<label><input type="radio" name="op-${m.id}" value="${o}" ${i?'':'checked'}>${o}</label>`).join('')}</div>`:''}
+      ${m.carnes?`<div class="opc">${CARNES.map(c=>`<label><input type="checkbox" name="ca-${m.id}" value="${c}" ${m.def.includes(c)?'checked':''}>${c}</label>`).join('')}</div>
+      <div class="opc tripa" id="tr-${m.id}" hidden><small>Tripa:</small>${['Dorada','Suave'].map((o,i)=>`<label><input type="radio" name="tr-${m.id}" value="${o}" ${i?'':'checked'}>${o}</label>`).join('')}</div>
+      <div class="sel" id="sel-${m.id}"></div>`:''}
       <div class="pie">
         <div class="precio">${fmt(m.precio)} <small>c/u</small></div>
         <div class="cant">
@@ -279,12 +297,20 @@ function pintaMenu(){
         </div>
       </div>
     </article>`).join('');
+  MENU.filter(m=>m.carnes).forEach(actualizaSel);
+}
+function actualizaSel(m){
+  const s=$('sel-'+m.id); if(!s) return;
+  const c=carnesDe(m); $('tr-'+m.id).hidden = !c.includes('Tripa');
+  const n=nombreDe(m,c,c.includes('Tripa')?tripaDe(m):'');
+  s.className = 'sel'+(n.combo?' combo':'');
+  s.textContent = c.length<m.min ? 'Escoge al menos una carne' : (n.combo?'🔀 ':'')+n.nom;
 }
 function lineas(){
   return Object.entries(pedido).filter(([,v])=>v>0).map(([k,v])=>{
-    const [id,op] = k.split('|'); const m = MENU.find(x=>x.id===id);
-    const nom = (m.cat==='Tacos'?'Taco de '+m.nombre.toLowerCase():m.nombre) + (op?` (${op.toLowerCase()})`:'');
-    return {nom, cant:v, sub:v*m.precio};
+    const [id,cs,tr] = k.split('|'); const m = MENU.find(x=>x.id===id);
+    const n = nombreDe(m, cs?cs.split('+'):[], tr);
+    return {nom:n.nom, combo:n.combo, cant:v, sub:v*m.precio};
   });
 }
 function pintaCarro(){
@@ -295,9 +321,11 @@ function pintaCarro(){
   MENU.forEach(m=>{ const o=$('c-'+m.id); if(o) o.textContent = cantDe(m); });
 }
 $('tabs').addEventListener('click', e=>{ const b=e.target.closest('.tab'); if(!b) return; cat=b.dataset.c; pintaTabs(); pintaMenu(); });
+$('grid').addEventListener('change', e=>{ const it=e.target.closest('[data-item]'); const m=it&&MENU.find(x=>x.id===it.dataset.item); if(m&&m.carnes) actualizaSel(m); });
 $('grid').addEventListener('click', e=>{
   const b = e.target.closest('button[data-id]'); if(!b) return;
   const m = MENU.find(x=>x.id===b.dataset.id); const d = +b.dataset.d;
+  if (d>0 && m.carnes && carnesDe(m).length<m.min) { const s=$('sel-'+m.id); s.classList.add('aviso'); setTimeout(()=>s.classList.remove('aviso'),900); return; }
   let k = clave(m);
   if (d<0 && !(pedido[k]>0)) { k = Object.keys(pedido).find(x=>x.startsWith(m.id+'|') && pedido[x]>0); if(!k) return; }
   pedido[k] = Math.max(0,(pedido[k]||0)+d); if(!pedido[k]) delete pedido[k];
@@ -306,16 +334,22 @@ $('grid').addEventListener('click', e=>{
 
 $('verPedido').addEventListener('click', ()=>{
   const l = lineas(); const tot = l.reduce((s,x)=>s+x.sub,0);
-  $('lista').innerHTML = l.map(x=>`<div><span>${x.cant} × ${x.nom}</span><span>${fmt(x.sub)}</span></div>`).join('') + `<div class="tot"><span>Total</span><span>${fmt(tot)}</span></div>`;
+  $('lista').innerHTML = l.map(x=>`<div class="${x.combo?'linea-combo':''}"><span>${x.cant} × ${x.nom}</span><span>${fmt(x.sub)}</span></div>`).join('') + `<div class="tot"><span>Total</span><span>${fmt(tot)}</span></div>`;
+  const combos = l.filter(x=>x.combo);
+  $('confirma').hidden = !combos.length;
+  $('confirma').classList.remove('aviso');
+  $('okCombo').checked = false;
+  $('confirmaTxt').innerHTML = `Pediste ${combos.length===1?'uno combinado':'combinados'}: <b>${combos.map(x=>x.nom).join(', ')}</b>. Si fue sin querer, dale "Seguir pidiendo" y quítalo.`;
   $('dlg').showModal();
 });
 $('form').addEventListener('submit', e=>{
   if (e.submitter && e.submitter.value!=='ok') return;
   e.preventDefault();
+  if (!$('confirma').hidden && !$('okCombo').checked) { $('confirma').classList.remove('aviso'); void $('confirma').offsetWidth; $('confirma').classList.add('aviso'); $('confirma').scrollIntoView({block:'center'}); return; }
   if (!$('nombre').value.trim()) { $('nombre').focus(); return; }
   const l = lineas(); const tot = l.reduce((s,x)=>s+x.sub,0);
   const modo = document.querySelector('input[name="modo"]:checked').value;
-  let t = `Hola Fercho's, quiero hacer un pedido 🌮\n\n` + l.map(x=>`• ${x.cant} ${x.nom}: ${fmt(x.sub)}`).join('\n') + `\n\nTotal: ${fmt(tot)}\n${modo}\nA nombre de: ${$('nombre').value.trim()}`;
+  let t = `Hola Fercho's, quiero hacer un pedido 🌮\n\n` + l.map(x=>`• ${x.cant} ${x.nom}: ${fmt(x.sub)}${x.combo?' (sí, combinado)':''}`).join('\n') + `\n\nTotal: ${fmt(tot)}\n${modo}\nA nombre de: ${$('nombre').value.trim()}`;
   if ($('hora').value) t += `\nPaso a las: ${$('hora').value}`;
   if ($('notas').value.trim()) t += `\nNotas: ${$('notas').value.trim()}`;
   location.href = `https://wa.me/52${WHATSAPP}?text=${encodeURIComponent(t)}`;
