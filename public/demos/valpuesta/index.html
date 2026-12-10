@@ -65,6 +65,7 @@ input:focus,select:focus{outline:2px solid var(--rojo);border-color:var(--rojo)}
 .datos{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem;color:var(--gris)}
 .datos span{background:var(--fondo);padding:3px 8px;border-radius:6px}
 .precio{font-family:Archivo,sans-serif;font-weight:800;font-size:1.35rem;color:var(--negro);margin-top:auto}
+.equipo{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
 .precio s{font-size:.85rem;color:var(--gris);font-weight:600;margin-left:6px}
 .mes{font-size:.8rem;color:var(--gris)}
 .vacio{text-align:center;color:var(--gris);padding:40px 0;grid-column:1/-1}
@@ -99,7 +100,7 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
 </style>
 </head>
 <body>
-<div class="demo">Demo de ejemplo · autos, precios y fotos de muestra</div>
+<div class="demo">Página de muestra · año, kilometraje y precio de cada auto por confirmar</div>
 <header>
   <img src="logo.png" alt="" width="40" height="40" style="border-radius:50%"><div class="logo">AUTOS <span>VALPUESTA</span></div>
   <nav>
@@ -120,7 +121,7 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
 <main>
   <div class="filtros" role="search">
     <div class="full"><label for="q">Buscar</label><input id="q" type="search" placeholder="Marca o modelo, ej. Jetta"></div>
-    <div><label for="tipo">Tipo</label><select id="tipo"><option value="">Todos</option><option>Sedán</option><option>SUV</option><option>Hatchback</option><option>Pickup</option></select></div>
+    <div><label for="tipo">Tipo</label><select id="tipo"><option value="">Todos</option><option>SUV</option><option>Sedán</option><option>Minivan</option></select></div>
     <div><label for="max">Precio máx.</label><select id="max"><option value="">Cualquiera</option><option value="200000">$200,000</option><option value="300000">$300,000</option><option value="400000">$400,000</option><option value="600000">$600,000</option></select></div>
     <div><label for="trans">Transmisión</label><select id="trans"><option value="">Todas</option><option>Automática</option><option>Estándar</option></select></div>
     <div><label for="orden">Ordenar</label><select id="orden"><option value="rec">Recientes</option><option value="pa">Precio ↑</option><option value="pd">Precio ↓</option><option value="km">Menos km</option></select></div>
@@ -155,7 +156,7 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
   </section>
 </main>
 
-<footer><b>Autos Valpuesta</b> · Compra y venta de autos<br>Calle General Francisco José Múgica, 58048 Morelia, Mich. · <a href="https://maps.google.com/?q=Autos+Valpuesta+Morelia" target="_blank" rel="noopener">Cómo llegar</a><br>WhatsApp 443 393 6453<br><small>Fotos de muestra: Wikimedia Commons (Ghostofakina, EurovisionNim, Bull-Doser, Sabung.hamster, Vauxford, Ank Kumar, Just a Man), licencias CC BY / CC BY-SA.</small><br>Demo hecho por <a href="https://moisesdelvalle.com">moisesdelvalle.com</a></footer>
+<footer><b>Autos Valpuesta</b> · Compra y venta de autos<br>Calle General Francisco José Múgica, 58048 Morelia, Mich. · <a href="https://maps.google.com/?q=Autos+Valpuesta+Morelia" target="_blank" rel="noopener">Cómo llegar</a><br>WhatsApp 443 393 6453<br>Demo hecho por <a href="https://moisesdelvalle.com">moisesdelvalle.com</a></footer>
 <a class="flotante" id="waFlot" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
 <dialog id="dlg"><div id="dlgIn"></div></dialog>
@@ -164,22 +165,37 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
 // ===== Configuración: cambiar por los datos reales del cliente =====
 const WHATSAPP = '4433936453';        // 10 dígitos, ej. '4431234567'. Vacío = el usuario elige el contacto.
 const TASA_ANUAL = 14.9;      // % anual de ejemplo
+// Inventario real (estado de WhatsApp de Chris, 10-dic-2026). Año, km y precio por confirmar con él:
+// "gen" es la generación que se reconoce en la foto; las características son las de fábrica de esa versión.
 const AUTOS = [
-  {id:1, foto:'autos/jetta.jpg', marca:'Volkswagen', modelo:'Jetta Comfortline', anio:2021, km:42000, precio:349900, antes:369900, tipo:'Sedán', trans:'Automática', motor:'1.4 L turbo', color:'#c7ccd4', combustible:'Gasolina', duenos:1},
-  {id:2, foto:'autos/versa.jpg', marca:'Nissan', modelo:'Versa Advance', anio:2022, km:31000, precio:279900, tipo:'Sedán', trans:'Estándar', motor:'1.6 L', color:'#e63946', combustible:'Gasolina', duenos:1},
-  {id:3, foto:'autos/cx5.jpg', marca:'Mazda', modelo:'CX-5 i Grand Touring', anio:2020, km:58000, precio:439900, tipo:'SUV', trans:'Automática', motor:'2.5 L', color:'#7a1e2c', combustible:'Gasolina', duenos:2},
-  {id:4, foto:'autos/hilux.jpg', marca:'Toyota', modelo:'Hilux Doble Cabina', anio:2017, km:89000, precio:459000, tipo:'Pickup', trans:'Estándar', motor:'2.7 L', color:'#f1f1f1', combustible:'Gasolina', duenos:1},
-  {id:5, foto:'autos/aveo.jpg', marca:'Chevrolet', modelo:'Aveo LT', anio:2020, km:61000, precio:189900, antes:204900, tipo:'Sedán', trans:'Automática', motor:'1.5 L', color:'#2b2f36', combustible:'Gasolina', duenos:2},
-  {id:6, foto:'autos/rio.jpg', marca:'Kia', modelo:'Rio Hatchback EX', anio:2023, km:18000, precio:309900, tipo:'Hatchback', trans:'Automática', motor:'1.6 L', color:'#3a6ea5', combustible:'Gasolina', duenos:1},
-  {id:7, foto:'autos/crv.jpg', marca:'Honda', modelo:'CR-V Touring', anio:2019, km:74000, precio:419900, tipo:'SUV', trans:'Automática', motor:'1.5 L turbo', color:'#8c939d', combustible:'Gasolina', duenos:1},
-  {id:8, foto:'autos/vento.jpg', marca:'Volkswagen', modelo:'Vento Starline', anio:2018, km:96000, precio:169900, tipo:'Sedán', trans:'Estándar', motor:'1.6 L', color:'#f1f1f1', combustible:'Gasolina', duenos:2},
-  {id:9, foto:'autos/ranger.jpg', marca:'Ford', modelo:'Ranger XLT', anio:2021, km:52000, precio:529900, tipo:'Pickup', trans:'Automática', motor:'2.5 L', color:'#1f4e79', combustible:'Gasolina', duenos:1},
+  {id:1, foto:'autos/journey.jpg', marca:'Dodge', modelo:'Journey R/T', gen:'2012–2019', tipo:'SUV', trans:'Automática', motor:'V6 3.6 L, 283 hp', pasajeros:7, color:'Plata', equipo:['3 filas de asientos','Rines de 19" y frenos con calipers rojos','Pantalla Uconnect','Aire acondicionado de 3 zonas']},
+  {id:2, foto:'autos/grand-cherokee.jpg', marca:'Jeep', modelo:'Grand Cherokee Laredo', gen:'2017–2021', tipo:'SUV', trans:'Automática', motor:'V6 3.6 L, 290 hp', pasajeros:5, color:'Blanco', equipo:['Transmisión de 8 velocidades','Pantalla Uconnect con Apple CarPlay / Android Auto','Cámara de reversa','Barras de techo']},
+  {id:3, foto:'autos/sportage.jpg', marca:'Kia', modelo:'Sportage', gen:'2017–2021', tipo:'SUV', trans:'Automática', motor:'2.0 L, 155 hp', pasajeros:5, color:'Gris azulado', equipo:['Transmisión de 6 velocidades','Pantalla con Apple CarPlay / Android Auto','Cámara de reversa','Control de crucero']},
+  {id:4, foto:'autos/xtrail.jpg', marca:'Nissan', modelo:'X-Trail', gen:'2015–2017', tipo:'SUV', trans:'Automática', motor:'2.5 L, 169 hp', pasajeros:5, color:'Negro', equipo:['Transmisión CVT','Encendido con botón','Cámara de reversa','Hasta 7 pasajeros según versión']},
+  {id:5, foto:'autos/cx9.jpg', marca:'Mazda', modelo:'CX-9', gen:'2016–2023', tipo:'SUV', trans:'Automática', motor:'2.5 L turbo, 227 hp', pasajeros:7, color:'Azul marino', equipo:['3 filas de asientos','Pantalla Mazda Connect','Faros LED','Control de crucero']},
+  {id:6, foto:'autos/jetta-trendline.jpg', marca:'Volkswagen', modelo:'Jetta', gen:'2015–2018', tipo:'Sedán', trans:'Por confirmar', motor:'2.0 L o 2.5 L según versión', pasajeros:5, color:'Café', equipo:['Cajuela de 510 litros','Aire acondicionado','Bluetooth','Rines de aluminio']},
+  {id:7, foto:'autos/jetta-gli.jpg', marca:'Volkswagen', modelo:'Jetta GLI', gen:'2012–2014', tipo:'Sedán', trans:'Por confirmar', motor:'2.0 L turbo, 200 hp', pasajeros:5, color:'Rojo', equipo:['Versión deportiva GLI','Rines de 18"','Asientos deportivos','Frenos de disco en las 4 ruedas']},
+  {id:8, foto:'autos/sorento.jpg', marca:'Kia', modelo:'Sorento', gen:'2016–2020', tipo:'SUV', trans:'Automática', motor:'2.4 L, 185 hp', pasajeros:7, color:'Gris', equipo:['3 filas de asientos','Transmisión de 6 velocidades','Pantalla táctil','Cámara de reversa']},
+  {id:9, foto:'autos/escape-2010.jpg', marca:'Ford', modelo:'Escape XLS', gen:'2008–2012', tipo:'SUV', trans:'Automática', motor:'2.5 L, 171 hp', pasajeros:5, color:'Blanco', equipo:['Transmisión de 6 velocidades','Aire acondicionado','Barras de techo','Económica de mantener']},
+  {id:10, foto:'autos/equinox-2019.jpg', marca:'Chevrolet', modelo:'Equinox', gen:'2018–2021', tipo:'SUV', trans:'Automática', motor:'1.5 L turbo, 170 hp', pasajeros:5, color:'Gris oxford', equipo:['Pantalla con Apple CarPlay / Android Auto','Cámara de reversa','Arranque con botón','Wifi 4G de fábrica']},
+  {id:11, foto:'autos/sentra-sr.jpg', marca:'Nissan', modelo:'Sentra SR', gen:'2016–2019', tipo:'Sedán', trans:'Automática', motor:'1.8 L, 130 hp', pasajeros:5, color:'Gris', equipo:['Versión deportiva SR','Rines oscuros de 17"','Faros LED','Transmisión CVT']},
+  {id:12, foto:'autos/a3.jpg', marca:'Audi', modelo:'A3 Sedán', gen:'2017–2020', tipo:'Sedán', trans:'Automática', motor:'1.4 L turbo, 150 hp', pasajeros:5, color:'Blanco', equipo:['Transmisión S tronic de 7 velocidades','Quemacocos','Faros de xenón / LED','Pantalla retráctil MMI']},
+  {id:13, foto:'autos/escape-2018.jpg', marca:'Ford', modelo:'Escape', gen:'2017–2019', tipo:'SUV', trans:'Automática', motor:'2.5 L, 168 hp', pasajeros:5, color:'Negro', equipo:['Transmisión de 6 velocidades','Pantalla SYNC','Cámara de reversa','Barras de techo']},
+  {id:14, foto:'autos/equinox-2016.jpg', marca:'Chevrolet', modelo:'Equinox', gen:'2016–2017', tipo:'SUV', trans:'Automática', motor:'2.4 L, 182 hp', pasajeros:5, color:'Blanco', equipo:['Transmisión de 6 velocidades','Pantalla MyLink','Cámara de reversa','Asientos traseros deslizables']},
+  {id:15, foto:'autos/escape-titanium.jpg', marca:'Ford', modelo:'Escape Titanium', gen:'2013–2016', tipo:'SUV', trans:'Automática', motor:'2.0 L EcoBoost turbo, 240 hp', pasajeros:5, color:'Rojo', equipo:['Versión tope Titanium','Asientos de piel','Pantalla SYNC','Rines de 18"']},
+  {id:16, foto:'autos/compass.jpg', marca:'Jeep', modelo:'Compass Sport', gen:'2017–2021', tipo:'SUV', trans:'Automática', motor:'2.4 L, 180 hp', pasajeros:5, color:'Azul marino', equipo:['Pantalla Uconnect','Control de crucero','Bluetooth','Rines de aluminio']},
+  {id:17, foto:'autos/tiguan.jpg', marca:'Volkswagen', modelo:'Tiguan', gen:'2018–2021', tipo:'SUV', trans:'Automática', motor:'1.4 L turbo, 150 hp', pasajeros:7, color:'Blanco', equipo:['Hasta 3 filas de asientos (Allspace)','Pantalla con App-Connect','Cámara de reversa','Rines de 18"']},
+  {id:18, foto:'autos/cherokee.jpg', marca:'Jeep', modelo:'Cherokee Latitude', gen:'2019–2021', tipo:'SUV', trans:'Automática', motor:'2.4 L, 180 hp', pasajeros:5, color:'Rojo vino', equipo:['Transmisión de 9 velocidades','Faros LED','Pantalla Uconnect con Apple CarPlay / Android Auto','Cámara de reversa']},
+  {id:19, foto:'autos/odyssey.jpg', marca:'Honda', modelo:'Odyssey Touring', gen:'2014–2017', tipo:'Minivan', trans:'Automática', motor:'V6 3.5 L, 248 hp', pasajeros:8, color:'Blanco', equipo:['Versión tope Touring','Puertas eléctricas y asientos de piel','Pantalla para pasajeros traseros','Quemacocos']},
+  {id:20, foto:'autos/versa.jpg', marca:'Nissan', modelo:'Versa', gen:'2015–2019', tipo:'Sedán', trans:'Por confirmar', motor:'1.6 L, 106 hp', pasajeros:5, color:'Gris', equipo:['Muy rendidor de gasolina','Cajuela amplia de 460 litros','Aire acondicionado','Mantenimiento económico']},
 ];
 // ====================================================================
 
 const $ = id => document.getElementById(id);
 const peso = n => '$' + Math.round(n).toLocaleString('es-MX');
-const kmFmt = n => n.toLocaleString('es-MX') + ' km';
+const kmFmt = n => n == null ? 'Km por confirmar' : n.toLocaleString('es-MX') + ' km';
+const precioTxt = a => a.precio ? peso(a.precio) + (a.antes ? `<s>${peso(a.antes)}</s>` : '') : 'Pregunta el precio';
+const anioTxt = a => a.anio || a.gen;
 
 function waLink(texto){
   const num = WHATSAPP.replace(/\D/g,'');
@@ -224,11 +240,12 @@ function filtrados(){
   const tipo = $('tipo').value, max = Number($('max').value) || Infinity, trans = $('trans').value;
   let l = AUTOS.filter(a =>
     (!q || (a.marca+' '+a.modelo).toLowerCase().includes(q)) &&
-    (!tipo || a.tipo === tipo) && a.precio <= max && (!trans || a.trans === trans));
+    (!tipo || a.tipo === tipo) && (a.precio == null || a.precio <= max) && (!trans || a.trans === trans));
   const o = $('orden').value;
-  if (o === 'pa') l.sort((a,b)=>a.precio-b.precio);
-  if (o === 'pd') l.sort((a,b)=>b.precio-a.precio);
-  if (o === 'km') l.sort((a,b)=>a.km-b.km);
+  const v = (x, inf) => x == null ? inf : x;
+  if (o === 'pa') l.sort((a,b)=>v(a.precio,Infinity)-v(b.precio,Infinity));
+  if (o === 'pd') l.sort((a,b)=>v(b.precio,-Infinity)-v(a.precio,-Infinity));
+  if (o === 'km') l.sort((a,b)=>v(a.km,Infinity)-v(b.km,Infinity));
   return l;
 }
 
@@ -239,12 +256,12 @@ function pintar(){
     const d = dibujo(a);
     return `<article class="auto" tabindex="0" data-id="${a.id}">
       <div class="foto" style="background:${d.fondo}">${a.foto ? `<img src="${a.foto}" alt="${a.marca} ${a.modelo}" loading="lazy">` : d.svg}
-        ${a.antes ? '<span class="etq rebaja">Rebajado</span>' : (a.km < 30000 ? '<span class="etq">Pocos km</span>' : '')}</div>
+        ${a.antes ? '<span class="etq rebaja">Rebajado</span>' : (a.km != null && a.km < 30000 ? '<span class="etq">Pocos km</span>' : '')}</div>
       <div class="cuerpo">
         <h3>${a.marca} ${a.modelo}</h3>
-        <div class="datos"><span>${a.anio}</span><span>${kmFmt(a.km)}</span><span>${a.trans}</span></div>
-        <div class="precio">${peso(a.precio)}${a.antes ? `<s>${peso(a.antes)}</s>` : ''}</div>
-        <div class="mes">Desde ${peso(mensualidad(a.precio,20,48))}/mes*</div>
+        <div class="datos"><span>${anioTxt(a)}</span><span>${a.motor.split(',')[0]}</span><span>${a.pasajeros} pasajeros</span></div>
+        <div class="precio">${precioTxt(a)}</div>
+        <div class="mes">${a.precio ? `Desde ${peso(mensualidad(a.precio,20,48))}/mes*` : 'Hay crédito · pregunta tu mensualidad'}</div>
       </div></article>`;
   }).join('') : '<p class="vacio">No hay autos con esos filtros. Escríbenos y te conseguimos uno.</p>';
 }
@@ -271,19 +288,22 @@ function calcActivar(idp){
 function abrir(id){
   const a = AUTOS.find(x => x.id === id); if (!a) return;
   const d = dibujo(a);
-  const msg = `Hola, me interesa el ${a.marca} ${a.modelo} ${a.anio} de ${peso(a.precio)}. ¿Sigue disponible?`;
+  const msg = `Hola, me interesa el ${a.marca} ${a.modelo} ${a.color.toLowerCase()}${a.precio ? ' de ' + peso(a.precio) : ''}. ¿Sigue disponible y en cuánto está?`;
   $('dlgIn').innerHTML = `
     <div class="dlg-foto" style="background:${d.fondo}">${a.foto ? `<img src="${a.foto}" alt="${a.marca} ${a.modelo}" loading="lazy">` : d.svg}<button class="cerrar" aria-label="Cerrar" id="cerrar">✕</button></div>
     <div class="dlg-cuerpo">
-      <div><h2>${a.marca} ${a.modelo}</h2><div class="precio">${peso(a.precio)}${a.antes?`<s>${peso(a.antes)}</s>`:''}</div></div>
+      <div><h2>${a.marca} ${a.modelo}</h2><div class="precio">${precioTxt(a)}</div></div>
       <div class="ficha">
-        <div><small>Año</small>${a.anio}</div><div><small>Kilometraje</small>${kmFmt(a.km)}</div>
+        <div><small>Año</small>${a.anio || a.gen + ' (por confirmar)'}</div><div><small>Kilometraje</small>${kmFmt(a.km)}</div>
         <div><small>Transmisión</small>${a.trans}</div><div><small>Motor</small>${a.motor}</div>
-        <div><small>Tipo</small>${a.tipo}</div><div><small>Dueños</small>${a.duenos}</div>
+        <div><small>Tipo</small>${a.tipo}</div><div><small>Pasajeros</small>${a.pasajeros}</div>
+        <div><small>Color</small>${a.color}</div>${a.duenos ? `<div><small>Dueños</small>${a.duenos}</div>` : ''}
       </div>
-      <div class="calc">${calcHTML(a.precio,'d')}</div>
+      <ul class="equipo">${a.equipo.map(e => `<li>${e}</li>`).join('')}</ul>
+      <p class="nota">Características de fábrica de esta versión. Confirma el equipo exacto con nosotros.</p>
+      ${a.precio ? `<div class="calc">${calcHTML(a.precio,'d')}</div>` : ''}
       <a class="btn wa" target="_blank" rel="noopener" href="${waLink(msg)}">💬 Me interesa</a>
-      <a class="btn sec" target="_blank" rel="noopener" href="${waLink(`Hola, quiero agendar una prueba de manejo del ${a.marca} ${a.modelo} ${a.anio}.`)}">Agendar prueba de manejo</a>
+      <a class="btn sec" target="_blank" rel="noopener" href="${waLink(`Hola, quiero agendar una prueba de manejo del ${a.marca} ${a.modelo} ${a.color.toLowerCase()}.`)}">Agendar prueba de manejo</a>
       <details class="vendedor">
         <summary>Para el vendedor: publicar en Marketplace</summary>
         <div class="vend-in">
@@ -297,7 +317,7 @@ function abrir(id){
         </div>
       </details>
     </div>`;
-  calcActivar('d');
+  if (a.precio) calcActivar('d');
   $('cerrar').onclick = () => $('dlg').close();
   $('mpCopiar').onclick = () => copiar($('mpTexto').value, 'Texto copiado. Pégalo en Marketplace.', $('mpTexto'));
   $('mpEnlace').onclick = () => copiar(enlaceAuto(a), 'Enlace copiado.');
@@ -307,7 +327,7 @@ function abrir(id){
 
 // ===== Enlace propio por auto (#volkswagen-jetta-comfortline-2021) =====
 function slug(a){
-  return (a.marca + ' ' + a.modelo + ' ' + a.anio).toLowerCase()
+  return (a.marca + ' ' + a.modelo + ' ' + (a.anio || a.color)).toLowerCase()
     .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 function enlaceAuto(a){ return location.origin + location.pathname + '#' + slug(a); }
@@ -321,12 +341,13 @@ function abrirDesdeEnlace(){
 function textoMarketplace(a){
   const tel = WHATSAPP.replace(/\D/g,'').replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
   return [
-    `${a.marca} ${a.modelo} ${a.anio}`,
-    `${peso(a.precio)}${a.antes ? ` (antes ${peso(a.antes)})` : ''}`,
+    `${a.marca} ${a.modelo} ${a.anio || ''}`.trim(),
+    a.precio ? `${peso(a.precio)}${a.antes ? ` (antes ${peso(a.antes)})` : ''}` : '',
     '',
-    `• ${kmFmt(a.km)}`,
-    `• ${a.trans} · ${a.motor} · ${a.combustible}`,
-    `• ${a.duenos === 1 ? 'Un solo dueño' : a.duenos + ' dueños'} · Factura original`,
+    a.km != null ? `• ${kmFmt(a.km)}` : '',
+    `• ${a.trans} · ${a.motor}`,
+    `• ${a.pasajeros} pasajeros · ${a.color}`,
+    ...a.equipo.map(e => `• ${e}`),
     '• Revisión mecánica de 120 puntos',
     '',
     'Recibimos tu auto a cuenta y hay crédito.',
