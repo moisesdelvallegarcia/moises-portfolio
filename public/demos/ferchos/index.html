@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fercho's Taquería</title>
+<link rel="icon" href="logo.jpg">
+<meta name="description" content="Fercho's Taquería, los del camioncito. Tacos de bistec, pastor, chorizo y tripa. Haz tu pedido por WhatsApp.">
+<meta property="og:title" content="Fercho's Taquería · Los del camioncito">
+<meta property="og:description" content="Tacos a $15, volcanes y quesadillas. Arma tu pedido y mándalo por WhatsApp.">
+<meta property="og:image" content="https://moisesdelvalle.com/demos/ferchos/og.jpg">
+<meta property="og:url" content="https://moisesdelvalle.com/ferchos">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#c8261b; --rojo2:#8f1209; --amarillo:#f7c531; --crema:#fff6dc;
+  --negro:#1a0f0c; --carbon:#2a1a15; --verde:#c4e83a; --texto:#fff; --gris:#d9c9b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--negro);color:var(--texto);line-height:1.45;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+h1,h2,h3,.lil{font-family:'Lilita One',sans-serif;font-weight:400;letter-spacing:.5px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(26,15,12,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--rojo)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.marca img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--amarillo)}
+.marca span{font-family:'Lilita One';font-size:22px}
+.marca small{display:block;font-family:'Nunito';font-size:11px;color:var(--amarillo);letter-spacing:2px;margin-top:-4px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font:900 15px 'Nunito';cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn-wa{background:#25d366;color:#fff}
+.btn-am{background:var(--amarillo);color:var(--negro)}
+.btn-lin{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.nav .btn{padding:9px 16px;font-size:14px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(ellipse at 70% 110%,rgba(255,120,20,.55),transparent 60%),
+  radial-gradient(ellipse at 20% 120%,rgba(200,38,27,.6),transparent 55%),
+  linear-gradient(180deg,#22120d,#120806)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:
+  repeating-radial-gradient(circle at 10% 100%,rgba(255,160,40,.12) 0 2px,transparent 3px 14px);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding-top:56px;padding-bottom:64px;position:relative;z-index:1}
+.etq{display:inline-flex;align-items:center;gap:8px;background:rgba(196,232,58,.15);color:var(--verde);border:1px solid rgba(196,232,58,.4);padding:6px 12px;border-radius:999px;font-weight:900;font-size:13px}
+.hero h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:16px 0 8px}
+.hero h1 b{color:var(--amarillo);font-weight:400}
+.hero p.sub{font-size:19px;color:var(--gris);max-width:30ch;margin-bottom:24px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-logo{justify-self:center;width:min(330px,80vw);aspect-ratio:380/410;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(255,90,20,.35),0 0 0 4px var(--amarillo);transform:rotate(2deg)}
+.hero-logo img{width:100%;height:100%;object-fit:cover}
+.estado{margin-top:18px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;color:var(--gris)}
+.dot{width:10px;height:10px;border-radius:50%;background:#888}
+.dot.on{background:#3ddc61;box-shadow:0 0 0 4px rgba(61,220,97,.25)}
+
+/* franja */
+.franja{background:var(--amarillo);color:var(--negro);overflow:hidden;white-space:nowrap;font-family:'Lilita One';font-size:20px;padding:10px 0;border-block:3px solid var(--rojo)}
+.franja div{display:inline-block;animation:corre 28s linear infinite}
+.franja span{margin:0 18px}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.franja div{animation:none}}
+
+/* menu */
+section{padding:56px 0}
+.tit{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.tit h2{font-size:clamp(32px,5vw,44px);color:var(--amarillo)}
+.tit p{color:var(--gris);font-size:15px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:none;background:var(--carbon);color:#fff;border:2px solid transparent;border-radius:999px;padding:8px 16px;font:800 14px 'Nunito';cursor:pointer}
+.tab.on{border-color:var(--amarillo);color:var(--amarillo)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.item{background:linear-gradient(180deg,#33201a,#261712);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;position:relative}
+.item .emo{font-size:34px;line-height:1}
+.item h3{font-size:24px}
+.item p{color:var(--gris);font-size:14px;flex:1}
+.item .pie{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.precio{font-family:'Lilita One';font-size:24px;color:var(--amarillo)}
+.precio small{font-family:'Nunito';font-size:12px;color:var(--gris);font-weight:700}
+.cant{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.35);border-radius:999px;padding:4px}
+.cant button{width:34px;height:34px;border-radius:50%;border:0;font:900 20px 'Nunito';cursor:pointer;background:var(--rojo);color:#fff}
+.cant button.menos{background:#4a2f27}
+.cant output{min-width:26px;text-align:center;font-weight:900;font-size:17px}
+.badge{position:absolute;top:14px;right:14px;background:var(--rojo);color:#fff;font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px;letter-spacing:.5px}
+.opc{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.opc label{font-size:12px;font-weight:800;background:rgba(255,255,255,.08);border-radius:999px;padding:4px 10px;cursor:pointer}
+.opc input{accent-color:var(--amarillo);margin-right:4px}
+.item .tripa small{font-weight:800;color:var(--gris);align-self:center;margin-right:2px}
+.sel{font-size:13px;font-weight:800;color:var(--verde);min-height:18px}
+.sel.combo{color:var(--amarillo)}
+.sel.aviso{color:#ff8a7a;animation:sacude .4s 2}
+.confirma.aviso{animation:sacude .4s 2;border-color:var(--rojo)}
+@keyframes sacude{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.linea-combo{color:#b06a00}
+.confirma{background:#fff4d1;border:2px solid var(--amarillo);border-radius:14px;padding:12px;margin-bottom:14px;font-size:14px}
+.confirma label{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:900;cursor:pointer}
+.confirma input{width:20px;height:20px;accent-color:var(--rojo)}
+.nota-precios{margin-top:16px;font-size:13px;color:var(--gris);opacity:.8}
+
+/* como pedir */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.paso{background:var(--crema);color:var(--negro);border-radius:18px;padding:20px}
+.paso b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--rojo);color:#fff;font-family:'Lilita One';font-size:20px;margin-bottom:8px}
+.paso h3{font-size:22px;margin-bottom:4px}
+
+/* donde */
+.donde{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:var(--rojo);border-radius:24px;padding:28px;background-image:radial-gradient(circle at 90% 120%,rgba(247,197,49,.35),transparent 50%)}
+.donde img{width:120px;border-radius:18px;border:3px solid #fff}
+.donde h2{font-size:34px}
+.horario{margin-top:10px;display:grid;grid-template-columns:auto auto;gap:4px 18px;font-weight:700;width:max-content;max-width:100%}
+.horario .hoy{color:var(--amarillo)}
+
+footer{padding:36px 0 120px;text-align:center;color:var(--gris);font-size:13px}
+footer a{color:var(--amarillo)}
+
+/* carrito flotante */
+.carro{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);transition:transform .3s;z-index:30;width:min(560px,calc(100% - 32px));background:#fff;color:var(--negro);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.5);padding:12px 12px 12px 18px;display:flex;align-items:center;gap:12px}
+.carro.on{transform:translate(-50%,0)}
+.carro .res{flex:1;min-width:0}
+.carro .res b{font-size:17px}
+.carro .res div{font-size:13px;color:#6a5a50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+dialog{margin:auto;border:0;border-radius:22px;padding:0;width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:#fff;color:var(--negro)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dlg{padding:22px}
+.dlg h2{font-size:28px;color:var(--rojo);margin-bottom:12px}
+.lista{border-block:1px dashed #d9c9b8;padding:10px 0;margin-bottom:14px}
+.lista div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-weight:700}
+.lista .tot{font-size:19px;border-top:1px solid #eee;margin-top:6px;padding-top:8px}
+.campo{display:block;margin-bottom:12px;font-weight:800;font-size:14px}
+.campo input,.campo textarea{display:block;width:100%;margin-top:4px;border:2px solid #e5d8c8;border-radius:12px;padding:10px 12px;font:600 16px 'Nunito';background:#fffaf0}
+.campo input:focus,.campo textarea:focus{outline:none;border-color:var(--rojo)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.seg label{border:2px solid #e5d8c8;border-radius:12px;padding:10px;text-align:center;font-weight:900;cursor:pointer}
+.seg input{display:none}
+.seg label:has(input:checked){border-color:var(--rojo);background:#fde9e6;color:var(--rojo)}
+.acc{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.dlg .btn-lin{color:var(--negro);border-color:#d9c9b8}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:32px;text-align:left}
+  .hero-logo{order:-1;width:200px;transform:rotate(-2deg)}
+  .pasos{grid-template-columns:1fr}
+  .donde{grid-template-columns:1fr;text-align:left}
+  .nav .btn span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="marca" href="#">
+      <img src="logo.jpg" alt="">
+      <div><span>Fercho's</span><small>TAQUERÍA</small></div>
+    </a>
+    <a class="btn btn-wa" href="#menu">🌮 <span>Pedir ahora</span></a>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="etq">🚚 Los del camioncito</span>
+      <h1>S'tan <b>ricos</b>,<br>de verdad.</h1>
+      <p class="sub">Tacos de bistec, pastor, chorizo y tripa, volcanes y quesadillas. Pide por WhatsApp y pasa por ellos calientitos.</p>
+      <div class="ctas">
+        <a class="btn btn-am" href="#menu">Ver el menú</a>
+        <a class="btn btn-lin" href="#donde">¿Dónde estamos?</a>
+      </div>
+      <div class="estado"><i class="dot" id="dot"></i><span id="estadoTxt"></span></div>
+    </div>
+    <div class="hero-logo"><img src="logo.jpg" alt="Logo de Fercho's Taquería"></div>
+  </div>
+</section>
+
+<div class="franja" aria-hidden="true"><div id="franja"></div></div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="tit">
+      <h2>El menú</h2>
+      <p>Toca + para armar tu pedido.</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+    <p class="nota-precios">Todos los tacos a $15. Marca varias carnes para tu campechano. Precios en pesos.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="tit"><h2>Así de fácil</h2></div>
+    <div class="pasos">
+      <div class="paso"><b>1</b><h3>Arma tu pedido</h3><p>Escoge tus tacos, volcanes y aguas aquí en la página.</p></div>
+      <div class="paso"><b>2</b><h3>Mándalo por WhatsApp</h3><p>Te llega a Fercho con todo escrito, sin errores ni llamadas.</p></div>
+      <div class="paso"><b>3</b><h3>Pasa por ellos</h3><p>Te avisamos cuando estén listos para que no esperes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="donde" style="padding-top:0">
+  <div class="wrap">
+    <div class="donde">
+      <img src="camioncito.jpg" alt="El camioncito de Fercho's">
+      <div>
+        <h2>Búscanos en el camioncito</h2>
+        <p style="font-size:18px;font-weight:800">📍 Av. Gertrudis Sánchez #1812, Morelia</p><p style="margin:4px 0 12px">De miércoles a domingo, de 7 a 11 de la noche.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-am" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avenida+Gertrudis+S%C3%A1nchez+1812+Morelia+Michoac%C3%A1n">Cómo llegar</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/524431006860">WhatsApp</a></div>
+        <div class="horario" id="horario"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><b class="lil" style="font-size:18px;color:#fff">Fercho's Taquería</b> · Los del camioncito</p>
+  <p>Av. Gertrudis Sánchez #1812, Morelia · WhatsApp <a href="https://wa.me/524431006860">443 100 6860</a></p><p style="margin-top:6px">Página de muestra hecha por <a href="https://moisesdelvalle.com">Moisés del Valle</a></p>
+</footer>
+
+<div class="carro" id="carro">
+  <div class="res"><b id="carroTot">$0</b><div id="carroTxt"></div></div>
+  <button class="btn btn-wa" id="verPedido">Ver pedido</button>
+</div>
+
+<dialog id="dlg">
+  <form class="dlg" method="dialog" id="form">
+    <h2>Tu pedido</h2>
+    <div class="lista" id="lista"></div>
+    <div class="confirma" id="confirma" hidden><p id="confirmaTxt"></p><label><input type="checkbox" id="okCombo"> Sí, los quiero combinados</label></div>
+    <div class="seg">
+      <label><input type="radio" name="modo" value="Para llevar" checked> 🛍️ Para llevar</label>
+      <label><input type="radio" name="modo" value="Para comer aquí"> 🍽️ Aquí</label>
+    </div>
+    <label class="campo">Tu nombre<input id="nombre" required autocomplete="given-name" placeholder="¿A nombre de quién?"></label>
+    <label class="campo">¿A qué hora pasas?<input id="hora" type="time"></label>
+    <label class="campo">Notas<textarea id="notas" rows="2" placeholder="Sin cebolla, salsa aparte…"></textarea></label>
+    <div class="acc">
+      <button class="btn btn-lin" value="cancel" formnovalidate>Seguir pidiendo</button>
+      <button class="btn btn-wa" id="enviar" value="ok">Enviar por WhatsApp</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+// WhatsApp de Fercho (10 dígitos).
+const WHATSAPP = '4431006860';
+// Precios de la lona del camioncito (9-dic).
+const CARNES = ['Bistec','Pastor','Chorizo','Tripa dorada','Tripa suave'];
+const MENU = [
+  {id:'taco', cat:'Tacos', emo:'🌮', nombre:'Taco', desc:'Escoge una carne, o varias para tu campechano.', precio:15, badge:"S'TAN RICOS", carnes:true, min:1, def:['Pastor']},
+  {id:'volcan', cat:'Volcanes', emo:'🌋', nombre:'Volcán', desc:'Tostada con queso gratinado y la carne que quieras encima.', precio:20, badge:'', carnes:true, min:1, def:['Bistec']},
+  {id:'quesadilla', cat:'Quesadillas', emo:'🧀', nombre:'Quesadilla', desc:'Mucho queso y tu carne favorita. Sin carne = sola.', precio:30, badge:'', carnes:true, min:0, def:[]},
+  {id:'agua', cat:'Bebidas', emo:'🥤', nombre:'Agua de sabor', desc:'Fresca, del día. Pregunta por los sabores.', precio:15, badge:''},
+];
+const HORARIO = [ // 0=domingo
+  ['Domingo','7:00 – 11:00 pm',19,23],['Lunes','Descanso',null,null],['Martes','Descanso',null,null],
+  ['Miércoles','7:00 – 11:00 pm',19,23],['Jueves','7:00 – 11:00 pm',19,23],['Viernes','7:00 – 11:00 pm',19,23],['Sábado','7:00 – 11:00 pm',19,23]];
+
+const $ = id => document.getElementById(id);
+const fmt = n => '$' + n.toLocaleString('es-MX');
+const pedido = {}; // clave "id|carne+carne|tripa" -> cantidad
+let cat = 'Todo';
+
+$('franja').innerHTML = Array(2).fill(['Bistec','Pastor','Chorizo','Tripa','Campechanos','Volcanes','Quesadillas','Agua de sabor',"S'tan ricos 🚚"].map(t=>`<span>${t}</span>`).join('<span>★</span>')).join('<span>★</span>');
+
+function carnesDe(m){ return [...document.querySelectorAll(`input[name="ca-${m.id}"]:checked`)].map(x=>x.value); }
+function clave(m){ if(!m.carnes) return m.id+'||'; const c=carnesDe(m); return m.id+'|'+c.join('+'); }
+function cantDe(m){ return Object.entries(pedido).filter(([k])=>k.startsWith(m.id+'|')).reduce((s,[,v])=>s+v,0); }
+function nombreDe(m,carnes){
+  if(!m.carnes) return {nom:m.nombre, combo:false};
+  const lst = carnes.map(c=>c.toLowerCase());
+  if(!carnes.length) return {nom:`${m.nombre} sola`, combo:false};
+  if(carnes.length===1) return {nom:`${m.nombre} de ${lst[0]}`, combo:false};
+  return {nom:`${m.nombre} campechano (${lst.join(' + ')})`, combo:true};
+}
+function pintaTabs(){
+  const cats = ['Todo', ...new Set(MENU.map(m=>m.cat))];
+  $('tabs').innerHTML = cats.map(c=>`<button class="tab ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+}
+function pintaMenu(){
+  $('grid').innerHTML = MENU.filter(m=>cat==='Todo'||m.cat===cat).map(m=>`
+    <article class="item" data-item="${m.id}">
+      ${m.badge?`<span class="badge">${m.badge}</span>`:''}
+      <div class="emo">${m.emo}</div>
+      <h3>${m.cat==='Tacos'?'Tacos':m.nombre}</h3>
+      <p>${m.desc}</p>
+      ${m.carnes?`<div class="opc">${CARNES.map(c=>`<label><input type="checkbox" name="ca-${m.id}" value="${c}" ${m.def.includes(c)?'checked':''}>${c}</label>`).join('')}</div>
+      <div class="sel" id="sel-${m.id}"></div>`:''}
+      <div class="pie">
+        <div class="precio">${fmt(m.precio)} <small>c/u</small></div>
+        <div class="cant">
+          <button class="menos" data-id="${m.id}" data-d="-1" aria-label="Quitar ${m.nombre}">−</button>
+          <output id="c-${m.id}">${cantDe(m)}</output>
+          <button data-id="${m.id}" data-d="1" aria-label="Agregar ${m.nombre}">+</button>
+        </div>
+      </div>
+    </article>`).join('');
+  MENU.filter(m=>m.carnes).forEach(actualizaSel);
+}
+function actualizaSel(m){
+  const s=$('sel-'+m.id); if(!s) return;
+  const c=carnesDe(m);
+  const n=nombreDe(m,c);
+  s.className = 'sel'+(n.combo?' combo':'');
+  s.textContent = c.length<m.min ? 'Escoge al menos una carne' : (n.combo?'🔀 ':'')+n.nom;
+}
+function lineas(){
+  return Object.entries(pedido).filter(([,v])=>v>0).map(([k,v])=>{
+    const [id,cs] = k.split('|'); const m = MENU.find(x=>x.id===id);
+    const n = nombreDe(m, cs?cs.split('+'):[]);
+    return {nom:n.nom, combo:n.combo, cant:v, sub:v*m.precio};
+  });
+}
+function pintaCarro(){
+  const l = lineas(); const tot = l.reduce((s,x)=>s+x.sub,0); const n = l.reduce((s,x)=>s+x.cant,0);
+  $('carro').classList.toggle('on', n>0);
+  $('carroTot').textContent = `${fmt(tot)} · ${n} ${n===1?'cosa':'cosas'}`;
+  $('carroTxt').textContent = l.map(x=>`${x.cant} ${x.nom}`).join(', ');
+  MENU.forEach(m=>{ const o=$('c-'+m.id); if(o) o.textContent = cantDe(m); });
+}
+$('tabs').addEventListener('click', e=>{ const b=e.target.closest('.tab'); if(!b) return; cat=b.dataset.c; pintaTabs(); pintaMenu(); });
+$('grid').addEventListener('change', e=>{ const it=e.target.closest('[data-item]'); const m=it&&MENU.find(x=>x.id===it.dataset.item); if(m&&m.carnes) actualizaSel(m); });
+$('grid').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-id]'); if(!b) return;
+  const m = MENU.find(x=>x.id===b.dataset.id); const d = +b.dataset.d;
+  if (d>0 && m.carnes && carnesDe(m).length<m.min) { const s=$('sel-'+m.id); s.classList.add('aviso'); setTimeout(()=>s.classList.remove('aviso'),900); return; }
+  let k = clave(m);
+  if (d<0 && !(pedido[k]>0)) { k = Object.keys(pedido).find(x=>x.startsWith(m.id+'|') && pedido[x]>0); if(!k) return; }
+  pedido[k] = Math.max(0,(pedido[k]||0)+d); if(!pedido[k]) delete pedido[k];
+  pintaCarro();
+});
+
+$('verPedido').addEventListener('click', ()=>{
+  const l = lineas(); const tot = l.reduce((s,x)=>s+x.sub,0);
+  $('lista').innerHTML = l.map(x=>`<div class="${x.combo?'linea-combo':''}"><span>${x.cant} × ${x.nom}</span><span>${fmt(x.sub)}</span></div>`).join('') + `<div class="tot"><span>Total</span><span>${fmt(tot)}</span></div>`;
+  const combos = l.filter(x=>x.combo);
+  $('confirma').hidden = !combos.length;
+  $('confirma').classList.remove('aviso');
+  $('okCombo').checked = false;
+  $('confirmaTxt').innerHTML = `Vas a pedir combinado: <b>${combos.map(x=>x.nom).join(', ')}</b>. Si fue sin querer, dale "Seguir pidiendo" y quítalo.`;
+  $('dlg').showModal();
+});
+$('form').addEventListener('submit', e=>{
+  if (e.submitter && e.submitter.value!=='ok') return;
+  e.preventDefault();
+  if (!$('confirma').hidden && !$('okCombo').checked) { $('confirma').classList.remove('aviso'); void $('confirma').offsetWidth; $('confirma').classList.add('aviso'); $('confirma').scrollIntoView({block:'nearest',inline:'nearest'}); return; }
+  if (!$('nombre').value.trim()) { $('nombre').focus(); return; }
+  const l = lineas(); const tot = l.reduce((s,x)=>s+x.sub,0);
+  const modo = document.querySelector('input[name="modo"]:checked').value;
+  let t = `Hola Fercho's, quiero hacer un pedido 🌮\n\n` + l.map(x=>`• ${x.cant} ${x.nom}: ${fmt(x.sub)}${x.combo?' (sí, combinado)':''}`).join('\n') + `\n\nTotal: ${fmt(tot)}\n${modo}\nA nombre de: ${$('nombre').value.trim()}`;
+  if ($('hora').value) t += `\nPaso a las: ${$('hora').value}`;
+  if ($('notas').value.trim()) t += `\nNotas: ${$('notas').value.trim()}`;
+  location.href = `https://wa.me/52${WHATSAPP}?text=${encodeURIComponent(t)}`;
+  $('dlg').close();
+});
+
+// horario y abierto/cerrado (hora de México)
+(function(){
+  const ahora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City'}));
+  const dia = ahora.getDay(), h = ahora.getHours()+ahora.getMinutes()/60;
+  $('horario').innerHTML = HORARIO.map((x,i)=>`<span class="${i===dia?'hoy':''}">${x[0]}</span><span class="${i===dia?'hoy':''}">${x[1]}</span>`).join('');
+  const hoy = HORARIO[dia], ayer = HORARIO[(dia+6)%7];
+  const abierto = (hoy[2]!=null && h>=hoy[2] && h<hoy[3]) || (ayer[3]>24 && h<ayer[3]-24);
+  $('dot').classList.toggle('on', abierto);
+  $('estadoTxt').textContent = abierto ? 'Abierto ahorita, ¡pide ya!' : (hoy[2]!=null ? `Hoy abrimos ${hoy[1].split(' –')[0]}` : 'Hoy descansamos');
+})();
+
+pintaTabs(); pintaMenu(); pintaCarro();
+</script>
+</body>
+</html>
