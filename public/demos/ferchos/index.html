@@ -15,7 +15,8 @@
   --negro:#1a0f0c; --carbon:#2a1a15; --verde:#c4e83a; --texto:#fff; --gris:#d9c9b8;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
 body{font-family:'Nunito',system-ui,sans-serif;background:var(--negro);color:var(--texto);line-height:1.45;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
@@ -339,13 +340,13 @@ $('verPedido').addEventListener('click', ()=>{
   $('confirma').hidden = !combos.length;
   $('confirma').classList.remove('aviso');
   $('okCombo').checked = false;
-  $('confirmaTxt').innerHTML = `Pediste ${combos.length===1?'uno combinado':'combinados'}: <b>${combos.map(x=>x.nom).join(', ')}</b>. Si fue sin querer, dale "Seguir pidiendo" y quítalo.`;
+  $('confirmaTxt').innerHTML = `Vas a pedir combinado: <b>${combos.map(x=>x.nom).join(', ')}</b>. Si fue sin querer, dale "Seguir pidiendo" y quítalo.`;
   $('dlg').showModal();
 });
 $('form').addEventListener('submit', e=>{
   if (e.submitter && e.submitter.value!=='ok') return;
   e.preventDefault();
-  if (!$('confirma').hidden && !$('okCombo').checked) { $('confirma').classList.remove('aviso'); void $('confirma').offsetWidth; $('confirma').classList.add('aviso'); $('confirma').scrollIntoView({block:'center'}); return; }
+  if (!$('confirma').hidden && !$('okCombo').checked) { $('confirma').classList.remove('aviso'); void $('confirma').offsetWidth; $('confirma').classList.add('aviso'); $('confirma').scrollIntoView({block:'nearest',inline:'nearest'}); return; }
   if (!$('nombre').value.trim()) { $('nombre').focus(); return; }
   const l = lineas(); const tot = l.reduce((s,x)=>s+x.sub,0);
   const modo = document.querySelector('input[name="modo"]:checked').value;
