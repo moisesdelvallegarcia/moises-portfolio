@@ -89,8 +89,6 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .ficha{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.9rem}
 .ficha div{background:var(--fondo);border-radius:8px;padding:8px 10px}
 .ficha small{display:block;color:var(--gris);font-size:.72rem;text-transform:uppercase}
-.calc{border:1px dashed var(--borde);border-radius:12px;padding:12px;display:grid;gap:10px}
-.calc .res{font-family:Archivo,sans-serif;font-size:1.3rem;font-weight:800;color:var(--negro)}
 input[type=range]{padding:0;accent-color:var(--rojo)}
 .nota{font-size:.75rem;color:var(--gris)}
 .vendedor{border:1px dashed var(--borde);border-radius:12px;padding:10px 12px;background:var(--fondo)}
@@ -105,7 +103,6 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
   <img src="logo.png" alt="" width="40" height="40" style="border-radius:50%"><div class="logo">AUTOS <span>VALPUESTA</span></div>
   <nav>
     <a href="#inventario">Autos</a>
-    <a href="#financiamiento">Crédito</a>
     <a href="#vende">Vende el tuyo</a>
   </nav>
 </header>
@@ -113,7 +110,7 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
 <div class="hero"><div class="in">
   <img class="banner" src="banner.jpg" alt="Autos Valpuesta · Maneja con estilo · Nissan, Chevrolet, VW, Jeep, Hyundai, Ford, Mazda, Seat" width="1080" height="372">
   <h1>Maneja con estilo. <em>Autos revisados y con papeles en regla</em></h1>
-  <p>Seminuevos con factura, revisión mecánica y opciones de crédito. Agenda tu prueba de manejo por WhatsApp.</p>
+  <p>Seminuevos con factura y revisión mecánica. Agenda tu prueba de manejo por WhatsApp.</p>
   <div class="pills"><span class="pill">✔ Factura original</span><span class="pill">✔ Revisión de 120 puntos</span><span class="pill">✔ Recibimos tu auto a cuenta</span></div>
   <p class="agrado">🏁 Amigos y clientes: pregunta por el de tu agrado 🇲🇽🇺🇸 · <a href="tel:4432022650">📞 443 202 2650</a></p>
 </div></div>
@@ -129,12 +126,6 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
 
   <div class="barra" id="inventario"><h2>Inventario</h2><small id="cuenta"></small></div>
   <div class="grid" id="grid"></div>
-
-  <section class="bloque" id="financiamiento">
-    <h2>¿Cuánto pagarías al mes?</h2>
-    <p class="sub">Calcula tu mensualidad aproximada. Toca cualquier auto para calcular con su precio.</p>
-    <div class="calc" id="calcGeneral"></div>
-  </section>
 
   <section class="bloque" id="vende">
     <h2>Vende o deja tu auto a cuenta</h2>
@@ -164,7 +155,6 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
 <script>
 // ===== Configuración: cambiar por los datos reales del cliente =====
 const WHATSAPP = '4433936453';        // 10 dígitos, ej. '4431234567'. Vacío = el usuario elige el contacto.
-const TASA_ANUAL = 14.9;      // % anual de ejemplo
 // Inventario real (estado de WhatsApp de Chris, 10-dic-2026). Año, km y precio por confirmar con él:
 // "gen" es la generación que se reconoce en la foto; las características son las de fábrica de esa versión.
 const AUTOS = [
@@ -229,12 +219,6 @@ function dibujo(a){
   </svg>`};
 }
 
-function mensualidad(precio, engancheP, meses){
-  const financiado = precio * (1 - engancheP/100);
-  const r = TASA_ANUAL/100/12;
-  return financiado * r / (1 - Math.pow(1+r, -meses));
-}
-
 function filtrados(){
   const q = $('q').value.trim().toLowerCase();
   const tipo = $('tipo').value, max = Number($('max').value) || Infinity, trans = $('trans').value;
@@ -261,28 +245,8 @@ function pintar(){
         <h3>${a.marca} ${a.modelo}</h3>
         <div class="datos"><span>${anioTxt(a)}</span><span>${a.motor.split(',')[0]}</span><span>${a.pasajeros} pasajeros</span></div>
         <div class="precio">${precioTxt(a)}</div>
-        <div class="mes">${a.precio ? `Desde ${peso(mensualidad(a.precio,20,48))}/mes*` : 'Hay crédito · pregunta tu mensualidad'}</div>
       </div></article>`;
   }).join('') : '<p class="vacio">No hay autos con esos filtros. Escríbenos y te conseguimos uno.</p>';
-}
-
-function calcHTML(precio, idp){
-  return `<div class="dos">
-      <div><label for="${idp}p">Precio del auto</label><input id="${idp}p" type="number" min="50000" step="1000" value="${precio}"></div>
-      <div><label for="${idp}m">Plazo</label><select id="${idp}m">${[12,24,36,48,60].map(m=>`<option ${m===48?'selected':''} value="${m}">${m} meses</option>`).join('')}</select></div>
-    </div>
-    <div><label for="${idp}e">Enganche: <span id="${idp}ev">20%</span></label><input id="${idp}e" type="range" min="10" max="60" step="5" value="20"></div>
-    <div>Mensualidad aproximada: <span class="res" id="${idp}r"></span></div>
-    <div class="nota">*Tasa de ejemplo ${TASA_ANUAL}% anual. Sujeto a aprobación de crédito.</div>`;
-}
-function calcActivar(idp){
-  const act = () => {
-    const p = Number($(idp+'p').value)||0, e = Number($(idp+'e').value), m = Number($(idp+'m').value);
-    $(idp+'ev').textContent = e + '% (' + peso(p*e/100) + ')';
-    $(idp+'r').textContent = peso(mensualidad(p,e,m));
-  };
-  [idp+'p',idp+'e',idp+'m'].forEach(i => $(i).addEventListener('input', act));
-  act();
 }
 
 function abrir(id){
@@ -301,7 +265,7 @@ function abrir(id){
       </div>
       <ul class="equipo">${a.equipo.map(e => `<li>${e}</li>`).join('')}</ul>
       <p class="nota">Características de fábrica de esta versión. Confirma el equipo exacto con nosotros.</p>
-      ${a.precio ? `<div class="calc">${calcHTML(a.precio,'d')}</div>` : ''}
+
       <a class="btn wa" target="_blank" rel="noopener" href="${waLink(msg)}">💬 Me interesa</a>
       <a class="btn sec" target="_blank" rel="noopener" href="${waLink(`Hola, vi este auto en su página. Quiero agendar una prueba de manejo del ${a.marca} ${a.modelo} ${a.color.toLowerCase()}.`)}">Agendar prueba de manejo</a>
       <details class="vendedor">
@@ -317,7 +281,6 @@ function abrir(id){
         </div>
       </details>
     </div>`;
-  if (a.precio) calcActivar('d');
   $('cerrar').onclick = () => $('dlg').close();
   $('mpCopiar').onclick = () => copiar($('mpTexto').value, 'Texto copiado. Pégalo en Marketplace.', $('mpTexto'));
   $('mpEnlace').onclick = () => copiar(enlaceAuto(a), 'Enlace copiado.');
@@ -350,8 +313,8 @@ function textoMarketplace(a){
     ...a.equipo.map(e => `• ${e}`),
     '• Revisión mecánica de 120 puntos',
     '',
-    'Recibimos tu auto a cuenta y hay crédito.',
-    `Más fotos y calcula tu mensualidad: ${enlaceAuto(a)}`,
+    'Recibimos tu auto a cuenta.',
+    `Más fotos: ${enlaceAuto(a)}`,
     tel ? `WhatsApp ${tel}` : '',
     'Autos Valpuesta · Morelia'
   ].filter((l, i, arr) => l !== '' || arr[i-1] !== '').join('\n');
@@ -382,8 +345,6 @@ $('formVende').addEventListener('submit', e => {
 });
 
 $('waFlot').href = waLink('Hola, vi su página. Quiero información de sus autos.');
-$('calcGeneral').innerHTML = calcHTML(300000,'g');
-calcActivar('g');
 pintar();
 abrirDesdeEnlace();
 </script>
