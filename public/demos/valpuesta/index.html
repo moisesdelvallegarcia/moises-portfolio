@@ -103,6 +103,18 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
 .vendedor summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--negro)}
 .vend-in{display:grid;gap:10px;margin-top:10px}
 .vend-in textarea{font:inherit;font-size:.85rem;width:100%;padding:10px;border:1px solid var(--borde);border-radius:8px;resize:vertical;background:#fff;color:var(--negro)}
+.dlg-foto img{cursor:zoom-in}
+.lupa{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:6px;pointer-events:none}
+.vendido{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);background:#d90429;color:#fff;font-weight:900;font-size:1.6rem;letter-spacing:.12em;padding:6px 22px;border:3px solid #fff;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
+.dlg-foto .vendido{font-size:2.4rem}
+.prueba{background:#fff7e6;border:1px solid #f5d28a;border-radius:10px;padding:10px 12px;font-size:.88rem;color:#5a4300}
+#visor{max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;border-radius:0;background:#000}
+#visor::backdrop{background:#000}
+#visor[open]{display:flex;align-items:center;justify-content:center}
+#vImg{max-width:100%;max-height:100%;object-fit:contain;user-select:none;touch-action:pan-y}
+#visor .flecha{width:48px;height:48px;font-size:1.7rem;background:rgba(255,255,255,.18)}
+#visor .cerrar{top:14px;right:14px;width:42px;height:42px}
+#visor .contador{bottom:16px;right:50%;transform:translateX(50%);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -119,7 +131,7 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
   <img class="banner" src="banner.jpg" alt="Autos Valpuesta · Maneja con estilo · Nissan, Chevrolet, VW, Jeep, Hyundai, Ford, Mazda, Seat" width="1080" height="372">
   <h1>Maneja con estilo. <em>Americanos y nacionales, listos para rodar</em></h1>
   <p>Cada auto con hasta 20 fotos reales. Agenda tu prueba de manejo por WhatsApp.</p>
-  <div class="pills"><span class="pill">✔ Cualquier prueba mecánica</span><span class="pill">✔ Americanos y nacionales</span><span class="pill">✔ Recibimos tu auto a cuenta</span></div>
+  <div class="pills"><span class="pill">✔ Trae a tu mecánico al lote</span><span class="pill">✔ Americanos y nacionales</span><span class="pill">✔ Recibimos tu auto a cuenta</span></div>
   <p class="agrado">🏁 Amigos y clientes: pregunta por el de tu agrado 🇲🇽🇺🇸 · <a id="waAgrado" href="#" target="_blank" rel="noopener">💬 443 393 6453</a></p>
 </div></div>
 
@@ -129,7 +141,7 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
     <div><label for="tipo">Tipo</label><select id="tipo"><option value="">Todos</option><option>SUV</option><option>Sedán</option><option>Pickup</option></select></div>
     <div><label for="max">Precio máx.</label><select id="max"><option value="">Cualquiera</option><option value="200000">$200,000</option><option value="300000">$300,000</option><option value="400000">$400,000</option><option value="600000">$600,000</option></select></div>
     <div><label for="trans">Transmisión</label><select id="trans"><option value="">Todas</option><option>Automática</option><option>Estándar</option></select></div>
-    <div><label for="orden">Ordenar</label><select id="orden"><option value="rec">Recientes</option><option value="pa">Precio ↑</option><option value="pd">Precio ↓</option><option value="km">Menos km</option></select></div>
+    <div><label for="orden">Ordenar</label><select id="orden"><option value="rec">Recientes</option><option value="pa">Precio ↑</option><option value="pd">Precio ↓</option><option value="km">Menos millas</option></select></div>
   </div>
 
   <div class="barra" id="inventario"><h2>Inventario</h2><small id="cuenta"></small></div>
@@ -141,15 +153,15 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
     <form id="formVende" class="tres">
       <div><label for="vMarca">Marca y modelo</label><input id="vMarca" required placeholder="Ej. Nissan Versa"></div>
       <div><label for="vAnio">Año</label><input id="vAnio" type="number" min="1990" max="2027" required placeholder="2019"></div>
-      <div><label for="vKm">Kilometraje</label><input id="vKm" type="number" min="0" required placeholder="65000"></div>
+      <div><label for="vKm">Millas o km</label><input id="vKm" type="number" min="0" required placeholder="65000"></div>
       <div style="grid-column:1/-1"><button class="btn wa" type="submit">Enviar por WhatsApp</button></div>
     </form>
   </section>
 
   <section class="bloque">
     <div class="tres">
-      <div class="ventaja"><span class="ico">🛠️</span><div><b>Cualquier prueba</b>Llévalo con tu mecánico de confianza antes de comprar.</div></div>
-      <div class="ventaja"><span class="ico">📄</span><div><b>Papeles claros</b>Cada ficha dice si es americano sin legalizar, con pedimento o con placas de Michoacán.</div></div>
+      <div class="ventaja"><span class="ico">🛠️</span><div><b>Cualquier prueba</b>Trae a tu mecánico de confianza al lote. El auto no sale, solo en prueba de manejo.</div></div>
+      <div class="ventaja"><span class="ico">📄</span><div><b>Papeles claros</b>Cada ficha dice si es americana regularizada por decreto o legalizada con título y pedimento, y si trae placas de Michoacán.</div></div>
       <div class="ventaja"><span class="ico">🤝</span><div><b>Trato directo</b>Sin intermediarios. Te atiende el dueño.</div></div>
     </div>
   </section>
@@ -159,47 +171,49 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
 <a class="flotante" id="waFlot" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
 <dialog id="dlg"><div id="dlgIn"></div></dialog>
+<dialog id="visor" aria-label="Fotos en pantalla completa"><img id="vImg" alt=""><button class="flecha izq" id="vAnt" aria-label="Foto anterior">‹</button><button class="flecha der" id="vSig" aria-label="Foto siguiente">›</button><span class="contador" id="vCont"></span><button class="cerrar" id="vCerrar" aria-label="Cerrar">✕</button></dialog>
 
 <script>
 // ===== Configuración: cambiar por los datos reales del cliente =====
 const WHATSAPP = '4433936453';        // 10 dígitos, ej. '4431234567'. Vacío = el usuario elige el contacto.
 // Inventario de Marketplace de Chris (11-dic-2026). Datos tal como vienen en cada publicación.
 const AUTOS = [
-  {"id":1,"carpeta":"autos/2020-chevrolet-equinox-1","nfotos":20,"anio":2020,"marca":"Chevrolet","modelo":"Equinox","version":"","precio":144500,"km":69728,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Gris","interior":"Negro","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Encendido de botón","Cámara de reversa","Rines deportivos"]},
-  {"id":2,"carpeta":"autos/2019-jeep-cherokee-2","nfotos":20,"anio":2019,"marca":"Jeep","modelo":"Cherokee","version":"","precio":199500,"km":74268,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":5,"color":"Rojo","interior":"Negro","papeles":"Americano sin legalizar","equipo":["4x4","Aire acondicionado","Asientos de piel","Quemacocos"]},
-  {"id":3,"carpeta":"autos/2019-jeep-wrangler-3","nfotos":18,"anio":2019,"marca":"Jeep","modelo":"Wrangler","version":"Sahara","precio":489500,"km":79546,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Legalizado con pedimento","equipo":["4x4","Aire acondicionado","Asientos de piel","Rines deportivos","Llantas nuevas","Tenencia/refrendo pagado al 2026"]},
-  {"id":4,"carpeta":"autos/2021-volkswagen-passat-4","nfotos":20,"anio":2021,"marca":"Volkswagen","modelo":"Passat","version":"","precio":169500,"km":69842,"tipo":"Sedán","trans":"Automática","motor":"","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Cámara de reversa","Rines deportivos"]},
-  {"id":5,"carpeta":"autos/2019-jeep-cherokee-5","nfotos":20,"anio":2019,"marca":"Jeep","modelo":"Cherokee","version":"Latitude","precio":149500,"km":72981,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Rojo","interior":"Negro","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Cámara de reversa","Rines deportivos","Llantas nuevas"]},
-  {"id":6,"carpeta":"autos/2014-ford-escape-6","nfotos":20,"anio":2014,"marca":"Ford","modelo":"Escape","version":"Titanium","precio":119500,"km":89256,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":5,"color":"Rojo","interior":"Beige","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Encendido de botón","Cámara de reversa","Cajuela eléctrica","2 llaves","Rines deportivos","Llantas nuevas Michelin"]},
-  {"id":7,"carpeta":"autos/2018-ford-escape-7","nfotos":20,"anio":2018,"marca":"Ford","modelo":"Escape","version":"","precio":134500,"km":79584,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Negro","interior":"Gris","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Cámara de reversa","Rines deportivos","Llantas nuevas"]},
-  {"id":8,"carpeta":"autos/2017-chevrolet-colorado-8","nfotos":18,"anio":2017,"marca":"Chevrolet","modelo":"Colorado","version":"Z71","precio":249500,"km":78529,"tipo":"Pickup","trans":"Automática","motor":"","pasajeros":5,"color":"Negro","interior":"Gris","papeles":"Americano sin legalizar","equipo":["4x4","Aire acondicionado","Rines deportivos"]},
-  {"id":9,"carpeta":"autos/2017-mazda-cx-5-9","nfotos":20,"anio":2017,"marca":"Mazda","modelo":"CX-5","version":"","precio":219500,"km":69842,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Gris","interior":"Negro","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Rines deportivos"]},
-  {"id":10,"carpeta":"autos/2016-honda-cr-v-10","nfotos":20,"anio":2016,"marca":"Honda","modelo":"CR-V","version":"","precio":179500,"km":89543,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Gris","interior":"Gris","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Rines deportivos"]},
-  {"id":11,"carpeta":"autos/2016-ford-explorer-11","nfotos":20,"anio":2016,"marca":"Ford","modelo":"Explorer","version":"","precio":149500,"km":84267,"tipo":"SUV","trans":"Automática","motor":"6 cilindros","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Rines deportivos"]},
-  {"id":12,"carpeta":"autos/2017-dodge-journey-12","nfotos":20,"anio":2017,"marca":"Dodge","modelo":"Journey","version":"GT","precio":146500,"km":82674,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":7,"color":"Gris","interior":"Negro","papeles":"Placas de Michoacán","equipo":["3 filas de asientos","Aire acondicionado","Asientos de piel","Cámara de reversa","Encendido de botón","Rines deportivos","Tenencia/refrendo pagado al 2026"]},
-  {"id":13,"carpeta":"autos/2018-jeep-grand-cherokee-13","nfotos":20,"anio":2018,"marca":"Jeep","modelo":"Grand Cherokee","version":"","precio":246500,"km":69852,"tipo":"SUV","trans":"Automática","motor":"6 cilindros","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Placas de Michoacán","equipo":["Aire acondicionado","Encendido de botón","Estéreo de pantalla","Rines deportivos","Tenencia/refrendo pagado al 2026"]},
-  {"id":14,"carpeta":"autos/2015-jeep-cherokee-14","nfotos":20,"anio":2015,"marca":"Jeep","modelo":"Cherokee","version":"Trailhawk","precio":198500,"km":78294,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":5,"color":"Gris","interior":"Negro","papeles":"Placas de Michoacán","equipo":["4x4","Aire acondicionado","Asientos de piel","Encendido de botón","Quemacocos panorámico","Cajuela eléctrica","Rines deportivos","Tenencia/refrendo pagado al 2026"]},
-  {"id":15,"carpeta":"autos/2016-nissan-rogue-15","nfotos":20,"anio":2016,"marca":"Nissan","modelo":"Rogue","version":"","precio":126500,"km":74298,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Negro","interior":"Beige","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Asientos de tela","Cámara de reversa","Rines deportivos"]},
-  {"id":16,"carpeta":"autos/2017-volkswagen-jetta-16","nfotos":20,"anio":2017,"marca":"Volkswagen","modelo":"Jetta","version":"","precio":169500,"km":79584,"tipo":"Sedán","trans":"Automática","motor":"4 cilindros TSI","pasajeros":5,"color":"Arena","interior":"Gris","papeles":"Placas de Michoacán","equipo":["Aire acondicionado","Asientos de tela","Cámara de reversa","Rines deportivos","Llantas nuevas","Tenencia/refrendo pagado al 2026"]},
-  {"id":17,"carpeta":"autos/2016-mazda-cx-9-17","nfotos":20,"anio":2016,"marca":"Mazda","modelo":"CX-9","version":"Touring","precio":279500,"km":69581,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":7,"color":"Azul","interior":"Beige","papeles":"Placas de Michoacán","equipo":["Aire acondicionado","Asientos de piel","Encendido de botón","Cajuela eléctrica","Rines deportivos","Tenencia/refrendo pagado al 2026"]},
-  {"id":18,"carpeta":"autos/2012-ford-escape-18","nfotos":20,"anio":2012,"marca":"Ford","modelo":"Escape","version":"","precio":94500,"km":94257,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Blanco","interior":"Gris","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Asientos de tela","Rines deportivos","Llantas Michelin"]},
-  {"id":19,"carpeta":"autos/2017-kia-sorento-19","nfotos":20,"anio":2017,"marca":"Kia","modelo":"Sorento","version":"","precio":198500,"km":69824,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":7,"color":"Gris","interior":"Negro","papeles":"Placas de Michoacán","equipo":["3 filas de asientos","Aire acondicionado","Cámara de reversa","Rines deportivos","Llantas nuevas","Tenencia/refrendo pagado al 2026"]},
-  {"id":20,"carpeta":"autos/2017-nissan-sentra-20","nfotos":20,"anio":2017,"marca":"Nissan","modelo":"Sentra","version":"","precio":119500,"km":86287,"tipo":"Sedán","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Gris","interior":"Negro","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Cámara de reversa","Encendido de botón","Rines deportivos"]},
-  {"id":21,"carpeta":"autos/2018-audi-a3-21","nfotos":20,"anio":2018,"marca":"Audi","modelo":"A3","version":"","precio":289500,"km":62842,"tipo":"Sedán","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Nacional, factura de seminuevos","equipo":["Aire acondicionado","Asientos de tela","Quemacocos","2 llaves","Rines deportivos","Llantas nuevas"]},
-  {"id":22,"carpeta":"autos/2017-chevrolet-equinox-22","nfotos":20,"anio":2017,"marca":"Chevrolet","modelo":"Equinox","version":"","precio":119500,"km":89564,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Cámara de reversa","Rines deportivos"]},
-  {"id":23,"carpeta":"autos/2013-volkswagen-jetta-23","nfotos":20,"anio":2013,"marca":"Volkswagen","modelo":"Jetta","version":"","precio":109500,"km":89526,"tipo":"Sedán","trans":"Automática","motor":"2.5 L","pasajeros":5,"color":"Gris","interior":"Negro","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Asientos de piel","Rines deportivos"]},
-  {"id":24,"carpeta":"autos/2020-ford-edge-24","nfotos":20,"anio":2020,"marca":"Ford","modelo":"Edge","version":"SEL","precio":194500,"km":72943,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Azul","interior":"Negro","papeles":"Americano sin legalizar","equipo":["Aire acondicionado","Asientos de piel","Cámara de reversa","Encendido de botón","Rines deportivos","Llantas nuevas"]}
+  {"id":1,"carpeta":"autos/2020-chevrolet-equinox-1","nfotos":20,"anio":2020,"marca":"Chevrolet","modelo":"Equinox","version":"","precio":144500,"km":69728,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Gris","interior":"Negro","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Encendido de botón","Cámara de reversa","Rines deportivos"]},
+  {"id":2,"carpeta":"autos/2019-jeep-cherokee-2","nfotos":20,"anio":2019,"marca":"Jeep","modelo":"Cherokee","version":"","precio":199500,"km":74268,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":5,"color":"Rojo","interior":"Negro","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["4x4","Aire acondicionado","Asientos de piel","Quemacocos"]},
+  {"id":3,"carpeta":"autos/2019-jeep-wrangler-3","nfotos":18,"anio":2019,"marca":"Jeep","modelo":"Wrangler","version":"Sahara","precio":489500,"km":79546,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Legalizada con título y pedimento","placas":"Placas de Michoacán pagadas al 2026","vendido":false,"equipo":["4x4","Aire acondicionado","Asientos de piel","Rines deportivos","Llantas nuevas","Tenencia/refrendo pagado al 2026"]},
+  {"id":4,"carpeta":"autos/2021-volkswagen-passat-4","nfotos":20,"anio":2021,"marca":"Volkswagen","modelo":"Passat","version":"","precio":169500,"km":69842,"tipo":"Sedán","trans":"Automática","motor":"","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Cámara de reversa","Rines deportivos"]},
+  {"id":5,"carpeta":"autos/2019-jeep-cherokee-5","nfotos":20,"anio":2019,"marca":"Jeep","modelo":"Cherokee","version":"Latitude","precio":149500,"km":72981,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Rojo","interior":"Negro","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Cámara de reversa","Rines deportivos","Llantas nuevas"]},
+  {"id":6,"carpeta":"autos/2014-ford-escape-6","nfotos":20,"anio":2014,"marca":"Ford","modelo":"Escape","version":"Titanium","precio":119500,"km":89256,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":5,"color":"Rojo","interior":"Beige","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Encendido de botón","Cámara de reversa","Cajuela eléctrica","2 llaves","Rines deportivos","Llantas nuevas Michelin"]},
+  {"id":7,"carpeta":"autos/2018-ford-escape-7","nfotos":20,"anio":2018,"marca":"Ford","modelo":"Escape","version":"","precio":134500,"km":79584,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Negro","interior":"Gris","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Cámara de reversa","Rines deportivos","Llantas nuevas"]},
+  {"id":8,"carpeta":"autos/2017-chevrolet-colorado-8","nfotos":18,"anio":2017,"marca":"Chevrolet","modelo":"Colorado","version":"Z71","precio":249500,"km":78529,"tipo":"Pickup","trans":"Automática","motor":"","pasajeros":5,"color":"Negro","interior":"Gris","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["4x4","Aire acondicionado","Rines deportivos"]},
+  {"id":9,"carpeta":"autos/2017-mazda-cx-5-9","nfotos":20,"anio":2017,"marca":"Mazda","modelo":"CX-5","version":"","precio":219500,"km":69842,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Gris","interior":"Negro","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Rines deportivos"]},
+  {"id":10,"carpeta":"autos/2016-honda-cr-v-10","nfotos":20,"anio":2016,"marca":"Honda","modelo":"CR-V","version":"","precio":179500,"km":89543,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Gris","interior":"Gris","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Rines deportivos"]},
+  {"id":11,"carpeta":"autos/2016-ford-explorer-11","nfotos":20,"anio":2016,"marca":"Ford","modelo":"Explorer","version":"","precio":149500,"km":84267,"tipo":"SUV","trans":"Automática","motor":"6 cilindros","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Rines deportivos"]},
+  {"id":12,"carpeta":"autos/2017-dodge-journey-12","nfotos":20,"anio":2017,"marca":"Dodge","modelo":"Journey","version":"GT","precio":146500,"km":82674,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":7,"color":"Gris","interior":"Negro","papeles":"","placas":"Placas de Michoacán pagadas al 2026","vendido":false,"equipo":["3 filas de asientos","Aire acondicionado","Asientos de piel","Cámara de reversa","Encendido de botón","Rines deportivos","Tenencia/refrendo pagado al 2026"]},
+  {"id":13,"carpeta":"autos/2018-jeep-grand-cherokee-13","nfotos":20,"anio":2018,"marca":"Jeep","modelo":"Grand Cherokee","version":"","precio":246500,"km":69852,"tipo":"SUV","trans":"Automática","motor":"6 cilindros","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"","placas":"Placas de Michoacán pagadas al 2026","vendido":false,"equipo":["Aire acondicionado","Encendido de botón","Estéreo de pantalla","Rines deportivos","Tenencia/refrendo pagado al 2026"]},
+  {"id":14,"carpeta":"autos/2015-jeep-cherokee-14","nfotos":20,"anio":2015,"marca":"Jeep","modelo":"Cherokee","version":"Trailhawk","precio":198500,"km":78294,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":5,"color":"Gris","interior":"Negro","papeles":"","placas":"Placas de Michoacán pagadas al 2026","vendido":false,"equipo":["4x4","Aire acondicionado","Asientos de piel","Encendido de botón","Quemacocos panorámico","Cajuela eléctrica","Rines deportivos","Tenencia/refrendo pagado al 2026"]},
+  {"id":15,"carpeta":"autos/2016-nissan-rogue-15","nfotos":20,"anio":2016,"marca":"Nissan","modelo":"Rogue","version":"","precio":126500,"km":74298,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Negro","interior":"Beige","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Asientos de tela","Cámara de reversa","Rines deportivos"]},
+  {"id":16,"carpeta":"autos/2017-volkswagen-jetta-16","nfotos":20,"anio":2017,"marca":"Volkswagen","modelo":"Jetta","version":"","precio":169500,"km":79584,"tipo":"Sedán","trans":"Automática","motor":"4 cilindros TSI","pasajeros":5,"color":"Arena","interior":"Gris","papeles":"","placas":"Placas de Michoacán pagadas al 2026","vendido":false,"equipo":["Aire acondicionado","Asientos de tela","Cámara de reversa","Rines deportivos","Llantas nuevas","Tenencia/refrendo pagado al 2026"]},
+  {"id":17,"carpeta":"autos/2016-mazda-cx-9-17","nfotos":20,"anio":2016,"marca":"Mazda","modelo":"CX-9","version":"Touring","precio":279500,"km":69581,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":7,"color":"Azul","interior":"Beige","papeles":"","placas":"Placas de Michoacán pagadas al 2026","vendido":false,"equipo":["Aire acondicionado","Asientos de piel","Encendido de botón","Cajuela eléctrica","Rines deportivos","Tenencia/refrendo pagado al 2026"]},
+  {"id":18,"carpeta":"autos/2012-ford-escape-18","nfotos":20,"anio":2012,"marca":"Ford","modelo":"Escape","version":"","precio":94500,"km":94257,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Blanco","interior":"Gris","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Asientos de tela","Rines deportivos","Llantas Michelin"]},
+  {"id":19,"carpeta":"autos/2017-kia-sorento-19","nfotos":20,"anio":2017,"marca":"Kia","modelo":"Sorento","version":"","precio":198500,"km":69824,"tipo":"SUV","trans":"Automática","motor":"","pasajeros":7,"color":"Gris","interior":"Negro","papeles":"","placas":"Placas de Michoacán pagadas al 2026","vendido":false,"equipo":["3 filas de asientos","Aire acondicionado","Cámara de reversa","Rines deportivos","Llantas nuevas","Tenencia/refrendo pagado al 2026"]},
+  {"id":20,"carpeta":"autos/2017-nissan-sentra-20","nfotos":20,"anio":2017,"marca":"Nissan","modelo":"Sentra","version":"","precio":119500,"km":86287,"tipo":"Sedán","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Gris","interior":"Negro","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Cámara de reversa","Encendido de botón","Rines deportivos"]},
+  {"id":21,"carpeta":"autos/2018-audi-a3-21","nfotos":20,"anio":2018,"marca":"Audi","modelo":"A3","version":"","precio":289500,"km":62842,"tipo":"Sedán","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Nacional con factura de seminuevos","placas":"","vendido":false,"equipo":["Aire acondicionado","Asientos de tela","Quemacocos","2 llaves","Rines deportivos","Llantas nuevas"]},
+  {"id":22,"carpeta":"autos/2017-chevrolet-equinox-22","nfotos":20,"anio":2017,"marca":"Chevrolet","modelo":"Equinox","version":"","precio":119500,"km":89564,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Cámara de reversa","Rines deportivos"]},
+  {"id":23,"carpeta":"autos/2013-volkswagen-jetta-23","nfotos":20,"anio":2013,"marca":"Volkswagen","modelo":"Jetta","version":"","precio":109500,"km":89526,"tipo":"Sedán","trans":"Automática","motor":"2.5 L","pasajeros":5,"color":"Gris","interior":"Negro","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Asientos de piel","Rines deportivos"]},
+  {"id":24,"carpeta":"autos/2020-ford-edge-24","nfotos":20,"anio":2020,"marca":"Ford","modelo":"Edge","version":"SEL","precio":194500,"km":72943,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Azul","interior":"Negro","papeles":"Americana regularizada por decreto","placas":"","vendido":false,"equipo":["Aire acondicionado","Asientos de piel","Cámara de reversa","Encendido de botón","Rines deportivos","Llantas nuevas"]}
 ];
 // ====================================================================
 
 const $ = id => document.getElementById(id);
 const peso = n => '$' + Math.round(n).toLocaleString('es-MX');
-const kmFmt = n => n == null ? 'Km por confirmar' : n.toLocaleString('es-MX') + ' km';
+const kmFmt = n => n == null ? 'Millas por confirmar' : n.toLocaleString('es-MX') + ' millas';
 const precioTxt = a => a.precio ? peso(a.precio) + (a.antes ? `<s>${peso(a.antes)}</s>` : '') : 'Pregunta el precio';
 const anioTxt = a => a.anio || a.gen;
 const nombre = a => `${a.marca} ${a.modelo}${a.version ? ' ' + a.version : ''}`;
 const fotoN = (a, n) => `${a.carpeta}/${String(n).padStart(2,'0')}.jpg`;
-const etqPapeles = a => a.papeles === 'Americano sin legalizar' ? '<span class="etq us">Americano · sin legalizar</span>' : (a.papeles ? `<span class="etq">${a.papeles.startsWith('Placas') ? 'Placas Mich.' : a.papeles.startsWith('Nacional') ? 'Nacional' : 'Con pedimento'}</span>` : '');
+const etqPapeles = a => a.papeles.startsWith('Americana') ? '<span class="etq us">Americana · por decreto</span>' : a.papeles.startsWith('Legalizada') ? '<span class="etq">Título y pedimento</span>' : a.placas ? '<span class="etq">Placas Mich. 2026</span>' : a.papeles ? '<span class="etq">Nacional</span>' : '';
+const sello = a => a.vendido ? '<span class="vendido">VENDIDO</span>' : '';
 
 function waLink(texto){
   const num = WHATSAPP.replace(/\D/g,'');
@@ -244,6 +258,7 @@ function filtrados(){
   if (o === 'pa') l.sort((a,b)=>v(a.precio,Infinity)-v(b.precio,Infinity));
   if (o === 'pd') l.sort((a,b)=>v(b.precio,-Infinity)-v(a.precio,-Infinity));
   if (o === 'km') l.sort((a,b)=>v(a.km,Infinity)-v(b.km,Infinity));
+  l.sort((a,b)=>(a.vendido?1:0)-(b.vendido?1:0));
   return l;
 }
 
@@ -254,7 +269,7 @@ function pintar(){
     const d = dibujo(a);
     return `<article class="auto" tabindex="0" data-id="${a.id}">
       <div class="foto" style="background:${d.fondo}"><img src="${a.carpeta}/mini.jpg" alt="${nombre(a)} ${a.anio}" loading="lazy">
-        ${etqPapeles(a)}</div>
+        ${etqPapeles(a)}${sello(a)}</div>
       <div class="cuerpo">
         <h3>${nombre(a)}</h3>
         <div class="datos"><span>${a.anio}</span><span>${kmFmt(a.km)}</span><span>${a.tipo}</span></div>
@@ -268,18 +283,19 @@ function abrir(id){
   const d = dibujo(a);
   const msg = `Hola, vi este auto en su página. Me interesa el ${nombre(a)} ${a.anio} ${a.color.toLowerCase()}${a.precio ? ' de ' + peso(a.precio) : ''}. ¿Sigue disponible?`;
   $('dlgIn').innerHTML = `
-    <div class="dlg-foto" style="background:${d.fondo}"><img id="fotoGrande" src="${fotoN(a,1)}" alt="${nombre(a)} ${a.anio}, foto 1">${a.nfotos > 1 ? '<button class="flecha izq" id="fAnt" aria-label="Foto anterior">‹</button><button class="flecha der" id="fSig" aria-label="Foto siguiente">›</button>' : ''}<span class="contador" id="fCont">1 / ${a.nfotos}</span><button class="cerrar" aria-label="Cerrar" id="cerrar">✕</button></div>
+    <div class="dlg-foto" style="background:${d.fondo}"><img id="fotoGrande" src="${fotoN(a,1)}" alt="${nombre(a)} ${a.anio}, foto 1">${a.nfotos > 1 ? '<button class="flecha izq" id="fAnt" aria-label="Foto anterior">‹</button><button class="flecha der" id="fSig" aria-label="Foto siguiente">›</button>' : ''}${sello(a)}<span class="lupa" aria-hidden="true">⤢ Pantalla completa</span><span class="contador" id="fCont">1 / ${a.nfotos}</span><button class="cerrar" aria-label="Cerrar" id="cerrar">✕</button></div>
     <div class="miniaturas" id="minis">${Array.from({length:a.nfotos},(_,k)=>`<button type="button" data-n="${k+1}" aria-label="Foto ${k+1}"${k?'':' aria-current="true"'}><img src="${fotoN(a,k+1)}" alt="" loading="lazy"></button>`).join('')}</div>
     <div class="dlg-cuerpo">
       <div><h2>${nombre(a)} ${a.anio}</h2><div class="precio">${precioTxt(a)}</div></div>
       <div class="ficha">
-        <div><small>Año</small>${a.anio}</div><div><small>Kilometraje</small>${kmFmt(a.km)}</div>
+        <div><small>Año</small>${a.anio}</div><div><small>Millaje</small>${kmFmt(a.km)}</div>
         <div><small>Transmisión</small>${a.trans}</div>${a.motor ? `<div><small>Motor</small>${a.motor}</div>` : ''}
         <div><small>Tipo</small>${a.tipo}</div><div><small>Pasajeros</small>${a.pasajeros}</div>
-        <div><small>Color</small>${a.color}${a.interior ? ` · interior ${a.interior.toLowerCase()}` : ''}</div>${a.papeles ? `<div><small>Papeles</small>${a.papeles}</div>` : ''}
+        <div><small>Color</small>${a.color}${a.interior ? ` · interior ${a.interior.toLowerCase()}` : ''}</div>${a.papeles ? `<div><small>Papeles</small>${a.papeles}</div>` : ''}${a.placas ? `<div><small>Placas</small>${a.placas}</div>` : ''}
       </div>
       <ul class="equipo">${a.equipo.map(e => `<li>${e}</li>`).join('')}</ul>
-      <p class="nota">Datos de la publicación del vendedor. Cualquier prueba mecánica.</p>
+      <p class="prueba">🛠️ Cualquier prueba: trae a tu mecánico de confianza al lote. El auto no sale del lote, solo en prueba de manejo.</p>
+      <p class="nota">Datos de la publicación del vendedor.</p>
 
       <a class="btn wa" target="_blank" rel="noopener" href="${waLink(msg)}">💬 Me interesa</a>
       <a class="btn sec" target="_blank" rel="noopener" href="${waLink(`Hola, vi este auto en su página. Quiero agendar una prueba de manejo del ${nombre(a)} ${a.anio} ${a.color.toLowerCase()}.`)}">Agendar prueba de manejo</a>
@@ -303,6 +319,19 @@ function abrir(id){
   if (a.nfotos > 1) { $('fAnt').onclick = () => ver(n - 1); $('fSig').onclick = () => ver(n + 1); }
   $('minis').onclick = e => { const b = e.target.closest('button'); if (b) ver(Number(b.dataset.n)); };
   $('dlgIn').onkeydown = e => { if (e.key === 'ArrowLeft') ver(n - 1); if (e.key === 'ArrowRight') ver(n + 1); };
+  // Pantalla completa: tocar la foto abre el carrusel
+  const vVer = k => { ver(k); $('vImg').src = fotoN(a, n); $('vImg').alt = $('fotoGrande').alt; $('vCont').textContent = n + ' / ' + a.nfotos; };
+  $('fotoGrande').onclick = () => { vVer(n); $('visor').showModal(); };
+  $('vAnt').onclick = () => vVer(n - 1); $('vSig').onclick = () => vVer(n + 1);
+  $('vAnt').hidden = $('vSig').hidden = a.nfotos < 2;
+  $('vCerrar').onclick = () => $('visor').close();
+  $('visor').onkeydown = e => { if (e.key === 'ArrowLeft') vVer(n - 1); if (e.key === 'ArrowRight') vVer(n + 1); };
+  let x0 = null;
+  $('vImg').ontouchstart = e => { x0 = e.touches[0].clientX; };
+  $('vImg').ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) vVer(dx < 0 ? n + 1 : n - 1); };
+  let y0 = null;
+  $('fotoGrande').ontouchstart = e => { y0 = e.touches[0].clientX; };
+  $('fotoGrande').ontouchend = e => { if (y0 == null) return; const dx = e.changedTouches[0].clientX - y0; y0 = null; if (Math.abs(dx) > 40) { e.preventDefault(); ver(dx < 0 ? n + 1 : n - 1); } };
   $('mpCopiar').onclick = () => copiar($('mpTexto').value, 'Texto copiado. Pégalo en Marketplace.', $('mpTexto'));
   $('mpEnlace').onclick = () => copiar(enlaceAuto(a), 'Enlace copiado.');
   try { history.replaceState(null, '', '#' + slug(a)); } catch (e) {}
@@ -331,9 +360,10 @@ function textoMarketplace(a){
     a.km != null ? `• ${kmFmt(a.km)}` : '',
     `• ${a.trans}${a.motor ? ' · ' + a.motor : ''}`,
     a.papeles ? `• ${a.papeles}` : '',
+    a.placas ? `• ${a.placas}` : '',
     `• ${a.pasajeros} pasajeros · ${a.color}`,
     ...a.equipo.map(e => `• ${e}`),
-    '• Cualquier prueba',
+    '• Cualquier prueba: trae a tu mecánico al lote (el auto solo sale en prueba de manejo)',
     '',
     'Recibimos tu auto a cuenta.',
     `Más fotos: ${enlaceAuto(a)}`,
@@ -362,7 +392,7 @@ window.addEventListener('hashchange', abrirDesdeEnlace);
 
 $('formVende').addEventListener('submit', e => {
   e.preventDefault();
-  const t = `Hola, vi su página. Quiero vender (o dejar a cuenta) mi auto: ${$('vMarca').value} ${$('vAnio').value}, ${Number($('vKm').value).toLocaleString('es-MX')} km. ¿Cuánto me ofrecen?`;
+  const t = `Hola, vi su página. Quiero vender (o dejar a cuenta) mi auto: ${$('vMarca').value} ${$('vAnio').value}, ${Number($('vKm').value).toLocaleString('es-MX')} de recorrido (millas o km). ¿Cuánto me ofrecen?`;
   window.open(waLink(t), '_blank', 'noopener');
 });
 
