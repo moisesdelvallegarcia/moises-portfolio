@@ -130,7 +130,7 @@ ul.lista li{margin-bottom:6px}
   <div class="ceja">Propuesta de alcance · versión 1</div>
   <h1>Plataforma comercial conectada a redes</h1>
   <p class="lead">Un solo lugar donde entra cada cliente, venga de WhatsApp, Facebook, Instagram, anuncios, la página o la sucursal, y se le sigue la pista hasta la venta, midiendo la efectividad de cada red, vendedor y sucursal.</p>
-  <div class="meta"><span><b>Fecha:</b> 14 de diciembre de 2026</span><span><b>Preparó:</b> Moisés del Valle</span><span><b>Contiene:</b> alcance, integraciones, tecnología, operación, costos de terceros y límites</span></div>
+  <div class="meta"><span><b>Fecha:</b> 14 de diciembre de 2026</span><span><b>Preparó:</b> Moisés del Valle</span><span><b>Contiene:</b> alcance, integraciones, tecnología, operación, takt time, costos de terceros y límites</span></div>
   <nav class="indice" aria-label="Contenido">
     <a href="#objetivo">1. Objetivo</a><a href="#mapa">2. Mapa del sistema</a><a href="#modulos">3. Módulos y fases</a><a href="#integraciones">4. Integraciones</a><a href="#tecnologia">5. Tecnología</a><a href="#operacion">6. Operación</a><a href="#costos">7. Costos de terceros</a><a href="#limites">8. Límites y condiciones</a><a href="#requisitos">9. Qué se necesita de ustedes</a><a href="#tiempos">10. Tiempos</a><a href="#siguiente">11. Siguientes pasos</a>
   </nav>
@@ -177,6 +177,7 @@ ul.lista li{margin-bottom:6px}
       <div class="tit">Salidas</div>
       <div class="nodo"><span class="pt"></span><div>Tablero de efectividad<small>embudo, canal, vendedor, sucursal</small></div></div>
       <div class="nodo"><span class="pt"></span><div>Estadísticas de redes<small>alcance, interacción, anuncios</small></div></div>
+      <div class="nodo"><span class="pt"></span><div>Takt time de taller<small>ritmo vs capacidad real</small></div></div>
       <div class="nodo"><span class="pt"></span><div>ERP<small>clientes y ventas cerradas</small></div></div>
       <div class="nodo"><span class="pt"></span><div>Avisos diarios<small>por WhatsApp o correo</small></div></div>
       <div class="nodo"><span class="pt"></span><div>Exportación<small>Excel en cualquier momento</small></div></div>
@@ -220,12 +221,34 @@ ul.lista li{margin-bottom:6px}
     <div class="fase f3">
       <div class="cab"><h3>Fase 3 · Integración y extras</h3><span class="tiempo">a definir según su ERP</span></div>
       <ul>
+        <li>Takt time y tablero de producción (ver abajo)</li>
         <li>Conexión con su ERP (clientes y ventas cerradas)</li>
         <li>Cotizador interno con sus precios y PDF</li>
         <li>Reportes automáticos diarios o semanales</li>
         <li>Checador de personal con radio y selfie (opcional)</li>
       </ul>
     </div>
+  </div>
+  <div class="caja" id="takt">
+    <h3>Takt time: el ritmo que pide la venta</h3>
+    <p>El CRM sabe cuántas piezas se vendieron y para cuándo; el checador sabe cuántas horas reales hay en taller. Con las dos cosas se calcula el <b>takt time</b>: cada cuánto tiene que salir una pieza para entregar a tiempo.</p>
+    <p style="font-family:var(--titulo);font-size:22px;font-weight:700;text-transform:uppercase;margin:6px 0 12px">Takt time = tiempo disponible de producción ÷ piezas que piden los clientes</p>
+    <div class="envoltura-tabla" style="margin:0 0 12px"><table class="tabla">
+      <thead><tr><th>Ejemplo (semana, taller Vista Bella)</th><th class="num">Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Tiempo disponible: 6 días × 8 h, menos 1 h de comida y pausas</td><td class="num">42 h = 2,520 min</td></tr>
+        <tr><td>Piezas vendidas con entrega esa semana (del CRM)</td><td class="num">60 piezas</td></tr>
+        <tr><td>Takt time</td><td class="num">42 min por pieza</td></tr>
+        <tr><td>Tiempo real por pieza (registrado en taller)</td><td class="num">51 min</td></tr>
+        <tr><td>Resultado</td><td class="num">Van 9 min atrás por pieza: faltan ~10 piezas o un turno extra</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="lista" style="margin:0">
+      <li><b>Por línea y por taller:</b> ventanas, puertas, canceles y herrería tienen tiempos distintos; el takt se calcula por línea.</li>
+      <li><b>Alerta temprana:</b> si lo vendido supera la capacidad, el tablero avisa antes de comprometer fechas que no se pueden cumplir.</li>
+      <li><b>Para ventas:</b> el vendedor ve la fecha de entrega realista al cerrar, según la carga del taller.</li>
+      <li><b>Requisito:</b> registrar inicio y fin de cada orden en taller (un botón en el celular, igual que el checador).</li>
+    </ul>
   </div>
   <p>Demos funcionando, con datos de ejemplo:</p>
   <div class="demos">
