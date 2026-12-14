@@ -70,6 +70,7 @@ ul.lista li{margin-bottom:6px}
 .tabla td{padding:12px 14px;border-bottom:1px solid var(--linea);vertical-align:top}
 .tabla tr:last-child td{border-bottom:0}
 .tabla td:first-child{font-weight:700}
+.permisos td:not(:first-child){text-align:center}
 .tabla .num{text-align:right;white-space:nowrap}
 .envoltura-tabla{overflow-x:auto;margin:14px 0}
 #integraciones .tabla{min-width:640px}
@@ -130,9 +131,9 @@ ul.lista li{margin-bottom:6px}
   <div class="ceja">Propuesta de alcance · versión 1</div>
   <h1>Plataforma comercial conectada a redes</h1>
   <p class="lead">Un solo lugar donde entra cada cliente, venga de WhatsApp, Facebook, Instagram, anuncios, la página o la sucursal, y se le sigue la pista hasta la venta, midiendo la efectividad de cada red, vendedor y sucursal.</p>
-  <div class="meta"><span><b>Fecha:</b> 14 de diciembre de 2026</span><span><b>Preparó:</b> Moisés del Valle</span><span><b>Contiene:</b> alcance, integraciones, tecnología, operación, takt time, costos de terceros y límites</span></div>
+  <div class="meta"><span><b>Fecha:</b> 14 de diciembre de 2026</span><span><b>Preparó:</b> Moisés del Valle</span><span><b>Contiene:</b> alcance, integraciones, tecnología, operación, takt time, mantenimiento, permisos, propiedad, riesgos, costos de terceros y límites</span></div>
   <nav class="indice" aria-label="Contenido">
-    <a href="#objetivo">1. Objetivo</a><a href="#mapa">2. Mapa del sistema</a><a href="#modulos">3. Módulos y fases</a><a href="#integraciones">4. Integraciones</a><a href="#tecnologia">5. Tecnología</a><a href="#operacion">6. Operación</a><a href="#costos">7. Costos de terceros</a><a href="#limites">8. Límites y condiciones</a><a href="#requisitos">9. Qué se necesita de ustedes</a><a href="#tiempos">10. Tiempos</a><a href="#siguiente">11. Siguientes pasos</a>
+    <a href="#objetivo">1. Objetivo</a><a href="#mapa">2. Mapa del sistema</a><a href="#modulos">3. Módulos y fases</a><a href="#integraciones">4. Integraciones</a><a href="#tecnologia">5. Tecnología</a><a href="#operacion">6. Mantenimiento, permisos, propiedad y riesgos</a><a href="#costos">7. Costos de terceros</a><a href="#limites">8. Límites y condiciones</a><a href="#requisitos">9. Qué se necesita de ustedes</a><a href="#tiempos">10. Tiempos</a><a href="#siguiente">11. Siguientes pasos</a>
   </nav>
 </header>
 
@@ -208,7 +209,7 @@ ul.lista li{margin-bottom:6px}
     <div class="fase f2">
       <div class="cab"><h3>Fase 2 · Redes sociales</h3><span class="tiempo">3 a 6 semanas · depende de Meta</span></div>
       <ul>
-        <li>Bandeja única: WhatsApp, Messenger e Instagram</li>
+        <li>Bandeja única: WhatsApp, Messenger e Instagram, respondiendo directo desde el CRM</li>
         <li>Registro automático del cliente y su canal</li>
         <li>Responder desde el CRM, con respuestas rápidas</li>
         <li>Formularios de anuncios directo al CRM</li>
@@ -288,7 +289,7 @@ ul.lista li{margin-bottom:6px}
       <tr><td>Aplicación</td><td>Web responsiva; se puede "instalar" en el celular como app (PWA)</td></tr>
       <tr><td>Acceso</td><td>Usuario y contraseña por persona, con roles y permisos por sucursal</td></tr>
       <tr><td>Seguridad</td><td>Conexión cifrada (HTTPS), llaves de Meta guardadas cifradas, bitácora de quién cambió qué</td></tr>
-      <tr><td>Respaldos</td><td>Automáticos diarios, con restauración probada</td></tr>
+      <tr><td>Respaldos</td><td>Automáticos diarios (30 días) más copia semanal externa, con restauración probada</td></tr>
       <tr><td>Código</td><td>En repositorio con control de versiones; cada cambio queda registrado</td></tr>
     </tbody>
   </table></div>
@@ -296,15 +297,62 @@ ul.lista li{margin-bottom:6px}
 
 <section id="operacion">
   <div class="ceja">6</div>
-  <h2>Operación</h2>
+  <h2>Operación, propiedad y riesgos</h2>
+
+  <h3 id="mantenimiento">Mantenimiento, actualizaciones y mejoras</h3>
+  <div class="envoltura-tabla"><table class="tabla">
+    <thead><tr><th>Tipo</th><th>Qué incluye</th><th>Cómo se cubre</th></tr></thead>
+    <tbody>
+      <tr><td>Correctivo</td><td>Arreglar fallas: algo que funcionaba y dejó de funcionar</td><td>Incluido. Si detiene la operación, se atiende el mismo día hábil</td></tr>
+      <tr><td>Preventivo</td><td>Actualizaciones de seguridad, librerías, servidor y base de datos</td><td>Incluido, cada mes, fuera de horario de venta</td></tr>
+      <tr><td>Adaptativo</td><td>Ajustes cuando Meta, el ERP u otro proveedor cambian sus reglas o su API</td><td>Incluido</td></tr>
+      <tr><td>Mejoras</td><td>Funciones nuevas o cambios de proceso que no estén en este alcance</td><td>Se cotizan por escrito antes de hacerse; ustedes aprueban</td></tr>
+    </tbody>
+  </table></div>
   <ul class="lista">
-    <li><b>Soporte:</b> por WhatsApp en horario laboral; fallas que detienen la operación se atienden el mismo día.</li>
-    <li><b>Mantenimiento:</b> actualizaciones de seguridad y ajustes cuando Meta cambie sus reglas o su API.</li>
-    <li><b>Monitoreo:</b> aviso automático si una conexión (WhatsApp, Instagram, ERP) deja de recibir datos.</li>
-    <li><b>Capacitación:</b> una sesión por rol (dirección, gerentes, vendedores) y manual corto con capturas.</li>
-    <li><b>Sus datos son de ustedes:</b> se pueden exportar completos a Excel en cualquier momento, y si dejan el servicio se les entregan.</li>
-    <li><b>Mejoras nuevas:</b> lo que no esté en este alcance se cotiza aparte, por escrito, antes de hacerse.</li>
+    <li><b>Versiones:</b> cada cambio se prueba en una copia de pruebas antes de pasar al sistema real, y queda registrado qué cambió y cuándo.</li>
+    <li><b>Monitoreo:</b> aviso automático si el sistema cae o una conexión (WhatsApp, Instagram, ERP) deja de recibir datos.</li>
+    <li><b>Capacitación:</b> una sesión por rol y manual corto con capturas; sesión de repaso cuando entra personal nuevo.</li>
   </ul>
+
+  <h3 id="permisos">Usuarios y permisos</h3>
+  <p>Cada persona entra con su propia cuenta; nadie comparte contraseña. El acceso se da por rol y por sucursal, y se quita en un clic cuando alguien deja la empresa.</p>
+  <div class="envoltura-tabla"><table class="tabla permisos">
+    <thead><tr><th>Puede…</th><th>Dirección</th><th>Gerente de sucursal</th><th>Vendedor</th><th>Taller</th></tr></thead>
+    <tbody>
+      <tr><td>Ver clientes</td><td>Todos</td><td>Su sucursal</td><td>Los suyos</td><td>—</td></tr>
+      <tr><td>Responder mensajes de redes</td><td>Sí</td><td>Sí</td><td>Los suyos</td><td>—</td></tr>
+      <tr><td>Reasignar clientes</td><td>Sí</td><td>En su sucursal</td><td>—</td><td>—</td></tr>
+      <tr><td>Ver efectividad y ventas</td><td>Todo</td><td>Su sucursal</td><td>Lo suyo</td><td>—</td></tr>
+      <tr><td>Ver precios y cotizar</td><td>Sí</td><td>Sí</td><td>Sí</td><td>—</td></tr>
+      <tr><td>Registrar órdenes y tiempos de taller</td><td>Sí</td><td>Sí</td><td>—</td><td>Sí</td></tr>
+      <tr><td>Exportar a Excel</td><td>Sí</td><td>Su sucursal</td><td>—</td><td>—</td></tr>
+      <tr><td>Alta y baja de usuarios</td><td>Sí</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:13.5px;color:var(--tinta-3)">La tabla es una propuesta inicial; los permisos se ajustan a como ustedes trabajan. Cada acción importante (borrar, exportar, reasignar, cambiar precio) queda en bitácora con usuario, fecha y hora.</p>
+
+  <h3 id="propiedad">Propiedad</h3>
+  <ul class="lista">
+    <li><b>Los datos son de Excelencia:</b> clientes, conversaciones, ventas y registros. Se pueden exportar completos en cualquier momento y, si dejan el servicio, se entregan completos.</li>
+    <li><b>Las cuentas son de Excelencia:</b> Meta Business, WhatsApp, cuenta de anuncios, dominio y, si lo prefieren, el servidor y la base de datos quedan a su nombre. Yo entro como usuario con permisos, que ustedes pueden quitar.</li>
+    <li><b>El código:</b> se definen las condiciones en la propuesta económica (licencia de uso con mantenimiento, o entrega del código fuente). En cualquier caso, el sistema no queda "secuestrado": ustedes conservan sus datos y sus cuentas.</li>
+    <li><b>Confidencialidad:</b> la información de sus clientes y precios no se usa para nada fuera de su sistema; se puede firmar un acuerdo de confidencialidad.</li>
+  </ul>
+
+  <h3 id="riesgos">Riesgos, respaldos y continuidad</h3>
+  <div class="envoltura-tabla"><table class="tabla">
+    <thead><tr><th>Riesgo</th><th>Qué se hace</th></tr></thead>
+    <tbody>
+      <tr><td>Se pierden o dañan datos</td><td>Respaldo automático diario con 30 días de historial, más respaldo semanal fuera del proveedor principal. Restauración probada cada trimestre</td></tr>
+      <tr><td>Se cae el servidor</td><td>Proveedor en la nube con reinicio automático; monitoreo que avisa al momento. Mientras tanto, WhatsApp sigue funcionando en el celular</td></tr>
+      <tr><td>Meta suspende o cambia algo</td><td>Solo conexiones oficiales; el número sigue en la app de WhatsApp Business y los mensajes no se pierden</td></tr>
+      <tr><td>Acceso indebido</td><td>Cuentas personales, contraseñas seguras, verificación en dos pasos para dirección y gerentes, permisos por rol y bitácora</td></tr>
+      <tr><td>Un empleado se va con los clientes</td><td>Los clientes viven en el CRM, no en su celular; se le quita el acceso en un clic y su cartera se reasigna</td></tr>
+      <tr><td>Depender de una sola persona (yo)</td><td>Código en repositorio con historial, documentación técnica y de operación, y las cuentas a nombre de Excelencia, para que otro desarrollador pueda continuar</td></tr>
+      <tr><td>El equipo no lo usa</td><td>Capacitación por rol, recordatorios de seguimiento y tablero que muestra quién registra y quién no</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section id="costos">
