@@ -131,7 +131,7 @@ ul.lista li{margin-bottom:6px}
   <div class="ceja">Propuesta de alcance · versión 1</div>
   <h1>Plataforma comercial conectada a redes</h1>
   <p class="lead">Un solo lugar donde entra cada cliente, venga de WhatsApp, Facebook, Instagram, anuncios, la página o la sucursal, y se le sigue la pista hasta la venta, midiendo la efectividad de cada red, vendedor y sucursal.</p>
-  <div class="meta"><span><b>Fecha:</b> 14 de diciembre de 2026</span><span><b>Preparó:</b> Moisés del Valle</span><span><b>Contiene:</b> alcance, integraciones, tecnología, operación, takt time, mantenimiento, permisos, propiedad, riesgos, costos de terceros y límites</span></div>
+  <div class="meta"><span><b>Fecha:</b> 14 de diciembre de 2026</span><span><b>Preparó:</b> Moisés del Valle</span><span><b>Contiene:</b> alcance, integraciones (redes, ERP, Google Calendar), tecnología, operación, takt time, mantenimiento, permisos, propiedad, riesgos, costos de terceros y límites</span></div>
   <nav class="indice" aria-label="Contenido">
     <a href="#objetivo">1. Objetivo</a><a href="#mapa">2. Mapa del sistema</a><a href="#modulos">3. Módulos y fases</a><a href="#integraciones">4. Integraciones</a><a href="#tecnologia">5. Tecnología</a><a href="#operacion">6. Mantenimiento, permisos, propiedad y riesgos</a><a href="#costos">7. Costos de terceros</a><a href="#limites">8. Límites y condiciones</a><a href="#requisitos">9. Qué se necesita de ustedes</a><a href="#tiempos">10. Tiempos</a><a href="#siguiente">11. Siguientes pasos</a>
   </nav>
@@ -180,6 +180,7 @@ ul.lista li{margin-bottom:6px}
       <div class="nodo"><span class="pt"></span><div>Estadísticas de redes<small>alcance, interacción, anuncios</small></div></div>
       <div class="nodo"><span class="pt"></span><div>Takt time de taller<small>ritmo vs capacidad real</small></div></div>
       <div class="nodo"><span class="pt"></span><div>ERP<small>clientes y ventas cerradas</small></div></div>
+      <div class="nodo"><span class="pt"></span><div>Google Calendar<small>visitas y seguimientos agendados</small></div></div>
       <div class="nodo"><span class="pt"></span><div>Avisos diarios<small>por WhatsApp o correo</small></div></div>
       <div class="nodo"><span class="pt"></span><div>Exportación<small>Excel en cualquier momento</small></div></div>
     </div>
@@ -198,6 +199,7 @@ ul.lista li{margin-bottom:6px}
         <li>Embudo con sus etapas y motivos de pérdida</li>
         <li>Asignación por sucursal y vendedor</li>
         <li>Seguimientos, recordatorios y "hoy toca"</li>
+        <li>Citas y seguimientos en Google Calendar</li>
         <li>Tablero de efectividad completo</li>
         <li>Captura desde la página web</li>
         <li>Usuarios con roles: dirección, gerente, vendedor</li>
@@ -272,11 +274,12 @@ ul.lista li{margin-bottom:6px}
       <tr><td>Instagram</td><td>Mensajes directos en la bandeja</td><td>Cuenta profesional ligada a la página de Facebook</td><td>Solo cuentas profesionales; no aplica a cuentas personales</td></tr>
       <tr><td>Anuncios de Meta</td><td>Formularios de anuncios entran como contacto; gasto y resultados por campaña</td><td>Acceso a su cuenta publicitaria</td><td>Meta guarda histórico limitado y a veces retira métricas</td></tr>
       <tr><td>Estadísticas de redes</td><td>Alcance, interacciones y seguidores por publicación y por periodo</td><td>Permisos de lectura de la página e Instagram</td><td>Lo que Meta exponga en su API en ese momento</td></tr>
-      <tr><td>ERP</td><td>Llevar clientes y ventas cerradas al ERP, o traer facturación para confirmar el cierre</td><td>Saber qué ERP usan y si tiene API o acceso a base de datos</td><td>Si no tiene conexión, se hace por archivos de exportación programados</td></tr>
+      <tr><td>ERP</td><td>Llevar clientes y ventas cerradas al ERP, o traer facturación para confirmar el cierre</td><td>Su ERP es a la medida: saber en qué base de datos está, si tiene API y quién lo mantiene</td><td>Si no tiene conexión, se hace por archivos de exportación programados</td></tr>
+      <tr><td>Google Calendar</td><td>Cada visita a sucursal o seguimiento se agenda solo en el calendario del vendedor, con recordatorio; si la cita se mueve en el calendario, se actualiza en el CRM. Calendario por sucursal para el gerente</td><td>Cuentas de Google (Gmail o Google Workspace) de cada vendedor, que autorizan la conexión una vez</td><td>Cada vendedor puede desconectar su calendario cuando quiera</td></tr>
       <tr><td>Página web</td><td>Formularios y armado de proyecto entran al CRM</td><td>Ninguno</td><td>—</td></tr>
     </tbody>
   </table></div>
-  <div class="caja azul"><h3>Pendiente: su ERP</h3><p style="margin:0">La integración depende de cuál usen (por ejemplo Aspel, CONTPAQi, SAP Business One, Odoo, Microsip u otro) y de cómo lo tienen instalado. Con ese dato se define el alcance exacto de la Fase 3.</p></div>
+  <div class="caja azul"><h3>Su ERP a la medida</h3><p>Como es desarrollo propio, se puede ligar directo. Hay tres caminos, de mejor a más sencillo:</p><ul class="lista" style="margin:0"><li><b>API del ERP:</b> si ya tiene, o su desarrollador agrega un par de puntos de conexión (clientes y ventas).</li><li><b>Base de datos:</b> acceso de solo lectura a las tablas necesarias, más una tabla de intercambio para lo que el CRM envía.</li><li><b>Archivos programados:</b> exportación automática diaria si no se puede ninguna de las anteriores.</li></ul><p style="margin:12px 0 0">Para elegir: en qué base de datos está (SQL Server, MySQL u otra), si tiene API y quién le da mantenimiento, para coordinarnos con esa persona.</p></div>
 </section>
 
 <section id="tecnologia">
@@ -397,7 +400,8 @@ ul.lista li{margin-bottom:6px}
     <li>El número de WhatsApp que se va a conectar y en qué celular está hoy.</li>
     <li>Lista de sucursales, vendedores y quién ve qué.</li>
     <li>Sus contactos y cotizaciones actuales en Excel, si los tienen.</li>
-    <li>Qué ERP usan y quién lo administra.</li>
+    <li>Datos técnicos de su ERP y contacto de quien lo mantiene.</li>
+    <li>Cuentas de Google de los vendedores, para conectar sus calendarios.</li>
     <li>Una persona de su lado como responsable del proyecto.</li>
   </ul>
 </section>
