@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta de alcance · CRM Excelencia</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../nueva/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#f5f4f0; --sup:#fff; --sup-2:#f8f7f4;
+  --tinta:#1b2023; --tinta-2:#434b51; --tinta-3:#6d767c;
+  --linea:#dedad2; --marca:#2f86a6; --marca-osc:#1f6680; --marca-claro:#e3f0f5;
+  --bien:#1d8a4e; --bien-claro:#e2f3e9; --aviso:#a86a00; --aviso-claro:#fdf1d8;
+  --titulo:'Barlow Condensed','Arial Narrow',sans-serif;
+  --texto:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 var(--texto);overflow-x:hidden}
+a{color:var(--marca-osc)}
+.hoja{max-width:920px;margin:0 auto;padding:0 24px 80px}
+@media (max-width:600px){.hoja{padding:0 16px 60px}body{font-size:15px}}
+.portada{padding:56px 0 36px;border-bottom:2px solid var(--tinta);margin-bottom:12px}
+.portada .marca{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.portada .marca img{height:42px}
+.portada .marca span{font-size:13px;color:var(--tinta-3);font-weight:700;line-height:1.3}
+.ceja{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--marca-osc)}
+h1,h2,h3{font-family:var(--titulo);font-weight:700;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,72px);margin:10px 0 16px}
+.portada p.lead{font-size:19px;color:var(--tinta-2);max-width:680px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:14px;color:var(--tinta-3)}
+.meta b{color:var(--tinta);font-weight:700}
+.indice{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.indice a{font-size:13px;font-weight:700;text-decoration:none;color:var(--tinta-2);background:var(--sup);border:1px solid var(--linea);border-radius:999px;padding:6px 12px}
+.indice a:hover{border-color:var(--tinta-3);color:var(--tinta)}
+section{padding:44px 0 8px;scroll-margin-top:12px}
+h2{font-size:clamp(32px,4.6vw,44px);margin:8px 0 14px}
+h2 .n{color:var(--marca);margin-right:10px}
+h3{font-size:22px;margin:24px 0 8px}
+p{margin:0 0 14px}
+.sub{color:var(--tinta-2);font-size:17px;max-width:720px}
+ul.lista{padding-left:20px;margin:0 0 14px}
+ul.lista li{margin-bottom:6px}
+.caja{background:var(--sup);border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);margin:14px 0}
+.caja.azul{background:var(--marca-claro);box-shadow:none}
+.caja.amarilla{background:var(--aviso-claro);box-shadow:none}
+.caja h3{margin-top:0}
+
+/* Mapa del sistema */
+.mapa{display:grid;grid-template-columns:1fr 44px 1.15fr 44px 1fr;align-items:stretch;gap:0;margin:20px 0}
+.col-m{display:flex;flex-direction:column;gap:8px}
+.col-m .tit{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-3);margin-bottom:2px}
+.nodo{background:var(--sup);border:1px solid var(--linea);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.nodo small{display:block;font-weight:500;color:var(--tinta-3);font-size:12.5px}
+.nodo .pt{width:8px;height:8px;border-radius:50%;background:var(--marca);flex:none}
+.nucleo{background:var(--tinta);color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.nucleo b{font:700 26px/1 var(--titulo);text-transform:uppercase}
+.nucleo div{background:rgba(255,255,255,.08);border-radius:8px;padding:7px 10px;font-size:13.5px;font-weight:600}
+.flecha{display:flex;align-items:center;justify-content:center;color:var(--tinta-3)}
+.flecha svg{width:28px;height:28px}
+@media (max-width:760px){.mapa{grid-template-columns:1fr}.flecha{height:40px}.flecha svg{transform:rotate(90deg)}}
+
+/* Tablas */
+.tabla{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--sup);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)}
+.tabla th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3);background:var(--sup-2);padding:11px 14px;border-bottom:1px solid var(--linea)}
+.tabla td{padding:12px 14px;border-bottom:1px solid var(--linea);vertical-align:top}
+.tabla tr:last-child td{border-bottom:0}
+.tabla td:first-child{font-weight:700}
+.tabla .num{text-align:right;white-space:nowrap}
+.envoltura-tabla{overflow-x:auto;margin:14px 0}
+#integraciones .tabla{min-width:640px}
+@media (max-width:600px){.tabla{font-size:13.5px}.tabla td,.tabla th{padding:10px}}
+
+/* Fases */
+.fases{display:grid;gap:14px;margin:16px 0}
+.fase{background:var(--sup);border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);border-left:5px solid var(--marca)}
+.fase.f2{border-left-color:#5aa6c2}
+.fase.f3{border-left-color:#9cc6d6}
+.fase .cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.fase h3{margin:0}
+.fase .tiempo{font-size:13px;font-weight:800;background:var(--sup-2);border:1px solid var(--linea);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.fase ul{columns:2;column-gap:28px;padding-left:18px;margin:0}
+.fase li{margin-bottom:5px;break-inside:avoid}
+@media (max-width:640px){.fase ul{columns:1}}
+
+/* Cronograma */
+.crono{margin:18px 0;background:var(--sup);border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);overflow-x:auto}
+.crono-g{display:grid;grid-template-columns:170px repeat(16,minmax(22px,1fr));gap:4px 2px;align-items:center;min-width:560px;font-size:13px}
+.crono-g .et{font-weight:700;padding-right:8px}
+.crono-g .sem{font-size:11px;color:var(--tinta-3);text-align:center}
+.crono-g .b{height:20px;border-radius:4px;background:var(--marca)}
+.crono-g .b.meta-b{background:repeating-linear-gradient(135deg,#cfe5ee 0 6px,#e3f0f5 6px 12px);border:1px dashed var(--marca)}
+.crono-g .b.c2{background:#5aa6c2}
+.crono-g .b.c3{background:#9cc6d6}
+.crono .nota{font-size:13px;color:var(--tinta-3);margin:12px 0 0}
+
+/* Demos */
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.demo{background:var(--sup);border-radius:12px;padding:16px;text-decoration:none;color:var(--tinta);box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);border:1px solid transparent}
+.demo:hover{border-color:var(--marca)}
+.demo b{display:block;font:700 21px/1.1 var(--titulo);text-transform:uppercase;margin-bottom:4px}
+.demo span{font-size:13.5px;color:var(--tinta-2)}
+@media (max-width:700px){.demos{grid-template-columns:1fr}}
+
+.pasos{counter-reset:p;list-style:none;padding:0;margin:14px 0}
+.pasos li{counter-increment:p;position:relative;padding:0 0 16px 48px}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.pasos b{display:block}
+.pie{margin-top:48px;padding-top:20px;border-top:1px solid var(--linea);font-size:13.5px;color:var(--tinta-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.imprimir{position:fixed;right:18px;bottom:18px;background:var(--tinta);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media print{
+  body{background:#fff;font-size:12.5px}
+  .imprimir,.indice{display:none}
+  section{padding-top:20px;break-inside:auto}
+  .caja,.fase,.tabla,.crono,.demo{box-shadow:none;border:1px solid var(--linea)}
+  .fase,.caja{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="hoja">
+
+<header class="portada">
+  <div class="marca"><img src="../nueva/img/logo.png" alt="Grupo Excelencia en Aluminio y Herrería" height="42"><span>Preparado para<br>Grupo Excelencia en Aluminio y Herrería</span></div>
+  <div class="ceja">Propuesta de alcance · versión 1</div>
+  <h1>Plataforma comercial conectada a redes</h1>
+  <p class="lead">Un solo lugar donde entra cada cliente, venga de WhatsApp, Facebook, Instagram, anuncios, la página o la sucursal, y se le sigue la pista hasta la venta, midiendo la efectividad de cada red, vendedor y sucursal.</p>
+  <div class="meta"><span><b>Fecha:</b> 14 de diciembre de 2026</span><span><b>Preparó:</b> Moisés del Valle</span><span><b>Contiene:</b> alcance, integraciones, tecnología, operación, costos de terceros y límites</span></div>
+  <nav class="indice" aria-label="Contenido">
+    <a href="#objetivo">1. Objetivo</a><a href="#mapa">2. Mapa del sistema</a><a href="#modulos">3. Módulos y fases</a><a href="#integraciones">4. Integraciones</a><a href="#tecnologia">5. Tecnología</a><a href="#operacion">6. Operación</a><a href="#costos">7. Costos de terceros</a><a href="#limites">8. Límites y condiciones</a><a href="#requisitos">9. Qué se necesita de ustedes</a><a href="#tiempos">10. Tiempos</a><a href="#siguiente">11. Siguientes pasos</a>
+  </nav>
+</header>
+
+<section id="objetivo">
+  <div class="ceja">1</div>
+  <h2>Objetivo</h2>
+  <p class="sub">Que ningún contacto se pierda y que la dirección sepa, con números, qué canal, qué vendedor y qué sucursal convierten mejor, desde el primer mensaje hasta el cierre.</p>
+  <ul class="lista">
+    <li><b>Todo entra solo:</b> cada mensaje de redes o solicitud de la página crea o actualiza al cliente, marcado con el canal de origen.</li>
+    <li><b>Embudo propio de Excelencia:</b> nuevo → contactado → visitó sucursal → cotizado → ganado o perdido (con motivo). Las etapas se ajustan a su proceso real.</li>
+    <li><b>La visita a sucursal como meta:</b> se registra y se mide, porque es su ventaja: que el cliente vea las piezas en persona.</li>
+    <li><b>Medición completa:</b> tasa de cierre, tiempo de respuesta, días al cierre, ventas por canal, vendedor y sucursal, y costo por venta cuando hay publicidad.</li>
+  </ul>
+</section>
+
+<section id="mapa">
+  <div class="ceja">2</div>
+  <h2>Mapa del sistema</h2>
+  <p class="sub">Qué entra, qué hace el sistema y qué sale.</p>
+  <div class="mapa" role="img" aria-label="Entradas: WhatsApp, Messenger, Instagram, anuncios de Meta, página web y sucursal. Núcleo: CRM con contactos, embudo, seguimiento, cotizaciones internas y usuarios. Salidas: tablero de efectividad, estadísticas de redes y anuncios, ERP y avisos.">
+    <div class="col-m">
+      <div class="tit">Entradas</div>
+      <div class="nodo"><span class="pt"></span><div>WhatsApp<small>mensajes de clientes</small></div></div>
+      <div class="nodo"><span class="pt"></span><div>Facebook Messenger<small>mensajes de la página</small></div></div>
+      <div class="nodo"><span class="pt"></span><div>Instagram<small>mensajes directos</small></div></div>
+      <div class="nodo"><span class="pt"></span><div>Anuncios de Meta<small>formularios de contacto</small></div></div>
+      <div class="nodo"><span class="pt"></span><div>Página web<small>formulario / armado de proyecto</small></div></div>
+      <div class="nodo"><span class="pt"></span><div>Sucursal y teléfono<small>captura del vendedor</small></div></div>
+    </div>
+    <div class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></div>
+    <div class="nucleo">
+      <b>CRM Excelencia</b>
+      <div>Contactos e historial completo</div>
+      <div>Embudo y asignación por sucursal</div>
+      <div>Seguimientos y recordatorios</div>
+      <div>Bandeja única de mensajes</div>
+      <div>Cotizador interno con sus precios</div>
+      <div>Usuarios, roles y bitácora</div>
+    </div>
+    <div class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></div>
+    <div class="col-m">
+      <div class="tit">Salidas</div>
+      <div class="nodo"><span class="pt"></span><div>Tablero de efectividad<small>embudo, canal, vendedor, sucursal</small></div></div>
+      <div class="nodo"><span class="pt"></span><div>Estadísticas de redes<small>alcance, interacción, anuncios</small></div></div>
+      <div class="nodo"><span class="pt"></span><div>ERP<small>clientes y ventas cerradas</small></div></div>
+      <div class="nodo"><span class="pt"></span><div>Avisos diarios<small>por WhatsApp o correo</small></div></div>
+      <div class="nodo"><span class="pt"></span><div>Exportación<small>Excel en cualquier momento</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="modulos">
+  <div class="ceja">3</div>
+  <h2>Módulos y fases</h2>
+  <p class="sub">Se construye por fases para que lo usen desde el primer mes, mientras Meta aprueba las conexiones de redes en paralelo.</p>
+  <div class="fases">
+    <div class="fase">
+      <div class="cab"><h3>Fase 1 · Base del CRM</h3><span class="tiempo">4 a 6 semanas</span></div>
+      <ul>
+        <li>Contactos con historial, notas y archivos</li>
+        <li>Embudo con sus etapas y motivos de pérdida</li>
+        <li>Asignación por sucursal y vendedor</li>
+        <li>Seguimientos, recordatorios y "hoy toca"</li>
+        <li>Tablero de efectividad completo</li>
+        <li>Captura desde la página web</li>
+        <li>Usuarios con roles: dirección, gerente, vendedor</li>
+        <li>Importación de sus contactos actuales (Excel)</li>
+        <li>Funciona en compu y celular, sin instalar</li>
+        <li>Capacitación por rol y manual</li>
+      </ul>
+    </div>
+    <div class="fase f2">
+      <div class="cab"><h3>Fase 2 · Redes sociales</h3><span class="tiempo">3 a 6 semanas · depende de Meta</span></div>
+      <ul>
+        <li>Bandeja única: WhatsApp, Messenger e Instagram</li>
+        <li>Registro automático del cliente y su canal</li>
+        <li>Responder desde el CRM, con respuestas rápidas</li>
+        <li>Formularios de anuncios directo al CRM</li>
+        <li>Estadísticas de página e Instagram</li>
+        <li>Gasto de anuncios y costo por contacto y por venta</li>
+        <li>Plantillas de WhatsApp para seguimiento</li>
+        <li>Atribución: qué campaña trajo cada venta</li>
+      </ul>
+    </div>
+    <div class="fase f3">
+      <div class="cab"><h3>Fase 3 · Integración y extras</h3><span class="tiempo">a definir según su ERP</span></div>
+      <ul>
+        <li>Conexión con su ERP (clientes y ventas cerradas)</li>
+        <li>Cotizador interno con sus precios y PDF</li>
+        <li>Reportes automáticos diarios o semanales</li>
+        <li>Checador de personal con radio y selfie (opcional)</li>
+      </ul>
+    </div>
+  </div>
+  <p>Demos funcionando, con datos de ejemplo:</p>
+  <div class="demos">
+    <a class="demo" href="../crm/" target="_blank" rel="noopener"><b>CRM</b><span>Tablero, bandeja de redes y efectividad del embudo</span></a>
+    <a class="demo" href="../nueva/#cotizar" target="_blank" rel="noopener"><b>Página + solicitud</b><span>El cliente arma su proyecto y cae al CRM, sin precios</span></a>
+    <a class="demo" href="../checador/" target="_blank" rel="noopener"><b>Checador</b><span>Entrada y salida con radio de 100 m y selfie</span></a>
+  </div>
+</section>
+
+<section id="integraciones">
+  <div class="ceja">4</div>
+  <h2>Integraciones</h2>
+  <p class="sub">Todas por las conexiones oficiales de cada plataforma, nada de "trucos" que se caen o ponen en riesgo sus cuentas.</p>
+  <div class="envoltura-tabla"><table class="tabla">
+    <thead><tr><th>Integración</th><th>Qué hace</th><th>Requisito</th><th>Límite a considerar</th></tr></thead>
+    <tbody>
+      <tr><td>WhatsApp</td><td>Recibir y responder mensajes desde el CRM; plantillas de seguimiento</td><td>WhatsApp Business Platform (API oficial de Meta) con negocio verificado</td><td>Fuera de 24 h desde el último mensaje del cliente, solo plantillas aprobadas, con costo por mensaje</td></tr>
+      <tr><td>Mismo número</td><td>Seguir usando su número actual en la app de WhatsApp Business y a la vez en el CRM ("coexistencia")</td><td>Que hoy el número esté activo en WhatsApp Business app</td><td>Se desconectan los dispositivos vinculados y queda solo el celular principal</td></tr>
+      <tr><td>Facebook Messenger</td><td>Mensajes de su página en la bandeja</td><td>Página de Facebook y permisos aprobados por Meta</td><td>Ventana de respuesta estándar de 24 h</td></tr>
+      <tr><td>Instagram</td><td>Mensajes directos en la bandeja</td><td>Cuenta profesional ligada a la página de Facebook</td><td>Solo cuentas profesionales; no aplica a cuentas personales</td></tr>
+      <tr><td>Anuncios de Meta</td><td>Formularios de anuncios entran como contacto; gasto y resultados por campaña</td><td>Acceso a su cuenta publicitaria</td><td>Meta guarda histórico limitado y a veces retira métricas</td></tr>
+      <tr><td>Estadísticas de redes</td><td>Alcance, interacciones y seguidores por publicación y por periodo</td><td>Permisos de lectura de la página e Instagram</td><td>Lo que Meta exponga en su API en ese momento</td></tr>
+      <tr><td>ERP</td><td>Llevar clientes y ventas cerradas al ERP, o traer facturación para confirmar el cierre</td><td>Saber qué ERP usan y si tiene API o acceso a base de datos</td><td>Si no tiene conexión, se hace por archivos de exportación programados</td></tr>
+      <tr><td>Página web</td><td>Formularios y armado de proyecto entran al CRM</td><td>Ninguno</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="caja azul"><h3>Pendiente: su ERP</h3><p style="margin:0">La integración depende de cuál usen (por ejemplo Aspel, CONTPAQi, SAP Business One, Odoo, Microsip u otro) y de cómo lo tienen instalado. Con ese dato se define el alcance exacto de la Fase 3.</p></div>
+</section>
+
+<section id="tecnologia">
+  <div class="ceja">5</div>
+  <h2>Tecnología</h2>
+  <div class="envoltura-tabla"><table class="tabla">
+    <tbody>
+      <tr><td>Lenguaje</td><td>JavaScript / TypeScript con Node.js</td></tr>
+      <tr><td>Base de datos</td><td>PostgreSQL administrada en la nube</td></tr>
+      <tr><td>Aplicación</td><td>Web responsiva; se puede "instalar" en el celular como app (PWA)</td></tr>
+      <tr><td>Acceso</td><td>Usuario y contraseña por persona, con roles y permisos por sucursal</td></tr>
+      <tr><td>Seguridad</td><td>Conexión cifrada (HTTPS), llaves de Meta guardadas cifradas, bitácora de quién cambió qué</td></tr>
+      <tr><td>Respaldos</td><td>Automáticos diarios, con restauración probada</td></tr>
+      <tr><td>Código</td><td>En repositorio con control de versiones; cada cambio queda registrado</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="operacion">
+  <div class="ceja">6</div>
+  <h2>Operación</h2>
+  <ul class="lista">
+    <li><b>Soporte:</b> por WhatsApp en horario laboral; fallas que detienen la operación se atienden el mismo día.</li>
+    <li><b>Mantenimiento:</b> actualizaciones de seguridad y ajustes cuando Meta cambie sus reglas o su API.</li>
+    <li><b>Monitoreo:</b> aviso automático si una conexión (WhatsApp, Instagram, ERP) deja de recibir datos.</li>
+    <li><b>Capacitación:</b> una sesión por rol (dirección, gerentes, vendedores) y manual corto con capturas.</li>
+    <li><b>Sus datos son de ustedes:</b> se pueden exportar completos a Excel en cualquier momento, y si dejan el servicio se les entregan.</li>
+    <li><b>Mejoras nuevas:</b> lo que no esté en este alcance se cotiza aparte, por escrito, antes de hacerse.</li>
+  </ul>
+</section>
+
+<section id="costos">
+  <div class="ceja">7</div>
+  <h2>Costos de terceros</h2>
+  <p class="sub">Lo que cobran las plataformas por usarse, aparte del desarrollo. Son aproximados y se pagan directo a cada proveedor, a nombre de Excelencia.</p>
+  <div class="envoltura-tabla"><table class="tabla">
+    <thead><tr><th>Concepto</th><th>Proveedor</th><th class="num">Aproximado</th></tr></thead>
+    <tbody>
+      <tr><td>Servidor de la aplicación</td><td>Nube (Render, Cloudflare o similar)</td><td class="num">$0 – $25 USD / mes</td></tr>
+      <tr><td>Base de datos y respaldos</td><td>PostgreSQL administrada (Supabase o similar)</td><td class="num">$0 – $25 USD / mes</td></tr>
+      <tr><td>WhatsApp · responder a clientes</td><td>Meta</td><td class="num">1,000 gratis al mes por número; después ≈ $0.009 USD c/u</td></tr>
+      <tr><td>WhatsApp · avisos y recordatorios</td><td>Meta</td><td class="num">≈ $0.01 USD por mensaje</td></tr>
+      <tr><td>WhatsApp · promociones</td><td>Meta</td><td class="num">≈ $0.03 – $0.05 USD por mensaje</td></tr>
+      <tr><td>Messenger e Instagram</td><td>Meta</td><td class="num">Sin costo</td></tr>
+      <tr><td>Dominio</td><td>El que ya pagan</td><td class="num">Sin cambio</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:13.5px;color:var(--tinta-3)">Tarifas de Meta para México vigentes a diciembre de 2026; Meta puede ajustarlas al inicio de cada trimestre. El servidor y la base de datos arrancan en planes gratuitos y suben solo si el volumen lo pide.</p>
+</section>
+
+<section id="limites">
+  <div class="ceja">8</div>
+  <h2>Límites y condiciones</h2>
+  <ul class="lista">
+    <li><b>Los tiempos de Meta no dependen de nosotros:</b> la verificación del negocio y la aprobación de permisos pueden tardar de días a varias semanas. Por eso la Fase 1 arranca sin esperar.</li>
+    <li><b>Ventana de 24 horas en WhatsApp:</b> después de 24 h sin mensaje del cliente, solo se pueden mandar plantillas aprobadas por Meta, y tienen costo.</li>
+    <li><b>Mensajes anteriores:</b> las conversaciones que ya existen antes de conectar no siempre se pueden importar completas; el historial arranca desde la conexión.</li>
+    <li><b>Datos de perfil:</b> Meta no comparte datos personales del usuario más allá de su nombre y el mensaje; el teléfono o correo se obtienen cuando el cliente los da.</li>
+    <li><b>Atribución de ventas:</b> saber qué anuncio trajo cada venta requiere que el cliente entre por ese anuncio; los que llegan "de boca en boca" se registran como sucursal o recomendación.</li>
+    <li><b>ERP:</b> el alcance de la conexión depende de lo que permita su sistema; se confirma antes de cotizar la Fase 3.</li>
+    <li><b>Disciplina de uso:</b> el sistema mide lo que el equipo registra. Si una visita o venta no se marca, no aparece en los números; por eso la capacitación y los recordatorios son parte del alcance.</li>
+  </ul>
+</section>
+
+<section id="requisitos">
+  <div class="ceja">9</div>
+  <h2>Qué se necesita de ustedes</h2>
+  <ul class="lista">
+    <li>Acceso de administrador a su Meta Business Suite (página de Facebook, Instagram y cuenta de anuncios).</li>
+    <li>Documentos para verificar el negocio ante Meta (RFC y comprobante de domicilio de la empresa).</li>
+    <li>El número de WhatsApp que se va a conectar y en qué celular está hoy.</li>
+    <li>Lista de sucursales, vendedores y quién ve qué.</li>
+    <li>Sus contactos y cotizaciones actuales en Excel, si los tienen.</li>
+    <li>Qué ERP usan y quién lo administra.</li>
+    <li>Una persona de su lado como responsable del proyecto.</li>
+  </ul>
+</section>
+
+<section id="tiempos">
+  <div class="ceja">10</div>
+  <h2>Tiempos</h2>
+  <div class="crono">
+    <div class="crono-g" role="img" aria-label="Cronograma de 16 semanas: Fase 1 semanas 1 a 6; trámite con Meta semanas 1 a 5 en paralelo; Fase 2 semanas 6 a 11; Fase 3 semanas 11 a 16 según ERP.">
+      <span></span>
+    </div>
+    <p class="nota">Semanas aproximadas desde el arranque. El trámite con Meta corre en paralelo a la Fase 1; si Meta aprueba antes, la Fase 2 se adelanta.</p>
+  </div>
+</section>
+
+<section id="siguiente">
+  <div class="ceja">11</div>
+  <h2>Siguientes pasos</h2>
+  <ol class="pasos">
+    <li><b>Ustedes</b>Me comparten cómo trabajan hoy: canales, vendedores y sucursales, seguimiento actual, volumen mensual y qué ERP usan.</li>
+    <li><b>Yo</b>Ajusto este alcance con esos datos y les entrego la propuesta económica por fase.</li>
+    <li><b>Arranque</b>Fase 1 y trámite con Meta al mismo tiempo, para que en las primeras semanas ya estén registrando clientes.</li>
+  </ol>
+  <div class="caja amarilla"><p style="margin:0">Los demos usan datos inventados. Los costos de terceros son aproximados y se confirman al contratar cada servicio.</p></div>
+</section>
+
+<footer class="pie"><span>Moisés del Valle · <a href="https://moisesdelvalle.com" target="_blank" rel="noopener">moisesdelvalle.com</a></span><span>Propuesta de alcance v1 · 14 dic 2026</span></footer>
+</div>
+<button class="imprimir" onclick="print()">Guardar en PDF</button>
+
+<script>
+// Cronograma (16 semanas)
+(() => {
+  const g = document.querySelector('.crono-g');
+  const filas = [
+    ['Fase 1 · Base del CRM', 1, 6, ''],
+    ['Trámite con Meta', 1, 5, 'meta-b'],
+    ['Fase 2 · Redes', 6, 11, 'c2'],
+    ['Fase 3 · ERP y extras', 11, 16, 'c3'],
+  ];
+  let h = '<span></span>' + Array.from({length:16}, (_,i) => `<span class="sem">${i+1}</span>`).join('');
+  filas.forEach(([n,a,b,c]) => { h += `<span class="et">${n}</span>` + (a > 1 ? `<span style="grid-column:span ${a-1}"></span>` : '') + `<span class="b ${c}" style="grid-column:span ${b-a+1}" title="${n}: semanas ${a} a ${b}"></span>` + (b < 16 ? `<span style="grid-column:span ${16-b}"></span>` : ''); });
+  g.innerHTML = h;
+})();
+</script>
+</body>
+</html>
