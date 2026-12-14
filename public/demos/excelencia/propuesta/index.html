@@ -107,6 +107,8 @@ ul.lista li{margin-bottom:6px}
 .demo span{font-size:13.5px;color:var(--tinta-2)}
 @media (max-width:700px){.demos{grid-template-columns:1fr}}
 
+ol.ventaja{padding-left:22px;margin:0}
+ol.ventaja li{margin-bottom:8px}
 .pasos{counter-reset:p;list-style:none;padding:0;margin:14px 0}
 .pasos li{counter-increment:p;position:relative;padding:0 0 16px 48px}
 .pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
@@ -133,7 +135,7 @@ ul.lista li{margin-bottom:6px}
   <p class="lead">Un solo lugar donde entra cada cliente, venga de WhatsApp, Facebook, Instagram, anuncios, la página o la sucursal, y se le sigue la pista hasta la venta, midiendo la efectividad de cada red, vendedor y sucursal.</p>
   <div class="meta"><span><b>Fecha:</b> 14 de diciembre de 2026</span><span><b>Preparó:</b> Moisés del Valle</span><span><b>Contiene:</b> alcance, integraciones (redes, ERP, Google Calendar), tecnología, operación, takt time, mantenimiento, permisos, propiedad, riesgos, costos de terceros y límites</span></div>
   <nav class="indice" aria-label="Contenido">
-    <a href="#objetivo">1. Objetivo</a><a href="#mapa">2. Mapa del sistema</a><a href="#modulos">3. Módulos y fases</a><a href="#integraciones">4. Integraciones</a><a href="#tecnologia">5. Tecnología</a><a href="#operacion">6. Mantenimiento, permisos, propiedad y riesgos</a><a href="#costos">7. Costos de terceros</a><a href="#limites">8. Límites y condiciones</a><a href="#requisitos">9. Qué se necesita de ustedes</a><a href="#tiempos">10. Tiempos</a><a href="#siguiente">11. Siguientes pasos</a>
+    <a href="#objetivo">1. Objetivo</a><a href="#mapa">2. Mapa del sistema</a><a href="#modulos">3. Módulos y fases</a><a href="#ventaja">Ventaja competitiva</a><a href="#integraciones">4. Integraciones</a><a href="#tecnologia">5. Tecnología</a><a href="#operacion">6. Mantenimiento, permisos, propiedad y riesgos</a><a href="#costos">7. Costos de terceros</a><a href="#limites">8. Límites y condiciones</a><a href="#requisitos">9. Qué se necesita de ustedes</a><a href="#tiempos">10. Tiempos</a><a href="#siguiente">11. Siguientes pasos</a>
   </nav>
 </header>
 
@@ -231,6 +233,21 @@ ul.lista li{margin-bottom:6px}
         <li>Checador de personal con radio y selfie (opcional)</li>
       </ul>
     </div>
+  </div>
+  <div class="caja azul" id="ventaja">
+    <h3>Ventaja competitiva: lo que casi ninguna empresa de aluminio tiene</h3>
+    <ol class="lista ventaja">
+      <li><b>Velocidad de respuesta con alarma.</b> Si un mensaje no se contesta en X minutos, avisa al gerente y pasa a otro vendedor. Responder primero es lo que más pesa para cerrar.</li>
+      <li><b>Citas a sucursal agendadas solas.</b> Fuera de horario el cliente recibe respuesta automática y elige día y hora para ir a ver las piezas; cae directo al calendario del vendedor.</li>
+      <li><b>Medir la visita.</b> Al llegar, el cliente escanea un QR y el sistema lo liga con su contacto de redes: saben qué anuncio o red trajo a cada persona que entró por la puerta.</li>
+      <li><b>Rescate de cotizaciones.</b> Seguimientos automáticos por WhatsApp a los 2, 7 y 15 días; si se pierde, se registra con quién se fue y por qué, y se arma un mapa de la competencia.</li>
+      <li><b>Prioridad por tipo de cliente.</b> Distingue particulares, arquitectos y constructoras, tamaño del proyecto y urgencia, y pone primero a los que más valen.</li>
+      <li><b>Programa de arquitectos y referidos.</b> Quién los recomienda, cuánto les ha traído y su comisión, con seguimiento como cuentas clave.</li>
+      <li><b>Calidad de atención.</b> Cada conversación queda resumida, el sistema sugiere el siguiente paso y detecta clientes molestos para que el gerente intervenga.</li>
+      <li><b>Encuesta y reseñas.</b> Al terminar se pregunta cómo le fue; si califica bien se le pide reseña en Google, si no, el aviso llega a dirección.</li>
+      <li><b>Remarketing.</b> Quienes preguntaron y no compraron se suben como público a Meta para volver a verlos con anuncios, por colonia o tipo de producto.</li>
+      <li><b>Estatus del pedido desde el CRM.</b> Ligado a su ERP, el vendedor ve en qué va cada pedido y contesta al cliente sin llamar a taller.</li>
+    </ol>
   </div>
   <div class="caja" id="takt">
     <h3>Takt time de atención: el ritmo que piden los clientes</h3>
