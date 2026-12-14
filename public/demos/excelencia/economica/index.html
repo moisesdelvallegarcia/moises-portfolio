@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta económica · CRM Excelencia</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../nueva/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#f5f4f0; --sup:#fff; --sup-2:#f8f7f4;
+  --tinta:#1b2023; --tinta-2:#434b51; --tinta-3:#6d767c;
+  --linea:#dedad2; --marca:#2f86a6; --marca-osc:#1f6680; --marca-claro:#e3f0f5;
+  --bien:#1d8a4e; --bien-claro:#e2f3e9; --aviso-claro:#fdf1d8;
+  --titulo:'Barlow Condensed','Arial Narrow',sans-serif;
+  --texto:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sombra:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 var(--texto);overflow-x:hidden}
+a{color:var(--marca-osc)}
+.hoja{max-width:920px;margin:0 auto;padding:0 24px 80px}
+@media (max-width:600px){.hoja{padding:0 16px 60px}body{font-size:15px}}
+.portada{padding:56px 0 30px;border-bottom:2px solid var(--tinta);margin-bottom:12px}
+.portada .marca{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.portada .marca img{height:42px}
+.portada .marca span{font-size:13px;color:var(--tinta-3);font-weight:700;line-height:1.3}
+.ceja{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--marca-osc)}
+h1,h2,h3{font-family:var(--titulo);font-weight:700;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,68px);margin:10px 0 16px}
+h2{font-size:clamp(30px,4.4vw,40px);margin:8px 0 14px}
+h3{font-size:22px;margin:0 0 6px}
+.lead{font-size:19px;color:var(--tinta-2);max-width:680px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px;font-size:14px;color:var(--tinta-3)}
+.meta b{color:var(--tinta)}
+section{padding:40px 0 4px}
+p{margin:0 0 14px}
+.sub{color:var(--tinta-2);font-size:17px;max-width:720px}
+.caja{background:var(--sup);border-radius:14px;padding:20px 22px;box-shadow:var(--sombra);margin:14px 0}
+.caja.azul{background:var(--marca-claro);box-shadow:none}
+.caja.amarilla{background:var(--aviso-claro);box-shadow:none}
+.envoltura-tabla{overflow-x:auto;margin:14px 0}
+.tabla{width:100%;min-width:560px;border-collapse:collapse;font-size:14.5px;background:var(--sup);border-radius:12px;overflow:hidden;box-shadow:var(--sombra)}
+.tabla th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3);background:var(--sup-2);padding:11px 14px;border-bottom:1px solid var(--linea)}
+.tabla td{padding:12px 14px;border-bottom:1px solid var(--linea);vertical-align:top}
+.tabla tr:last-child td{border-bottom:0}
+.tabla td:first-child{font-weight:700}
+.tabla td small{display:block;font-weight:500;color:var(--tinta-3);font-size:13px}
+.num{text-align:right!important;white-space:nowrap}
+.tachado{text-decoration:line-through;color:var(--tinta-3);font-weight:500}
+.tabla tr.total td{background:var(--sup-2);font-weight:800;font-size:15.5px}
+.tabla tr.regalo td{background:var(--bien-claro)}
+.planes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media (max-width:700px){.planes{grid-template-columns:1fr}}
+.plan{background:var(--sup);border-radius:14px;padding:22px;box-shadow:var(--sombra);border:2px solid transparent;position:relative}
+.plan.rec{border-color:var(--marca)}
+.plan .etq{position:absolute;top:-12px;left:18px;background:var(--marca);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.plan .precio{font:700 40px/1 var(--titulo);margin:10px 0 2px}
+.plan .precio small{font:600 15px var(--texto);color:var(--tinta-3)}
+.plan ul{padding-left:18px;margin:12px 0 0}
+.plan li{margin-bottom:6px}
+ul.lista{padding-left:20px;margin:0 0 14px}
+ul.lista li{margin-bottom:6px}
+.pie{margin-top:48px;padding-top:20px;border-top:1px solid var(--linea);font-size:13.5px;color:var(--tinta-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.imprimir{position:fixed;right:18px;bottom:18px;background:var(--tinta);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media print{body{background:#fff;font-size:12.5px}.imprimir{display:none}.caja,.plan,.tabla{box-shadow:none;border:1px solid var(--linea)}.caja,.plan{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="hoja">
+
+<header class="portada">
+  <div class="marca"><img src="../nueva/img/logo.png" alt="Grupo Excelencia en Aluminio y Herrería" height="42"><span>Preparado para<br>Grupo Excelencia en Aluminio y Herrería</span></div>
+  <div class="ceja">Propuesta económica · versión 1</div>
+  <h1>Plataforma comercial conectada a redes</h1>
+  <p class="lead">Inversión por fase, mantenimiento mensual y condiciones. Acompaña a la <a href="../propuesta/">propuesta de alcance</a>.</p>
+  <div class="meta"><span><b>Fecha:</b> 14 de diciembre de 2026</span><span><b>Preparó:</b> Moisés del Valle</span><span><b>Vigencia:</b> 30 días</span></div>
+</header>
+
+<section>
+  <div class="ceja">1</div>
+  <h2>Desarrollo por fase</h2>
+  <p class="sub">Se paga por fase: cada una se aprueba y se usa antes de arrancar la siguiente. Pueden detenerse en cualquier fase y lo entregado sigue funcionando.</p>
+  <div class="envoltura-tabla"><table class="tabla">
+    <thead><tr><th>Fase</th><th>Tiempo</th><th class="num">Precio de lista</th><th class="num">Precio Excelencia</th></tr></thead>
+    <tbody>
+      <tr><td>Fase 1 · Base del CRM<small>Contactos, embudo, seguimientos, efectividad, Google Calendar, takt time de atención, permisos, importación y capacitación</small></td><td>4 a 6 semanas</td><td class="num tachado">$60,000</td><td class="num">$42,000</td></tr>
+      <tr><td>Fase 2 · Redes sociales<small>Bandeja WhatsApp, Messenger e Instagram, anuncios y estadísticas, alarma de respuesta, citas automáticas, rescate de cotizaciones, encuesta y reseñas</small></td><td>3 a 6 semanas</td><td class="num tachado">$50,000</td><td class="num">$35,000</td></tr>
+      <tr><td>Fase 3 · ERP y extras<small>Conexión con su ERP (clientes, ventas y estatus de pedido), QR de visita a sucursal, prioridad por tipo de cliente, programa de referidos, remarketing</small></td><td>4 a 6 semanas</td><td class="num tachado">$40,000</td><td class="num">$28,000*</td></tr>
+      <tr class="total"><td>Total</td><td>12 a 16 semanas</td><td class="num tachado">$150,000</td><td class="num">$105,000</td></tr>
+      <tr class="regalo"><td>Página web nueva<small>Regalo por los 60 años de don Enrique</small></td><td>Lista</td><td class="num tachado">$25,000</td><td class="num">Sin costo</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:13.5px;color:var(--tinta-3)">Precios en pesos mexicanos, más IVA, con factura. *La Fase 3 se confirma al revisar su ERP con quien lo mantiene; si la conexión es más sencilla o más compleja, se ajusta antes de arrancar.</p>
+</section>
+
+<section>
+  <div class="ceja">2</div>
+  <h2>Mantenimiento y propiedad del código</h2>
+  <p class="sub">Dos formas de quedarse con el sistema. En las dos, los datos y las cuentas (Meta, WhatsApp, Google, dominio) son de Excelencia.</p>
+  <div class="planes">
+    <div class="plan rec"><span class="etq">Recomendada</span>
+      <h3>A · Licencia con mantenimiento</h3>
+      <div class="precio">$4,500 <small>/ mes más IVA</small></div>
+      <ul>
+        <li>Soporte por WhatsApp en horario laboral; fallas críticas el mismo día</li>
+        <li>Actualizaciones de seguridad y ajustes cuando Meta o Google cambien</li>
+        <li>Respaldos, monitoreo y administración del servidor</li>
+        <li>Hasta 4 horas al mes de mejoras pequeñas</li>
+        <li>Arranca al entregar la Fase 1; se cancela con 30 días de aviso, entregando datos completos</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <h3>B · Entrega del código</h3>
+      <div class="precio">+$40,000 <small>único, más IVA</small></div>
+      <ul>
+        <li>Código fuente completo y documentación técnica</li>
+        <li>Libertad de que lo mantenga su propio equipo</li>
+        <li>Mantenimiento opcional: $5,500 al mes, o por evento a $550 la hora</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="ceja">3</div>
+  <h2>Costos de terceros</h2>
+  <div class="caja">
+    <p>Se pagan directo a cada proveedor, a nombre de Excelencia: servidor y base de datos (de $0 a unos $50 USD al mes según volumen) y los mensajes de WhatsApp que Meta cobra. Responder a clientes que escriben entra en los 1,000 mensajes gratis al mes; los avisos y promociones cuestan de $0.01 a $0.05 USD por mensaje. Messenger, Instagram y Google Calendar no tienen costo. El detalle está en la <a href="../propuesta/#costos">propuesta de alcance</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="ceja">4</div>
+  <h2>Forma de pago</h2>
+  <ul class="lista">
+    <li><b>Por fase:</b> 50% al arrancar y 50% al entregar y aprobar.</li>
+    <li><b>Mejoras fuera de alcance:</b> se cotizan por escrito antes de hacerse, a $550 la hora.</li>
+    <li><b>Facturación:</b> CFDI por cada pago.</li>
+  </ul>
+  <div class="caja azul"><p style="margin:0">Para comparar: las plataformas comerciales de CRM cobran por usuario al mes, en dólares, sin conexión a su ERP ni procesos hechos a su medida, y los datos viven en su sistema. Aquí pagan el desarrollo una vez y el sistema trabaja como trabaja Excelencia.</p></div>
+</section>
+
+<section>
+  <div class="ceja">5</div>
+  <h2>Para arrancar</h2>
+  <ul class="lista">
+    <li>Aprobar la Fase 1 y elegir la opción A o B.</li>
+    <li>Anticipo de la Fase 1.</li>
+    <li>Iniciar el trámite de verificación con Meta y compartir los datos de su ERP, para que la Fase 2 y 3 estén listas a tiempo.</li>
+  </ul>
+</section>
+
+<footer class="pie"><span>Moisés del Valle · <a href="https://moisesdelvalle.com" target="_blank" rel="noopener">moisesdelvalle.com</a></span><span>Propuesta económica v1 · 14 dic 2026</span></footer>
+</div>
+<button class="imprimir" onclick="print()">Guardar en PDF</button>
+</body>
+</html>
