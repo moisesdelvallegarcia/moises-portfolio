@@ -195,10 +195,10 @@ section{scroll-margin-top:80px}
 .plano{background:#0f2733;background-image:linear-gradient(rgba(124,195,220,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(124,195,220,.09) 1px,transparent 1px);background-size:18px 18px;border-radius:12px;padding:14px;margin-bottom:20px;color:#bfe3ef}
 .plano svg{width:100%;height:220px;display:block}
 .plano .pie{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7fb4c7;margin-top:6px}
-.precio{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.precio .etq{font-size:13.5px;font-weight:700;color:var(--tinta-3)}
-.precio output{font:700 40px/1 var(--titulo);color:var(--tinta)}
-.desglose{font-size:13.5px;color:var(--tinta-3);margin:8px 0 18px;min-height:2.6em}
+.ficha{margin:0 0 18px;min-height:4.6em}
+.ficha b{display:block;font:700 26px/1.05 var(--titulo);text-transform:uppercase;margin-bottom:6px}
+.ficha span{font-size:14px;color:var(--tinta-2)}
+.ficha .error{color:#b3261e}
 .btn-agregar{width:100%;background:var(--marca);color:#fff}
 .btn-agregar:hover{background:var(--marca-osc)}
 .lista{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--linea)}
@@ -324,7 +324,7 @@ section{scroll-margin-top:80px}
       <h1>Aluminio <em>a tu medida</em>, de la fábrica a tu casa</h1>
       <p class="lead">Fabricamos e instalamos puertas, ventanas, canceles, barandales, domos y portones en aluminio línea española, vidrio y herrería. Diseño personalizado, cero mantenimiento.</p>
       <div class="acciones">
-        <a class="btn btn-prim" href="#cotizar">Calcular mi precio</a>
+        <a class="btn btn-prim" href="#cotizar">Armar mi cotización</a>
         <a class="btn btn-wa" data-wa="Hola, me interesa una cotización." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>WhatsApp</a>
       </div>
       <div class="datos">
@@ -384,8 +384,8 @@ section{scroll-margin-top:80px}
 <section class="seccion" id="cotizar">
   <div class="envoltura">
     <div class="encabezado rev">
-      <div><span class="ceja">Cotizador en línea</span><h2>Calcula tu precio en un minuto</h2></div>
-      <p>Pon tus medidas, elige acabados y agrega todas las piezas que necesites. Te mandamos la cotización formal por WhatsApp.</p>
+      <div><span class="ceja">Cotizador en línea</span><h2>Arma tu cotización en un minuto</h2></div>
+      <p>Pon tus medidas, elige acabados y agrega todas las piezas que necesites. Nos llega por WhatsApp y te respondemos con el precio.</p>
     </div>
 
     <div class="cotizador">
@@ -430,13 +430,12 @@ section{scroll-margin-top:80px}
             <svg id="dibujo" viewBox="0 0 320 220"></svg>
             <div class="pie"><span id="planoNombre">Ventana corrediza</span><span>Escala aprox.</span></div>
           </div>
-          <div class="precio"><span class="etq">Precio estimado de esta pieza</span><output id="precioPieza" aria-live="polite">$0</output></div>
-          <div class="desglose" id="desglose"></div>
+          <div class="ficha" id="ficha" aria-live="polite"></div>
           <button class="btn btn-agregar" id="agregar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Agregar a mi cotización</button>
 
           <ul class="lista" id="lista"></ul>
-          <div class="total"><span>Total estimado <small style="color:var(--tinta-3)">(IVA incluido)</small></span><b id="total">$0</b></div>
-          <p class="nota">Precio aproximado con <b>precios de ejemplo</b>. La cotización final se confirma al tomar medidas en sitio. Vigencia 15 días.</p>
+          <div class="total"><span>Piezas en tu cotización</span><b id="total">0</b></div>
+          <p class="nota">Te respondemos con el precio y una fecha para tomar medidas en sitio, sin compromiso.</p>
           <div class="envio">
             <div class="campo"><label for="sucursal">Sucursal más cercana</label>
               <select id="sucursal"><option>Morelia · Vista Bella</option><option>Morelia · La Huerta</option><option>Estado de México · Neza</option></select></div>
@@ -541,7 +540,7 @@ section{scroll-margin-top:80px}
     <li><b>Sucursales con "Cómo llegar"</b> directo a Google Maps.</li>
     <li><b>Ortografía y textos</b> revisados, y datos para Google (horarios, sucursales, redes).</li>
   </ul>
-  <p style="color:var(--tinta-3);font-size:12.5px">Los precios del cotizador son de ejemplo; se ajustan a los reales de Excelencia.</p>
+  <p style="color:var(--tinta-3);font-size:12.5px">El cliente no ve precios: la cotización le llega a Excelencia por WhatsApp para que ustedes pongan el precio.</p>
 </div>
 
 <div class="galeria" id="galeria" role="dialog" aria-modal="true" aria-labelledby="galTitulo">
@@ -627,7 +626,7 @@ let x0 = null;
 $('galImg').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
 $('galImg').addEventListener('touchend', e => { if (x0===null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) mover(dx < 0 ? 1 : -1); x0 = null; });
 
-/* ---------- Cotizador (precios de EJEMPLO) ---------- */
+/* ---------- Cotizador (sin precios: el cliente arma su pedido y lo manda por WhatsApp) ---------- */
 const TIPOS = [
   {id:'corrediza', nombre:'Ventana corrediza', ico:'<rect x="4" y="8" width="32" height="24"/><line x1="20" y1="8" x2="20" y2="32"/><path d="M11 20h6m-2-2 2 2-2 2"/>', mosq:true},
   {id:'fija',      nombre:'Ventana fija',      ico:'<rect x="6" y="6" width="28" height="28"/><path d="M12 15l8-4M12 23l14-8"/>'},
@@ -638,20 +637,16 @@ const TIPOS = [
   {id:'domo',      nombre:'Domo',              ico:'<path d="M4 16l16-8 16 8"/><path d="M4 16v4M36 16v4M12 12v4M28 12v4"/><path d="M4 20h32"/>', domo:true},
   {id:'mosquitero',nombre:'Solo mosquitero',   ico:'<rect x="7" y="7" width="26" height="26"/><path d="M7 13h26M7 19h26M7 25h26M13 7v26M19 7v26M25 7v26" stroke-width=".9"/>', soloMalla:true, sinVidrio:true},
 ];
-const PRECIOS = {
-  linea:{ 'Línea 2"':1600, 'Línea 3"':2300, 'Línea Española':3400 },
-  factor:{ corrediza:1, fija:.8, puerta:1.3, cancel:1.1, porton:1.2, domo:.9 },
-  herraje:{ corrediza:450, fija:0, puerta:900, cancel:1200, barandal:0, porton:1600, domo:0 },
-  barandalMl:{ 'Línea 2"':2200, 'Línea 3"':2800, 'Línea Española':3600 },
-  vidrio:{ 'Claro 6 mm':350, 'Filtrasol 6 mm':480, 'Esmerilado 6 mm':520, 'Templado 6 mm':1100, 'Policarbonato':420 },
-  color:{ 'Natural':0, 'Blanco':8, 'Negro':12, 'Champagne':10, 'Madera':18 },
-  muestra:{ 'Natural':'#c9cdd0', 'Blanco':'#fbfbfa', 'Negro':'#1e1e1e', 'Champagne':'#cdb48a', 'Madera':'#8a5a35' },
-  mosquitero:280, malla:420, instalacion:350, minimoM2:1, iva:16
+const OPC = {
+  lineas:['Línea 2"', 'Línea 3"', 'Línea Española'],
+  vidrios:['Claro 6 mm', 'Filtrasol 6 mm', 'Esmerilado 6 mm', 'Templado 6 mm', 'Policarbonato'],
+  muestra:{ 'Natural':'#c9cdd0', 'Blanco':'#fbfbfa', 'Negro':'#1e1e1e', 'Champagne':'#cdb48a', 'Madera':'#8a5a35' }
 };
 const est = { tipo:'corrediza', linea:'Línea Española', color:'Natural', vidrio:'Claro 6 mm' };
+const CLAVE = 'exc-pedido';
 let partidas = [];
-try { partidas = JSON.parse(localStorage.getItem('exc-cotizacion')) || []; } catch(e) {}
-const guardar = () => { try { localStorage.setItem('exc-cotizacion', JSON.stringify(partidas)); } catch(e) {} };
+try { partidas = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch(e) {}
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(partidas)); } catch(e) {} };
 const tipo = () => TIPOS.find(t => t.id === est.tipo);
 
 function chips(cont, lista, clave, extra){
@@ -659,10 +654,10 @@ function chips(cont, lista, clave, extra){
 }
 function pintar(){
   $('tipos').innerHTML = TIPOS.map(t => `<button type="button" class="tipo" data-id="${t.id}" aria-pressed="${t.id===est.tipo}"><svg viewBox="0 0 40 40">${t.ico}</svg>${t.nombre}</button>`).join('');
-  chips('lineas', Object.keys(PRECIOS.linea), 'linea');
-  chips('colores', Object.keys(PRECIOS.color), 'color', v => `<span class="muestra" style="background:${PRECIOS.muestra[v]}"></span>`);
+  chips('lineas', OPC.lineas, 'linea');
+  chips('colores', Object.keys(OPC.muestra), 'color', v => `<span class="muestra" style="background:${OPC.muestra[v]}"></span>`);
   const t = tipo();
-  const vids = Object.keys(PRECIOS.vidrio).filter(v => t.domo ? true : v !== 'Policarbonato');
+  const vids = OPC.vidrios.filter(v => t.domo ? true : v !== 'Policarbonato');
   chips('vidrios', vids, 'vidrio');
   [...$('vidrios').children].forEach(b => { if (t.soloTemplado && !/Templado/.test(b.dataset.v)) b.disabled = true, b.style.opacity = .4; });
 }
@@ -686,39 +681,17 @@ function pieza(){
   const ancho = Math.min(1500, Math.max(0, +$('ancho').value || 0));
   const alto = Math.min(600, Math.max(0, +$('alto').value || 0));
   const cant = Math.min(99, Math.max(1, Math.round(+$('cant').value || 1)));
-  const pctColor = (PRECIOS.color[est.color] || 0) / 100;
-  let unit = 0, partes = [], medida;
-  if (t.lineal){
-    const ml = ancho / 100;
-    const alu = ml * PRECIOS.barandalMl[est.linea] * (1 + pctColor);
-    unit += alu; partes.push(`${ml.toFixed(2)} m lineales ${pesos(alu)}`);
-    medida = `${ancho} cm de largo`;
-  } else if (t.soloMalla){
-    const m2 = Math.max(.5, ancho/100 * alto/100);
-    const mal = m2 * PRECIOS.malla * (1 + pctColor);
-    unit += mal; partes.push(`${m2.toFixed(2)} m² de malla ${pesos(mal)}`);
-    medida = `${ancho} × ${alto} cm`;
-  } else {
-    const m2 = Math.max(PRECIOS.minimoM2, ancho/100 * alto/100);
-    const alu = m2 * PRECIOS.linea[est.linea] * (PRECIOS.factor[t.id] || 1) * (1 + pctColor);
-    unit += alu; partes.push(`${m2.toFixed(2)} m² · aluminio ${pesos(alu)}`);
-    if (!t.sinVidrio){ const v = m2 * PRECIOS.vidrio[est.vidrio]; unit += v; partes.push(`vidrio ${pesos(v)}`); }
-    if ($('mosq').checked){ const mq = m2 * PRECIOS.mosquitero; unit += mq; partes.push(`mosquitero ${pesos(mq)}`); }
-    medida = `${ancho} × ${alto} cm`;
-  }
-  const h = PRECIOS.herraje[t.id] || 0;
-  if (h){ unit += h; partes.push(`herrajes ${pesos(h)}`); }
-  if ($('inst').checked){ unit += PRECIOS.instalacion; partes.push(`instalación ${pesos(PRECIOS.instalacion)}`); }
-  unit *= 1 + PRECIOS.iva/100;
-  const desc = [t.nombre, t.soloMalla ? null : est.linea, est.color, t.sinVidrio ? null : est.vidrio, $('mosq').checked ? 'con mosquitero' : null, $('inst').checked ? 'instalado' : 'sin instalación'].filter(Boolean).join(', ');
-  return { t, ancho, alto, cant, unit:Math.round(unit), partes, medida, desc, ubic:$('ubic').value.trim() };
+  const medida = t.lineal ? `${ancho} cm de largo` : `${ancho} × ${alto} cm`;
+  const detalle = [t.soloMalla ? null : est.linea, est.color, t.sinVidrio ? null : est.vidrio, $('mosq').checked ? 'con mosquitero' : null, $('inst').checked ? 'con instalación' : 'sin instalación'].filter(Boolean).join(', ');
+  return { t, ancho, alto, cant, medida, nombre:t.nombre, detalle, ubic:$('ubic').value.trim() };
 }
 
 function calcular(){
   const p = pieza();
   const valido = p.ancho >= 20 && (p.t.lineal || p.alto >= 20);
-  $('precioPieza').textContent = valido ? pesos(p.unit * p.cant) : '—';
-  $('desglose').textContent = valido ? (p.cant > 1 ? `${p.cant} piezas de ${pesos(p.unit)}. ` : '') + 'Incluye ' + p.partes.join(' · ') + ' + IVA.' : 'Escribe medidas de al menos 20 cm.';
+  $('ficha').innerHTML = valido
+    ? `<b>${p.cant > 1 ? p.cant + ' × ' : ''}${esc(p.nombre)}</b><span>${esc(p.medida)} · ${esc(p.detalle)}</span>`
+    : `<b>${esc(p.nombre)}</b><span class="error">Escribe medidas de al menos 20 cm.</span>`;
   $('agregar').disabled = !valido; $('agregar').style.opacity = valido ? 1 : .5;
   dibujar(p);
 }
@@ -767,9 +740,9 @@ function dibujar(p){
 }
 
 function pintarLista(){
-  const tot = partidas.reduce((a,p) => a + p.unit*p.cant, 0);
-  $('lista').innerHTML = partidas.length ? partidas.map((p,i) => `<li><div><b>${p.cant > 1 ? p.cant + ' × ' : ''}${esc(p.desc.split(',')[0])} · ${esc(p.medida)}</b><span>${esc(p.desc.split(', ').slice(1).join(', '))}${p.ubic ? ' · ' + esc(p.ubic) : ''}</span></div><span class="monto">${pesos(p.unit*p.cant)}</span><button class="quitar" data-i="${i}" aria-label="Quitar">×</button></li>`).join('') : '<li class="vacio">Aún no agregas piezas. Ajusta la pieza y toca "Agregar".</li>';
-  $('total').textContent = pesos(tot);
+  const tot = partidas.reduce((a,p) => a + p.cant, 0);
+  $('lista').innerHTML = partidas.length ? partidas.map((p,i) => `<li><div><b>${p.cant > 1 ? p.cant + ' × ' : ''}${esc(p.nombre)} · ${esc(p.medida)}</b><span>${esc(p.detalle)}${p.ubic ? ' · ' + esc(p.ubic) : ''}</span></div><button class="quitar" data-i="${i}" aria-label="Quitar">×</button></li>`).join('') : '<li class="vacio">Aún no agregas piezas. Ajusta la pieza y toca "Agregar".</li>';
+  $('total').textContent = tot;
   $('enviar').disabled = !partidas.length; $('enviar').style.opacity = partidas.length ? 1 : .55;
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -779,16 +752,15 @@ $('tipos').addEventListener('click', e => { const b = e.target.closest('.tipo');
 ['ancho','alto','cant','mosq','inst'].forEach(id => $(id).addEventListener('input', calcular));
 $('agregar').addEventListener('click', () => {
   const p = pieza();
-  partidas.push({desc:p.desc, medida:p.medida, ubic:p.ubic, cant:p.cant, unit:p.unit});
+  partidas.push({nombre:p.nombre, detalle:p.detalle, medida:p.medida, ubic:p.ubic, cant:p.cant});
   $('ubic').value = ''; guardar(); pintarLista();
   $('agregar').textContent = '✓ Agregada'; setTimeout(() => { $('agregar').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Agregar otra pieza'; }, 1100);
 });
 $('lista').addEventListener('click', e => { const b = e.target.closest('.quitar'); if(!b) return; partidas.splice(+b.dataset.i, 1); guardar(); pintarLista(); });
 $('enviar').addEventListener('click', () => {
   if (!partidas.length) return;
-  const tot = partidas.reduce((a,p) => a + p.unit*p.cant, 0);
-  const lineas = partidas.map((p,i) => `${i+1}. ${p.cant} × ${p.desc} | ${p.medida}${p.ubic ? ' | ' + p.ubic : ''} | ${pesos(p.unit*p.cant)}`);
-  const txt = `Hola, armé esta cotización en su página:\n\n${lineas.join('\n')}\n\nTotal estimado: ${pesos(tot)} con IVA\nSucursal: ${$('sucursal').value}\n\n¿Me pueden confirmar precio y fecha para tomar medidas?`;
+  const lineas = partidas.map((p,i) => `${i+1}. ${p.cant} × ${p.nombre} | ${p.medida} | ${p.detalle}${p.ubic ? ' | ' + p.ubic : ''}`);
+  const txt = `Hola, armé esta cotización en su página:\n\n${lineas.join('\n')}\n\nSucursal: ${$('sucursal').value}\n\n¿Me pueden pasar el precio y una fecha para tomar medidas?`;
   window.open(waLink(txt), '_blank', 'noopener');
 });
 
