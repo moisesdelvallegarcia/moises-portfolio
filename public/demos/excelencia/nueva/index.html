@@ -214,6 +214,10 @@ section{scroll-margin-top:80px}
 .nota{font-size:12.5px;color:var(--tinta-3);margin:6px 0 18px}
 .envio{display:grid;gap:10px}
 .envio .btn{width:100%}
+.dos-campos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:400px){.dos-campos{grid-template-columns:1fr}}
+.enviado{display:grid;gap:8px;background:var(--marca-claro);border-radius:12px;padding:14px;font-size:14px}
+.enviado span{color:var(--tinta-2)}
 @media (max-width:980px){.cotizador{grid-template-columns:1fr}.resumen{position:static}}
 
 /* Proceso */
@@ -439,7 +443,16 @@ section{scroll-margin-top:80px}
           <div class="envio">
             <div class="campo"><label for="sucursal">Sucursal más cercana</label>
               <select id="sucursal"><option>Morelia · Vista Bella</option><option>Morelia · La Huerta</option><option>Estado de México · Neza</option></select></div>
+            <div class="dos-campos">
+              <div class="campo"><label for="cNombre">Tu nombre</label><input id="cNombre" type="text" autocomplete="name" maxlength="60" placeholder="Nombre"></div>
+              <div class="campo"><label for="cTel">Tu WhatsApp</label><input id="cTel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="443 123 4567"></div>
+            </div>
             <button class="btn btn-wa" id="enviar" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Enviar cotización por WhatsApp</button>
+            <div class="enviado oculto" id="enviado" role="status">
+              <b>✓ ¡Listo! Te contactamos para agendar tu visita.</b>
+              <span>Demo: así le llega a Excelencia, ya registrado en su CRM →</span>
+              <a class="btn btn-prim" href="../crm/#bandeja" target="_blank" rel="noopener">Ver en el CRM</a>
+            </div>
           </div>
         </div>
       </aside>
@@ -759,8 +772,18 @@ $('agregar').addEventListener('click', () => {
 $('lista').addEventListener('click', e => { const b = e.target.closest('.quitar'); if(!b) return; partidas.splice(+b.dataset.i, 1); guardar(); pintarLista(); });
 $('enviar').addEventListener('click', () => {
   if (!partidas.length) return;
+  const nombre = $('cNombre').value.trim(), tel = $('cTel').value.trim();
+  if (!nombre){ $('cNombre').focus(); return; }
+  if (tel.replace(/\D/g,'').length < 10){ $('cTel').focus(); return; }
   const lineas = partidas.map((p,i) => `${i+1}. ${p.cant} × ${p.nombre} | ${p.medida} | ${p.detalle}${p.ubic ? ' | ' + p.ubic : ''}`);
-  const txt = `Hola, armé esta cotización en su página:\n\n${lineas.join('\n')}\n\nSucursal: ${$('sucursal').value}\n\n¿Me pueden pasar el precio y una fecha para tomar medidas?`;
+  const txt = `Hola, soy ${nombre}. Armé esta cotización en su página:\n\n${lineas.join('\n')}\n\nSucursal: ${$('sucursal').value}\n\n¿Me pueden pasar el precio y una fecha para tomar medidas?`;
+  // Demo: la solicitud también entra al CRM (mismo sitio, se comparte por localStorage)
+  try {
+    const cola = JSON.parse(localStorage.getItem('crm-excelencia-entrantes') || '[]');
+    cola.push({ f:Date.now(), nombre, tel, sucursal:$('sucursal').value.split(' · ')[1], piezas:partidas.map(p => ({...p})) });
+    localStorage.setItem('crm-excelencia-entrantes', JSON.stringify(cola));
+  } catch(e) {}
+  $('enviado').classList.remove('oculto');
   window.open(waLink(txt), '_blank', 'noopener');
 });
 

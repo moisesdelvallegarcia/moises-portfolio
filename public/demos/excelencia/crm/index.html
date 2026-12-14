@@ -550,7 +550,7 @@ function pintarChat(){
   $('chat').innerHTML = `<div class="chat-cab"><span class="avatar" style="background:var(--sup-2);color:var(--tinta-2);border:1px solid var(--linea)">${iniciales(l.nombre)}</span><div class="txt"><b>${esc(l.nombre)}</b>${chipCanal(l.canal)} · <span class="etapa ${l.etapa}">${ETAPAS.find(e=>e.id===l.etapa).n}</span></div>
     <div class="der"><button class="btn btn-borde" data-ficha="${l.id}">Ver ficha</button>${ORDEN[l.etapa] < 2 && l.etapa !== 'perdido' ? `<button class="btn btn-prim" data-agendar="${l.id}">Agendar visita a sucursal</button>` : ''}</div></div>
     <div class="mensajes">${msgs.join('')}</div>
-    <form class="escribir" id="escribir"><input id="resp" placeholder="Responder por ${esc(canalDe(l.canal).nombre)}…" aria-label="Respuesta"><button class="btn btn-prim">Enviar</button></form>`;
+    <form class="escribir" id="escribir"><input id="resp" placeholder="Responder por ${l.canal === 'web' ? 'WhatsApp' : esc(canalDe(l.canal).nombre)}…" aria-label="Respuesta"><button class="btn btn-prim">Enviar</button></form>`;
   if (!l.leido){ l.leido = true; guardar(); $('numBandeja').textContent = leads.filter(x => !x.leido).length; $('numBandeja').classList.toggle('oculto', !leads.some(x => !x.leido)); }
 }
 $('convs').addEventListener('click', e => { const b = e.target.closest('.conv'); if(!b) return; convActual = b.dataset.id; pintarBandeja(); });
@@ -722,6 +722,33 @@ function aviso(txt, canal){
   $('toast').classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => $('toast').classList.remove('ver'), 2800);
 }
 
+/* ----- Solicitudes que llegan del cotizador de la página ----- */
+const MAPA_INT = {'Ventana corrediza':'Ventanas','Ventana fija':'Ventanas','Solo mosquitero':'Ventanas','Puerta':'Puerta principal','Cancel de baño':'Cancel de baño','Barandal':'Barandal','Portón':'Portón de cochera','Domo':'Domo / pérgola'};
+function recibir(){
+  let cola = [];
+  try { cola = JSON.parse(localStorage.getItem('crm-excelencia-entrantes') || '[]'); localStorage.removeItem('crm-excelencia-entrantes'); } catch(e) { return; }
+  if (!Array.isArray(cola) || !cola.length) return;
+  cola.forEach(s => {
+    const suc = SUCURSALES.includes(s.sucursal) ? s.sucursal : SUCURSALES[0];
+    const vs = VENDEDORES.filter(v => v.s === suc);
+    const vend = vs[leads.length % vs.length];
+    const piezas = Array.isArray(s.piezas) ? s.piezas : [];
+    const resumen = piezas.map(p => `${p.cant} × ${p.nombre} (${p.medida}; ${p.detalle})`).join(' · ');
+    const f = +s.f || Date.now();
+    const l = {id:'W'+f+Math.floor(Math.random()*1e3), nombre:String(s.nombre||'Cliente').slice(0,60), tel:String(s.tel||'').slice(0,20), canal:'web', vendedor:vend.n, sucursal:suc,
+      interes: MAPA_INT[piezas[0]?.nombre] || 'Ventanas', etapa:'nuevo', creado:f, mov:f, monto:null, motivo:null, cierre:null, proximo:f, leido:false, notas:[],
+      hist:[{f, t:`Primer mensaje por Página web: "Armé mi proyecto en el cotizador: ${resumen}"`, e:'nuevo'}]};
+    leads.push(l);
+    convActual = l.id;
+    aviso(`Nueva solicitud del cotizador: ${l.nombre} · asignada a ${vend.n}`, 'web');
+  });
+  guardar(); pintar();
+}
+addEventListener('storage', e => { if (e.key === 'crm-excelencia-entrantes' && e.newValue) recibir(); });
+addEventListener('focus', recibir);
+
+if (location.hash === '#bandeja') document.querySelector('[data-vista=bandeja]').click();
+recibir();
 pintar();
 })();
 </script>
