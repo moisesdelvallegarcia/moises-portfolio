@@ -109,10 +109,10 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
 .vendido{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);background:#d90429;color:#fff;font-weight:900;font-size:1.6rem;letter-spacing:.12em;padding:6px 22px;border:3px solid #fff;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
 .dlg-foto .vendido{font-size:2.4rem}
 .prueba{background:#fff7e6;border:1px solid #f5d28a;border-radius:10px;padding:10px 12px;font-size:.88rem;color:#5a4300}
-#visor{max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;border-radius:0;background:#000}
+#visor{max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:#000}
 #visor::backdrop{background:#000}
 #visor[open]{display:flex;align-items:center;justify-content:center}
-#vImg{max-width:100%;max-height:100%;object-fit:contain;user-select:none;touch-action:pan-y}
+#vImg{width:100%;height:100%;object-fit:contain;user-select:none;touch-action:pan-y}
 #visor .flecha{width:48px;height:48px;font-size:1.7rem;background:rgba(255,255,255,.18)}
 #visor .cerrar{top:14px;right:14px;width:42px;height:42px}
 #visor .contador{bottom:16px;right:50%;transform:translateX(50%);font-size:.9rem}
@@ -130,9 +130,9 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
 
 <div class="hero"><div class="in">
   <img class="banner" src="banner.jpg" alt="Autos Valpuesta · Maneja con estilo · Nissan, Chevrolet, VW, Jeep, Hyundai, Ford, Mazda, Seat" width="1080" height="372">
-  <h1>Maneja con estilo. <em>Americanos y nacionales, listos para rodar</em></h1>
+  <h1>Maneja con estilo. <em>Americanos y Nacionales, listos para rodar</em></h1>
   <p>Cada auto con hasta 20 fotos reales. Agenda tu prueba de manejo por WhatsApp.</p>
-  <div class="pills"><span class="pill">✔ Trae a tu mecánico al lote</span><span class="pill">✔ Americanos y nacionales</span><span class="pill">✔ Recibimos tu auto a cuenta</span></div>
+  <div class="pills"><span class="pill">✔ Trae a tu mecánico al lote</span><span class="pill">✔ Americanos y Nacionales</span><span class="pill">✔ Recibimos tu auto a cuenta</span></div>
   <p class="agrado">🏁 Amigos y clientes: pregunta por el de tu agrado 🇲🇽🇺🇸 · <a id="waAgrado" href="#" target="_blank" rel="noopener">💬 443 393 6453</a></p>
 </div></div>
 
@@ -162,7 +162,7 @@ input[type=range]{padding:0;accent-color:var(--rojo)}
   <section class="bloque">
     <div class="tres">
       <div class="ventaja"><span class="ico">🛠️</span><div><b>Cualquier prueba</b>Trae a tu mecánico de confianza al lote. El auto no sale, solo en prueba de manejo.</div></div>
-      <div class="ventaja"><span class="ico">📄</span><div><b>Papeles claros</b>Cada auto trae su bandera: 🇺🇸 americano sin legalizar o 🇲🇽 nacional (regularizado por decreto o con factura).</div></div>
+      <div class="ventaja"><span class="ico">📄</span><div><b>Papeles claros</b>Cada auto trae su bandera: 🇺🇸 Americano sin legalizar o 🇲🇽 Nacional (regularizado por decreto o con factura).</div></div>
       <div class="ventaja"><span class="ico">🤝</span><div><b>Trato directo</b>Sin intermediarios. Te atiende el dueño.</div></div>
     </div>
   </section>
@@ -199,7 +199,8 @@ const AUTOS = [
   {"id":20,"carpeta":"autos/2017-nissan-sentra-20","nfotos":20,"anio":2017,"marca":"Nissan","modelo":"Sentra","version":"","precio":119500,"km":86287,"tipo":"Sedán","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Gris","interior":"Negro","papeles":"Americana sin legalizar","placas":"","vendido":false,"equipo":["Aire acondicionado","Cámara de reversa","Encendido de botón","Rines deportivos"],"origen":"us"},
   {"id":21,"carpeta":"autos/2018-audi-a3-21","nfotos":20,"anio":2018,"marca":"Audi","modelo":"A3","version":"","precio":289500,"km":62842,"tipo":"Sedán","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Blanco","interior":"Negro","papeles":"Nacional, factura de seminuevos","placas":"","vendido":false,"equipo":["Aire acondicionado","Asientos de tela","Quemacocos","2 llaves","Rines deportivos","Llantas nuevas"],"origen":"mx"},
   {"id":31,"carpeta":"autos/2016-nissan-versa-31","nfotos":20,"anio":2016,"marca":"Nissan","modelo":"Versa","version":"","precio":109000,"km":94000,"tipo":"Sedán","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Gris","interior":"","papeles":"Americana sin legalizar","placas":"","vendido":false,"equipo":["Título original limpio","Precio a tratar"],"origen":"us"},
-  {"id":32,"carpeta":"autos/2012-volkswagen-jetta-gli-32","nfotos":20,"anio":2012,"marca":"Volkswagen","modelo":"Jetta","version":"GLI","precio":139000,"km":null,"tipo":"Sedán","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Rojo","interior":"","papeles":"Americana sin legalizar","placas":"","vendido":false,"equipo":["Título original limpio","Eléctrico","Aire acondicionado","Rines deportivos"],"origen":"us"},
+  {"id":32,"carpeta":"autos/2012-volkswagen-jetta-gli-32","nfotos":20,"anio":2012,"marca":"Volkswagen","modelo":"Jetta","version":"GLI","precio":139000,"km":89000,"tipo":"Sedán","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Rojo","interior":"","papeles":"Americana sin legalizar","placas":"","vendido":false,"equipo":["Título original limpio","Eléctrico","Aire acondicionado","Rines deportivos"],"origen":"us"},
+  {"id":33,"carpeta":"autos/2013-ford-escape-33","nfotos":20,"anio":2013,"marca":"Ford","modelo":"Escape","version":"Titanium","precio":149000,"km":92000,"tipo":"SUV","trans":"Automática","motor":"4 cilindros","pasajeros":5,"color":"Gris","interior":"Beige","papeles":"Nacional, regularizada por decreto","placas":"Placas de Michoacán pagadas al 2026","vendido":false,"equipo":["Eléctrica","Aire acondicionado","Asientos de piel","Quemacocos panorámico","Encendido de botón","Rines deportivos","Llantas nuevas","Precio a tratar"],"origen":"mx"},
 ];
 // ====================================================================
 
