@@ -1,0 +1,20 @@
+---
+// Diagrama de acorde de guitarra: 6 cuerdas, 4 trastes. posicion = 'x32010' (de 6.ª a 1.ª cuerda).
+interface Props { nombre: string; posicion: string }
+const { nombre, posicion } = Astro.props;
+const cuerdas = [...posicion];
+const X = (i: number) => 14 + i * 16, Y = (t: number) => 26 + t * 20;
+---
+<figure class="m-0 text-center">
+  <figcaption class="text-lg font-bold">{nombre}</figcaption>
+  <svg viewBox="0 0 108 116" width="108" height="116" role="img" aria-label={`Acorde ${nombre}: ${posicion}`}>
+    <rect x="14" y="24" width="80" height="4" fill="currentColor" />
+    {[1, 2, 3, 4].map((t) => <line x1="14" x2="94" y1={Y(t)} y2={Y(t)} stroke="currentColor" stroke-opacity=".35" />)}
+    {cuerdas.map((_, i) => <line x1={X(i)} x2={X(i)} y1="26" y2={Y(4)} stroke="currentColor" stroke-opacity=".6" />)}
+    {cuerdas.map((c, i) => c === 'x'
+      ? <text x={X(i)} y="16" text-anchor="middle" font-size="12" fill="currentColor">×</text>
+      : c === '0'
+        ? <circle cx={X(i)} cy="12" r="4" fill="none" stroke="currentColor" />
+        : <circle cx={X(i)} cy={Y(Number(c)) - 10} r="6" fill="var(--color-amber)" />)}
+  </svg>
+</figure>

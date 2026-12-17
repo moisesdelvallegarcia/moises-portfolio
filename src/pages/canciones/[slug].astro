@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Diagrama from '../../components/Diagrama.astro';
+import { CANCIONES, POSICIONES, partes } from '../../data/canciones';
+
+export function getStaticPaths() {
+  return CANCIONES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+---
+<Base lang="es" title={`${c.titulo}: letra y acordes`} description={`Letra y acordes de guitarra de ${c.titulo} (${c.autor}). Acordes: ${c.acordes.join(', ')}.`} alternates={{ es: `/canciones/${c.slug}/` }}>
+  <PageHeader eyebrow="Letra y acordes" title={c.titulo} intro={c.autor} />
+  <section class="container-site mt-8" aria-label="Acordes">
+    <div class="flex flex-wrap gap-4">
+      {c.acordes.map((a) => <Diagrama nombre={a} posicion={POSICIONES[a]} />)}
+    </div>
+    <p class="mt-4 max-w-2xl text-muted">{c.nota}</p>
+    {c.video && <a href={c.video} class="btn mt-5" target="_blank" rel="noopener">Ver el tutorial en YouTube</a>}
+  </section>
+  <section class="container-site mt-10 mb-20 cifrado" aria-label="Letra">
+    {c.estrofas.map((e) => (
+      <div class="estrofa">
+        {e.etiqueta && <p class="eyebrow mb-2">{e.etiqueta}</p>}
+        {e.lineas.map((l) => (
+          <p class="renglon">{partes(l).map((p) => <span class="seg"><b class="ac">{p.acorde}</b>{p.texto}</span>)}</p>
+        ))}
+      </div>
+    ))}
+    {c.orden && <p class="mt-8 max-w-2xl text-muted">{c.orden}</p>}
+  </section>
+</Base>
+
+<style>
+  .cifrado { font-size: 1.2rem; line-height: 1.25; }
+  .estrofa { margin-bottom: 1.8rem; }
+  .renglon { margin: 0 0 .5rem; }
+  .seg { display: inline-block; white-space: pre-wrap; vertical-align: bottom; }
+  .ac { display: block; min-height: 1.35em; color: var(--color-amber); font-size: .85em; padding-right: .4em; }
+  @media print { header, footer, nav, .btn { display: none !important; } .cifrado { font-size: 13pt; } }
+</style>

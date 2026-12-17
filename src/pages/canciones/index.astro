@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { CANCIONES } from '../../data/canciones';
+---
+<Base lang="es" title="Canciones con letra y acordes" description="Letras con acordes de guitarra para cantar en círculo: Más allá del sol nací y Bendito." alternates={{ es: '/canciones/' }}>
+  <PageHeader eyebrow="Música medicina" title="Canciones con letra y acordes" intro="Para tocarlas y cantarlas en círculo. Cada acorde va encima de la sílaba donde cambia." />
+  <ul class="container-site mt-10 mb-20 grid gap-5 sm:grid-cols-2">
+    {CANCIONES.map((c) => (
+      <li class="card">
+        <a href={`/canciones/${c.slug}/`} class="block">
+          <h2 class="text-2xl font-bold">{c.titulo}</h2>
+          <p class="mt-1 text-muted">{c.autor}</p>
+          <p class="mt-3 text-sm font-semibold text-amber">{c.acordes.join(' · ')}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
