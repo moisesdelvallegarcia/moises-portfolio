@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Autos Valpuesta</title>
+<style>
+:root{--rojo:#e63946;--negro:#14161a;--texto:#2b2f36;--gris:#6b7280;--borde:#e5e7eb;--fondo:#f4f5f7;--verde:#1f9d55;--aviso:#fff6d6;--aviso-t:#6b5200}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.4}
+header{background:var(--negro);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:1.1rem}header b span{color:var(--rojo)}
+header a{color:#fff;font-size:.85rem}
+.demo{background:var(--aviso);color:var(--aviso-t);font-size:.85rem;padding:8px 16px;text-align:center}
+main{max-width:640px;margin:0 auto;padding:14px}
+.resumen{display:flex;gap:8px;margin-bottom:12px}
+.resumen div{flex:1;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px;text-align:center}
+.resumen strong{display:block;font-size:1.4rem;color:var(--negro)}
+.resumen small{color:var(--gris);font-size:.75rem}
+input{font:inherit;width:100%;padding:11px;border:1px solid var(--borde);border-radius:10px;margin-bottom:12px}
+.auto{background:#fff;border:1px solid var(--borde);border-radius:14px;display:flex;gap:12px;padding:10px;margin-bottom:10px;align-items:center}
+.auto img{width:92px;height:70px;object-fit:cover;border-radius:10px;flex:none;background:#ddd}
+.auto.vendido img{filter:grayscale(1);opacity:.6}
+.auto.quitado{opacity:.45}
+.info{flex:1;min-width:0}
+.info b{display:block;color:var(--negro);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info small{color:var(--gris)}
+.estado{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:6px;margin-top:4px}
+.estado.disponible{background:#e7f6ec;color:var(--verde)}
+.estado.vendido{background:#fde8ea;color:#c22f3b}
+.estado.quitado{background:#eee;color:var(--gris)}
+.acciones{display:flex;flex-direction:column;gap:6px;flex:none}
+button{font:inherit;font-size:.8rem;font-weight:700;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;min-width:96px}
+.b-vender{background:var(--rojo);color:#fff}
+.b-quitar{background:transparent;border:1.5px solid var(--borde);color:var(--negro)}
+.b-volver{background:var(--verde);color:#fff}
+.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--negro);color:#fff;padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;transition:.2s}
+.aviso.ver{opacity:1}
+</style>
+</head>
+<body>
+<header><b>Valpuesta <span>Panel</span></b><a href="../">Ver catálogo →</a></header>
+<div class="demo">Vista previa: los cambios solo se guardan en este celular.</div>
+<main>
+  <div class="resumen">
+    <div><strong id="nDisp">0</strong><small>Disponibles</small></div>
+    <div><strong id="nVend">0</strong><small>Vendidos</small></div>
+    <div><strong id="nQuit">0</strong><small>Quitados</small></div>
+  </div>
+  <input id="q" type="search" placeholder="Buscar auto (ej. Jetta)">
+  <div id="lista">Cargando autos…</div>
+</main>
+<div class="aviso" id="aviso"></div>
+<script>
+const CLAVE = 'valp_estado';
+let AUTOS = [];
+const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE) || '{}'); } catch (e) { return {}; } };
+const guardar = e => localStorage.setItem(CLAVE, JSON.stringify(e));
+const nombre = a => `${a.marca} ${a.modelo}${a.version ? ' ' + a.version : ''}`;
+const peso = n => n ? '$' + Math.round(n).toLocaleString('es-MX') : 'Sin precio';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function estadoDe(a, est) { return est[a.id] || (a.vendido ? 'vendido' : 'disponible'); }
+
+function avisar(t) {
+  const el = document.getElementById('aviso');
+  el.textContent = t; el.classList.add('ver');
+  clearTimeout(avisar.t); avisar.t = setTimeout(() => el.classList.remove('ver'), 1800);
+}
+
+function cambiar(id, nuevo) {
+  const est = leer(); est[id] = nuevo; guardar(est);
+  const a = AUTOS.find(x => x.id === id);
+  avisar(`${nombre(a)}: ${nuevo === 'vendido' ? 'marcado como vendido' : nuevo === 'quitado' ? 'quitado de la página' : 'disponible otra vez'}`);
+  pintar();
+}
+
+function pintar() {
+  const est = leer(), q = document.getElementById('q').value.trim().toLowerCase();
+  const orden = {disponible: 0, vendido: 1, quitado: 2};
+  const l = AUTOS.filter(a => !q || nombre(a).toLowerCase().includes(q) || String(a.anio).includes(q))
+    .sort((a, b) => orden[estadoDe(a, est)] - orden[estadoDe(b, est)]);
+  const cuenta = s => AUTOS.filter(a => estadoDe(a, est) === s).length;
+  document.getElementById('nDisp').textContent = cuenta('disponible');
+  document.getElementById('nVend').textContent = cuenta('vendido');
+  document.getElementById('nQuit').textContent = cuenta('quitado');
+  document.getElementById('lista').innerHTML = l.map(a => {
+    const s = estadoDe(a, est);
+    const botones = s === 'disponible'
+      ? `<button class="b-vender" data-id="${a.id}" data-a="vendido">Vendido</button><button class="b-quitar" data-id="${a.id}" data-a="quitado">Quitar</button>`
+      : s === 'vendido'
+      ? `<button class="b-quitar" data-id="${a.id}" data-a="quitado">Quitar</button><button class="b-volver" data-id="${a.id}" data-a="disponible">Disponible</button>`
+      : `<button class="b-volver" data-id="${a.id}" data-a="disponible">Regresar</button>`;
+    return `<div class="auto ${s}">
+      <img src="../${esc(a.carpeta)}/mini.jpg" alt="" loading="lazy">
+      <div class="info"><b>${esc(nombre(a))} ${esc(a.anio || '')}</b><small>${peso(a.precio)}</small><br>
+      <span class="estado ${s}">${s === 'disponible' ? 'Disponible' : s === 'vendido' ? 'Vendido' : 'Quitado'}</span></div>
+      <div class="acciones">${botones}</div></div>`;
+  }).join('') || '<p>No hay autos con ese nombre.</p>';
+}
+
+document.getElementById('lista').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (b) cambiar(Number(b.dataset.id), b.dataset.a);
+});
+document.getElementById('q').addEventListener('input', pintar);
+
+// Los autos salen del mismo catálogo: así no hay que capturarlos dos veces.
+fetch('../').then(r => r.text()).then(html => {
+  const m = html.match(/const AUTOS = \[\s*([\s\S]*?)\n\];/);
+  AUTOS = m[1].split('\n').map(l => l.trim().replace(/,$/, '')).filter(l => l.startsWith('{')).map(l => JSON.parse(l));
+  pintar();
+}).catch(() => { document.getElementById('lista').textContent = 'No se pudieron cargar los autos.'; });
+</script>
+</body>
+</html>

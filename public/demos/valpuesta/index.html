@@ -204,6 +204,17 @@ const AUTOS = [
 ];
 // ====================================================================
 
+// Panel de Chris (/admin/): por ahora es vista previa y guarda en este navegador.
+try {
+  const est = JSON.parse(localStorage.getItem('valp_estado') || '{}');
+  for (let i = AUTOS.length - 1; i >= 0; i--) {
+    const s = est[AUTOS[i].id];
+    if (s === 'vendido') AUTOS[i].vendido = true;
+    if (s === 'disponible') AUTOS[i].vendido = false;
+    if (s === 'quitado') AUTOS.splice(i, 1);
+  }
+} catch (e) {}
+
 const $ = id => document.getElementById(id);
 const peso = n => '$' + Math.round(n).toLocaleString('es-MX');
 const kmFmt = (n, u) => n == null ? 'Millas por confirmar' : n.toLocaleString('es-MX') + (u === 'km' ? ' km' : ' millas');
