@@ -14,6 +14,7 @@ export const CANCIONES: Cancion[] = [
     autor: 'Marco González',
     nota: 'Letra de Marco González, compartida con su permiso. El Fa va como Fa maj7: suena igual de bonito y es más fácil de tocar rápido.',
     acordes: ['Do', 'Sol', 'Mim', 'Lam', 'Fa maj7'],
+    video: 'https://youtu.be/VB0z4GdeWvM',
     orden: 'Se canta de corrido hasta el la la la. Después se repite desde «Más allá del sol nací» y cierra con «Confía en la brisa».',
     estrofas: [
       { etiqueta: 'Inicio', lineas: [
