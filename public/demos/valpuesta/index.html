@@ -204,6 +204,31 @@ const AUTOS = [
 ];
 // ====================================================================
 
+// Estado de cada auto: lo cambia Chris en /admin/ y vive en el servicio valpuesta-api.
+const API = location.hostname === 'localhost' ? 'http://127.0.0.1:8787' : 'https://valpuesta-api.transcriptor.workers.dev';
+function cargarEstados(){
+  return fetch(API + '/estado').then(r => r.ok ? r.json() : {}).then(est => {
+    for (let i = AUTOS.length - 1; i >= 0; i--) {
+      const s = est[AUTOS[i].id];
+      if (s === 'vendido') AUTOS[i].vendido = true;
+      if (s === 'disponible') AUTOS[i].vendido = false;
+      if (s === 'quitado') AUTOS.splice(i, 1);
+    }
+    pintar();
+  }).catch(() => {}); // sin servicio, el catálogo se ve igual
+}
+// Contador sin datos personales: solo un número al azar por navegador. No cuenta al dueño ni las vistas previas.
+function contar(tipo, auto){
+  try {
+    if (!/(^|\.)(moisesdelvalle|autosvalpuesta)\.com$/.test(location.hostname) && location.hostname !== 'localhost') return;
+    if (localStorage.getItem('valp_dueno')) return;
+    let v = localStorage.getItem('valp_v');
+    if (!v) { v = Math.random().toString(36).slice(2, 12); localStorage.setItem('valp_v', v); }
+    let origen = ''; try { origen = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    fetch(API + '/e', { method: 'POST', keepalive: true, body: JSON.stringify({ tipo, auto, origen, visitante: v }) }).catch(() => {});
+  } catch (e) {}
+}
+
 const $ = id => document.getElementById(id);
 const peso = n => '$' + Math.round(n).toLocaleString('es-MX');
 const kmFmt = (n, u) => n == null ? 'Millas por confirmar' : n.toLocaleString('es-MX') + (u === 'km' ? ' km' : ' millas');
@@ -277,8 +302,10 @@ function pintar(){
   }).join('') : '<p class="vacio">No hay autos con esos filtros. Escríbenos y te conseguimos uno.</p>';
 }
 
+let autoAbierto = null;
 function abrir(id){
   const a = AUTOS.find(x => x.id === id); if (!a) return;
+  contar('auto', a.id); autoAbierto = a.id;
   const d = dibujo(a);
   const msg = `Hola, vi este auto en su página. Me interesa el ${nombre(a)} ${a.anio} ${a.color.toLowerCase()}${a.precio ? ' de ' + peso(a.precio) : ''}. ¿Sigue disponible?`;
   $('dlgIn').innerHTML = `
@@ -396,8 +423,12 @@ $('formVende').addEventListener('submit', e => {
 });
 
 $('waFlot').href = $('waAgrado').href = waLink('Hola, vi su página. Quiero información de sus autos.');
+document.addEventListener('click', e => {
+  if (e.target.closest('a[href*="wa.me"]')) contar('whatsapp', $('dlg').open && autoAbierto ? autoAbierto : undefined);
+});
+contar('visita');
 pintar();
-abrirDesdeEnlace();
+cargarEstados().then(abrirDesdeEnlace);
 </script>
 </body>
 </html>
