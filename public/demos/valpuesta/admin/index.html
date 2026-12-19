@@ -35,33 +35,59 @@ button{font:inherit;font-size:.8rem;font-weight:700;border:0;border-radius:8px;p
 .b-vender{background:var(--rojo);color:#fff}
 .b-quitar{background:transparent;border:1.5px solid var(--borde);color:var(--negro)}
 .b-volver{background:var(--verde);color:#fff}
+.caja{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px;margin-top:20px}.caja p{color:var(--gris);font-size:.9rem;margin:6px 0 12px}.caja button{width:100%;padding:12px}
+.caja .mal{color:#c22f3b;margin:10px 0 0}.nums{text-align:center;color:var(--gris);font-size:.85rem;margin:0 0 12px}
+.salir{background:none;color:var(--gris);display:block;margin:14px auto;font-weight:400}[hidden]{display:none!important}
+dialog{border:0;border-radius:14px;padding:18px;max-width:320px}dialog p{margin:0 0 12px;font-weight:700}dialog button{display:block;width:100%;margin-top:8px;padding:12px}dialog::backdrop{background:rgba(0,0,0,.5)}
 .aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--negro);color:#fff;padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;transition:.2s}
 .aviso.ver{opacity:1}
 </style>
 </head>
 <body>
 <header><b>Valpuesta <span>Panel</span></b><a href="../">Ver catálogo →</a></header>
-<div class="demo">Vista previa: los cambios solo se guardan en este celular.</div>
-<main>
+<main id="entrada">
+  <form id="fClave" class="caja">
+    <b>Entra a tu panel</b>
+    <p>Escribe tu clave. Solo la pide una vez en este celular.</p>
+    <input id="clave" type="password" autocomplete="current-password" placeholder="Clave" required>
+    <button class="b-vender" type="submit">Entrar</button>
+    <p id="fMal" class="mal" role="alert"></p>
+  </form>
+</main>
+<main id="panel" hidden>
   <div class="resumen">
     <div><strong id="nDisp">0</strong><small>Disponibles</small></div>
     <div><strong id="nVend">0</strong><small>Vendidos</small></div>
     <div><strong id="nQuit">0</strong><small>Quitados</small></div>
   </div>
+  <p class="nums" id="nums"></p>
   <input id="q" type="search" placeholder="Buscar auto (ej. Jetta)">
   <div id="lista">Cargando autos…</div>
+  <button class="salir" id="salir" type="button">Salir de este celular</button>
 </main>
+<dialog id="pregunta"><p id="pTxt"></p><button class="b-volver" data-r="si">Sí, por la página</button><button class="b-quitar" data-r="no">No, por otro lado</button><button class="salir" data-r="">Cancelar</button></dialog>
 <div class="aviso" id="aviso"></div>
 <script>
-const CLAVE = 'valp_estado';
-let AUTOS = [];
-const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE) || '{}'); } catch (e) { return {}; } };
-const guardar = e => localStorage.setItem(CLAVE, JSON.stringify(e));
+const API = location.hostname === 'localhost' ? 'http://127.0.0.1:8787' : 'https://valpuesta-api.transcriptor.workers.dev';
+const $ = id => document.getElementById(id);
+let AUTOS = [], EST = {}, NUM = {}, ocupado = false;
+const memoria = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+let clave = memoria.get('valp_clave');
+
+async function pedir(ruta, cuerpo) {
+  const r = await fetch(API + ruta, { method: cuerpo ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + clave }, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+  if (!r.ok) throw new Error(String(r.status));
+  const d = await r.json();
+  EST = Object.fromEntries(d.estados.map(e => [e.auto, e.estado]));
+  NUM = Object.fromEntries(d.autos.map(x => [x.auto, x]));
+  const t = d.total || {}, porPag = d.estados.filter(e => e.por_pagina).length;
+  $('nums').textContent = `Últimos 30 días: ${t.personas || 0} personas, ${t.whatsapp || 0} mensajes de WhatsApp · Vendidos por la página: ${porPag}`;
+}
 const nombre = a => `${a.marca} ${a.modelo}${a.version ? ' ' + a.version : ''}`;
 const peso = n => n ? '$' + Math.round(n).toLocaleString('es-MX') : 'Sin precio';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function estadoDe(a, est) { return est[a.id] || (a.vendido ? 'vendido' : 'disponible'); }
+function estadoDe(a) { return EST[a.id] || (a.vendido ? 'vendido' : 'disponible'); }
 
 function avisar(t) {
   const el = document.getElementById('aviso');
@@ -69,24 +95,37 @@ function avisar(t) {
   clearTimeout(avisar.t); avisar.t = setTimeout(() => el.classList.remove('ver'), 1800);
 }
 
-function cambiar(id, nuevo) {
-  const est = leer(); est[id] = nuevo; guardar(est);
+const preguntar = a => new Promise(res => {
+  const d = $('pregunta'); $('pTxt').textContent = `¿El ${nombre(a)} se vendió por la página?`;
+  d.returnValue = ''; d.onclose = () => res(d.returnValue); d.showModal();
+});
+$('pregunta').addEventListener('click', e => { const b = e.target.closest('button'); if (b) $('pregunta').close(b.dataset.r); });
+
+async function cambiar(id, nuevo) {
+  if (ocupado) return;
   const a = AUTOS.find(x => x.id === id);
-  avisar(`${nombre(a)}: ${nuevo === 'vendido' ? 'marcado como vendido' : nuevo === 'quitado' ? 'quitado de la página' : 'disponible otra vez'}`);
-  pintar();
+  let por = false;
+  if (nuevo === 'vendido') { const r = await preguntar(a); if (!r) return; por = r === 'si'; }
+  ocupado = true;
+  try {
+    await pedir('/estado', { auto: id, estado: nuevo, por_pagina: por });
+    avisar(`${nombre(a)}: ${nuevo === 'vendido' ? 'marcado como vendido' : nuevo === 'quitado' ? 'quitado de la página' : 'disponible otra vez'}`);
+    pintar();
+  } catch (e) { e.message === '401' ? salir('Tu clave cambió. Escríbela otra vez.') : avisar('No se guardó. Revisa tu internet e intenta otra vez.'); }
+  ocupado = false;
 }
 
 function pintar() {
-  const est = leer(), q = document.getElementById('q').value.trim().toLowerCase();
+  const q = document.getElementById('q').value.trim().toLowerCase();
   const orden = {disponible: 0, vendido: 1, quitado: 2};
   const l = AUTOS.filter(a => !q || nombre(a).toLowerCase().includes(q) || String(a.anio).includes(q))
-    .sort((a, b) => orden[estadoDe(a, est)] - orden[estadoDe(b, est)]);
-  const cuenta = s => AUTOS.filter(a => estadoDe(a, est) === s).length;
+    .sort((a, b) => orden[estadoDe(a)] - orden[estadoDe(b)]);
+  const cuenta = s => AUTOS.filter(a => estadoDe(a) === s).length;
   document.getElementById('nDisp').textContent = cuenta('disponible');
   document.getElementById('nVend').textContent = cuenta('vendido');
   document.getElementById('nQuit').textContent = cuenta('quitado');
   document.getElementById('lista').innerHTML = l.map(a => {
-    const s = estadoDe(a, est);
+    const s = estadoDe(a);
     const botones = s === 'disponible'
       ? `<button class="b-vender" data-id="${a.id}" data-a="vendido">Vendido</button><button class="b-quitar" data-id="${a.id}" data-a="quitado">Quitar</button>`
       : s === 'vendido'
@@ -94,7 +133,7 @@ function pintar() {
       : `<button class="b-volver" data-id="${a.id}" data-a="disponible">Regresar</button>`;
     return `<div class="auto ${s}">
       <img src="../${esc(a.carpeta)}/mini.jpg" alt="" loading="lazy">
-      <div class="info"><b>${esc(nombre(a))} ${esc(a.anio || '')}</b><small>${peso(a.precio)}</small><br>
+      <div class="info"><b>${esc(nombre(a))} ${esc(a.anio || '')}</b><small>${peso(a.precio)}${NUM[a.id] ? ` · 👁 ${NUM[a.id].vistas} · 💬 ${NUM[a.id].whatsapp}` : ''}</small><br>
       <span class="estado ${s}">${s === 'disponible' ? 'Disponible' : s === 'vendido' ? 'Vendido' : 'Quitado'}</span></div>
       <div class="acciones">${botones}</div></div>`;
   }).join('') || '<p>No hay autos con ese nombre.</p>';
@@ -106,12 +145,27 @@ document.getElementById('lista').addEventListener('click', e => {
 });
 document.getElementById('q').addEventListener('input', pintar);
 
-// Los autos salen del mismo catálogo: así no hay que capturarlos dos veces.
-fetch('../').then(r => r.text()).then(html => {
-  const m = html.match(/const AUTOS = \[\s*([\s\S]*?)\n\];/);
-  AUTOS = m[1].split('\n').map(l => l.trim().replace(/,$/, '')).filter(l => l.startsWith('{')).map(l => JSON.parse(l));
-  pintar();
-}).catch(() => { document.getElementById('lista').textContent = 'No se pudieron cargar los autos.'; });
+function salir(msg) {
+  clave = ''; memoria.set('valp_clave', '');
+  $('panel').hidden = true; $('entrada').hidden = false; $('fMal').textContent = msg || '';
+}
+$('salir').onclick = () => salir();
+
+async function entrar() {
+  try { await pedir('/panel'); }
+  catch (e) { return e.message === '401' ? salir('Esa clave no es. Intenta otra vez.') : ($('entrada').hidden = false, $('fMal').textContent = e.message === '429' ? 'Muchos intentos. Espera un minuto.' : 'No hay conexión. Intenta otra vez.'); }
+  memoria.set('valp_clave', clave); memoria.set('valp_dueno', '1');
+  $('entrada').hidden = true; $('panel').hidden = false;
+  if (AUTOS.length) return pintar();
+  // Los autos salen del mismo catálogo: así no hay que capturarlos dos veces.
+  try {
+    const m = (await (await fetch('../')).text()).match(/const AUTOS = \[\s*([\s\S]*?)\r?\n\];/);
+    AUTOS = m[1].split('\n').map(l => l.trim().replace(/,$/, '')).filter(l => l.startsWith('{')).map(l => JSON.parse(l));
+    pintar();
+  } catch (e) { $('lista').textContent = 'No se pudieron cargar los autos.'; }
+}
+$('fClave').addEventListener('submit', e => { e.preventDefault(); clave = $('clave').value.trim(); $('clave').value = ''; $('fMal').textContent = ''; entrar(); });
+if (clave) { $('entrada').hidden = true; entrar(); }
 </script>
 </body>
 </html>
