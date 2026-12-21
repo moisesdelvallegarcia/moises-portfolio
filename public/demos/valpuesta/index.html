@@ -204,6 +204,13 @@ const AUTOS = [
 
 // Estado de cada auto: lo cambia Chris en /admin/ y vive en el servicio valpuesta-api.
 const API = location.hostname === 'localhost' ? 'http://127.0.0.1:8787' : 'https://valpuesta-api.transcriptor.workers.dev';
+// Autos que Chris sube desde su panel (21-dic): van primero, con sus fotos en el servicio.
+function cargarDelPanel(){
+  return fetch(API + '/autos').then(r => r.ok ? r.json() : []).then(l => {
+    AUTOS.unshift(...l.map(a => ({ ...a, carpeta: API + '/f/' + a.id, vendido: false })));
+    pintar();
+  }).catch(() => {});
+}
 function cargarEstados(){
   return fetch(API + '/estado').then(r => r.ok ? r.json() : {}).then(est => {
     for (let i = AUTOS.length - 1; i >= 0; i--) {
@@ -426,7 +433,7 @@ document.addEventListener('click', e => {
 });
 contar('visita');
 pintar();
-cargarEstados().then(abrirDesdeEnlace);
+cargarDelPanel().then(cargarEstados).then(abrirDesdeEnlace);
 </script>
 </body>
 </html>

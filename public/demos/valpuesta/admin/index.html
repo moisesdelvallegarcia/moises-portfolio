@@ -41,6 +41,16 @@ button{font:inherit;font-size:.8rem;font-weight:700;border:0;border-radius:8px;p
 dialog{border:0;border-radius:14px;padding:18px;max-width:320px}dialog p{margin:0 0 12px;font-weight:700}dialog button{display:block;width:100%;margin-top:8px;padding:12px}dialog::backdrop{background:rgba(0,0,0,.5)}
 .aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--negro);color:#fff;padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;transition:.2s}
 .aviso.ver{opacity:1}
+.b-agregar{width:100%;padding:13px;font-size:1rem;background:var(--negro);color:#fff;margin-bottom:12px}
+#alta label{display:block;font-size:.8rem;font-weight:700;color:var(--negro);margin:0 0 4px}
+#alta input,#alta select,#alta textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--borde);border-radius:10px;margin-bottom:10px;background:#fff}
+#alta .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#alta .fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+#alta .fotos div{position:relative}#alta .fotos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+#alta .fotos b{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.6);color:#fff;font-size:.7rem;padding:1px 5px;border-radius:5px}
+#alta .fotos button{position:absolute;right:3px;top:3px;min-width:0;padding:2px 7px;background:rgba(0,0,0,.6);color:#fff}
+.barra{height:8px;background:var(--borde);border-radius:6px;overflow:hidden;margin:10px 0}.barra i{display:block;height:100%;width:0;background:var(--verde);transition:width .2s}
+.b-compartir{background:#1877f2;color:#fff}
 </style>
 </head>
 <body>
@@ -61,9 +71,37 @@ dialog{border:0;border-radius:14px;padding:18px;max-width:320px}dialog p{margin:
     <div><strong id="nQuit">0</strong><small>Quitados</small></div>
   </div>
   <p class="nums" id="nums"></p>
+  <button class="b-agregar" id="bAgregar" type="button">＋ Agregar auto</button>
   <input id="q" type="search" placeholder="Buscar auto (ej. Jetta)">
   <div id="lista">Cargando autos…</div>
   <button class="salir" id="salir" type="button">Salir de este celular</button>
+</main>
+<main id="alta" hidden>
+  <form id="fAlta" class="caja" novalidate>
+    <b>Agregar auto</b>
+    <p>Llena lo que sepas. Solo marca, modelo, año y fotos son obligatorios.</p>
+    <div class="dos"><div><label for="aMarca">Marca *</label><input id="aMarca" placeholder="Ford" maxlength="40"></div>
+      <div><label for="aModelo">Modelo *</label><input id="aModelo" placeholder="Escape" maxlength="40"></div></div>
+    <div class="dos"><div><label for="aAnio">Año *</label><input id="aAnio" inputmode="numeric" placeholder="2016" maxlength="4"></div>
+      <div><label for="aVersion">Versión</label><input id="aVersion" placeholder="Titanium" maxlength="40"></div></div>
+    <div class="dos"><div><label for="aPrecio">Precio (pesos)</label><input id="aPrecio" inputmode="numeric" placeholder="149000"></div>
+      <div><label for="aKm">Kilometraje</label><input id="aKm" inputmode="numeric" placeholder="92000"></div></div>
+    <div class="dos"><div><label for="aUnidad">En</label><select id="aUnidad"><option value="millas">Millas</option><option value="km">Kilómetros</option></select></div>
+      <div><label for="aOrigen">Papeles</label><select id="aOrigen"><option value="us">🇺🇸 Americano</option><option value="mx">🇲🇽 Nacional</option></select></div></div>
+    <div class="dos"><div><label for="aTipo">Tipo</label><select id="aTipo"><option>SUV</option><option>Sedán</option><option>Hatchback</option><option>Pickup</option></select></div>
+      <div><label for="aTrans">Transmisión</label><select id="aTrans"><option>Automática</option><option>Manual</option></select></div></div>
+    <div class="dos"><div><label for="aColor">Color</label><input id="aColor" placeholder="Gris" maxlength="30"></div>
+      <div><label for="aPasajeros">Pasajeros</label><input id="aPasajeros" inputmode="numeric" placeholder="5"></div></div>
+    <label for="aPapeles">Situación de papeles</label><input id="aPapeles" placeholder="Americano sin legalizar / Nacional con placas de Mich." maxlength="80">
+    <label for="aEquipo">Equipo (separa con comas)</label><textarea id="aEquipo" rows="2" placeholder="Aire acondicionado, Cámara de reversa, Asientos de piel"></textarea>
+    <label>Fotos * (la primera es la portada; mejor de 3/4 por delante)</label>
+    <input id="aFotos" type="file" accept="image/*" multiple>
+    <div class="fotos" id="aPrev"></div>
+    <div class="barra" hidden id="aBarra"><i></i></div>
+    <p id="aMal" class="mal" role="alert"></p>
+    <button class="b-volver" type="submit" id="aGuardar">Publicar auto</button>
+    <button class="salir" type="button" id="aCancelar">Cancelar</button>
+  </form>
 </main>
 <dialog id="pregunta"><p id="pTxt"></p><button class="b-volver" data-r="si">Sí, por la página</button><button class="b-quitar" data-r="no">No, por otro lado</button><button class="salir" data-r="">Cancelar</button></dialog>
 <div class="aviso" id="aviso"></div>
@@ -85,6 +123,7 @@ async function pedir(ruta, cuerpo) {
 }
 const nombre = a => `${a.marca} ${a.modelo}${a.version ? ' ' + a.version : ''}`;
 const peso = n => n ? '$' + Math.round(n).toLocaleString('es-MX') : 'Sin precio';
+const base = a => /^https?:/.test(a.carpeta) ? a.carpeta : '../' + a.carpeta;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function estadoDe(a) { return EST[a.id] || (a.vendido ? 'vendido' : 'disponible'); }
@@ -127,12 +166,12 @@ function pintar() {
   document.getElementById('lista').innerHTML = l.map(a => {
     const s = estadoDe(a);
     const botones = s === 'disponible'
-      ? `<button class="b-vender" data-id="${a.id}" data-a="vendido">Vendido</button><button class="b-quitar" data-id="${a.id}" data-a="quitado">Quitar</button>`
+      ? `<button class="b-vender" data-id="${a.id}" data-a="vendido">Vendido</button><button class="b-quitar" data-id="${a.id}" data-a="quitado">Quitar</button><button class="b-compartir" data-c="${a.id}">Compartir</button>`
       : s === 'vendido'
       ? `<button class="b-quitar" data-id="${a.id}" data-a="quitado">Quitar</button><button class="b-volver" data-id="${a.id}" data-a="disponible">Disponible</button>`
       : `<button class="b-volver" data-id="${a.id}" data-a="disponible">Regresar</button>`;
     return `<div class="auto ${s}">
-      <img src="../${esc(a.carpeta)}/mini.jpg" alt="" loading="lazy">
+      <img src="${esc(base(a))}/mini.jpg" alt="" loading="lazy">
       <div class="info"><b>${esc(nombre(a))} ${esc(a.anio || '')}</b><small>${peso(a.precio)}${NUM[a.id] ? ` · 👁 ${NUM[a.id].vistas} · 💬 ${NUM[a.id].whatsapp}` : ''}</small><br>
       <span class="estado ${s}">${s === 'disponible' ? 'Disponible' : s === 'vendido' ? 'Vendido' : 'Quitado'}</span></div>
       <div class="acciones">${botones}</div></div>`;
@@ -140,6 +179,8 @@ function pintar() {
 }
 
 document.getElementById('lista').addEventListener('click', e => {
+  const c = e.target.closest('button[data-c]');
+  if (c) return compartir(AUTOS.find(x => x.id === Number(c.dataset.c)));
   const b = e.target.closest('button[data-id]');
   if (b) cambiar(Number(b.dataset.id), b.dataset.a);
 });
@@ -161,11 +202,117 @@ async function entrar() {
   try {
     const m = (await (await fetch('../')).text()).match(/const AUTOS = \[\s*([\s\S]*?)\r?\n\];/);
     AUTOS = m[1].split('\n').map(l => l.trim().replace(/,$/, '')).filter(l => l.startsWith('{')).map(l => JSON.parse(l));
+    await cargarDelPanel();
     pintar();
   } catch (e) { $('lista').textContent = 'No se pudieron cargar los autos.'; }
 }
 $('fClave').addEventListener('submit', e => { e.preventDefault(); clave = $('clave').value.trim(); $('clave').value = ''; $('fMal').textContent = ''; entrar(); });
 if (clave) { $('entrada').hidden = true; entrar(); }
+
+// ---------- autos que Chris sube desde aqui (21-dic) ----------
+async function cargarDelPanel() {
+  try {
+    const nuevos = await (await fetch(API + '/autos')).json();
+    AUTOS = AUTOS.filter(a => a.id < 1000).concat(nuevos.map(a => ({ ...a, carpeta: API + '/f/' + a.id })));
+  } catch (e) {}
+}
+
+let fotos = []; // [{blob, mini, url}]
+const entero = v => { const n = Number(String(v).replace(/[^0-9]/g, '')); return String(v).trim() && Number.isFinite(n) ? n : null; };
+$('bAgregar').onclick = () => { $('panel').hidden = true; $('alta').hidden = false; scrollTo(0, 0); };
+$('aCancelar').onclick = () => { if (fotos.length && !confirm('¿Salir sin publicar?')) return; limpiarAlta(); };
+function limpiarAlta() { $('fAlta').reset(); fotos.forEach(f => URL.revokeObjectURL(f.url)); fotos = []; pintarFotos(); $('aMal').textContent = ''; $('alta').hidden = true; $('panel').hidden = false; }
+
+// Achica cada foto en el cel antes de subirla: 1600 px de largo, JPG al 82%. Una foto de 5 MB queda en ~300 KB.
+function achicar(file, lado, calidad) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, lado / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(new Error('foto')), 'image/jpeg', calidad);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('No pude abrir una foto')); };
+    img.src = url;
+  });
+}
+$('aFotos').addEventListener('change', async e => {
+  const nuevas = [...e.target.files].slice(0, 30 - fotos.length);
+  e.target.value = '';
+  $('aMal').textContent = nuevas.length ? 'Preparando fotos…' : '';
+  for (const f of nuevas) {
+    try { const blob = await achicar(f, 1600, 0.82); fotos.push({ blob, url: URL.createObjectURL(blob) }); pintarFotos(); }
+    catch (x) { $('aMal').textContent = x.message; }
+  }
+  if ($('aMal').textContent === 'Preparando fotos…') $('aMal').textContent = '';
+});
+function pintarFotos() {
+  $('aPrev').innerHTML = fotos.map((f, i) => `<div><img src="${f.url}" alt=""><b>${i === 0 ? 'Portada' : i + 1}</b><button type="button" data-q="${i}">✕</button></div>`).join('');
+}
+$('aPrev').addEventListener('click', e => { const b = e.target.closest('button[data-q]'); if (!b) return; const [f] = fotos.splice(Number(b.dataset.q), 1); URL.revokeObjectURL(f.url); pintarFotos(); });
+
+async function subir(ruta, cuerpo, tipo) {
+  const r = await fetch(API + ruta, { method: 'POST', headers: { Authorization: 'Bearer ' + clave, 'Content-Type': tipo }, body: cuerpo });
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
+$('fAlta').addEventListener('submit', async e => {
+  e.preventDefault();
+  const datos = {
+    marca: $('aMarca').value, modelo: $('aModelo').value, anio: entero($('aAnio').value), version: $('aVersion').value,
+    precio: entero($('aPrecio').value), km: entero($('aKm').value), unidad: $('aUnidad').value, origen: $('aOrigen').value,
+    tipo: $('aTipo').value, trans: $('aTrans').value, color: $('aColor').value, pasajeros: entero($('aPasajeros').value),
+    papeles: $('aPapeles').value, equipo: $('aEquipo').value.split(',').map(x => x.trim()).filter(Boolean),
+  };
+  if (!datos.marca.trim() || !datos.modelo.trim() || !datos.anio) return $('aMal').textContent = 'Falta marca, modelo o año.';
+  if (!fotos.length) return $('aMal').textContent = 'Agrega al menos una foto.';
+  const boton = $('aGuardar'), barra = $('aBarra'); boton.disabled = true; barra.hidden = false; $('aMal').textContent = '';
+  const avance = (n, de) => { barra.firstElementChild.style.width = Math.round(n / de * 100) + '%'; boton.textContent = `Subiendo foto ${n} de ${de}…`; };
+  try {
+    const { id } = await subir('/autos', JSON.stringify({ datos }), 'application/json');
+    await subir(`/autos/${id}/foto/0`, await achicar(fotos[0].blob, 600, 0.8), 'image/jpeg');
+    for (let i = 0; i < fotos.length; i++) {
+      avance(i, fotos.length);
+      // un reintento por foto: en el lote la señal va y viene
+      try { await subir(`/autos/${id}/foto/${i + 1}`, fotos[i].blob, 'image/jpeg'); }
+      catch (x) { await subir(`/autos/${id}/foto/${i + 1}`, fotos[i].blob, 'image/jpeg'); }
+    }
+    avance(fotos.length, fotos.length);
+    avisar(`${datos.marca} ${datos.modelo} publicado`);
+    await cargarDelPanel(); limpiarAlta(); pintar();
+  } catch (x) {
+    $('aMal').textContent = x.message === '401' ? 'Tu clave cambió. Sal y vuelve a entrar.' : 'No se pudo subir. Revisa tu internet y vuelve a tocar Publicar.';
+  }
+  boton.disabled = false; boton.textContent = 'Publicar auto'; barra.hidden = true;
+});
+
+// Mismo enlace que usa el catalogo (#marca-modelo-version-anio-color)
+const slug = a => (a.marca + ' ' + a.modelo + ' ' + (a.version || '') + ' ' + a.anio + ' ' + a.color).toLowerCase()
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Compartir: arma el texto y, si el cel lo permite, manda las fotos para pegarlas en Marketplace o grupos.
+async function compartir(a) {
+  if (!a) return;
+  const sitio = location.hostname.endsWith('autosvalpuesta.com') ? 'https://autosvalpuesta.com' : location.origin + location.pathname.replace(/admin\/?$/, '').replace(/\/$/, '');
+  const texto = [`${a.marca} ${a.modelo}${a.version ? ' ' + a.version : ''} ${a.anio}`,
+    a.precio ? `Precio: ${peso(a.precio)}` : '', a.km != null ? `${a.km.toLocaleString('es-MX')} ${a.unidad === 'km' ? 'km' : 'millas'}` : '',
+    `${a.trans || ''}${a.origen === 'us' ? ' · Americano' : a.origen === 'mx' ? ' · Nacional' : ''}`,
+    a.papeles || '', (a.equipo || []).length ? '✔ ' + a.equipo.join('\n✔ ') : '',
+    'Recibimos tu auto a cuenta.', `Más fotos: ${sitio}/#${slug(a)}`, 'Pregunta por WhatsApp: 443 393 6453'].filter((l, i, arr) => l || (i && arr[i - 1])).join('\n');
+  let archivos = [];
+  try {
+    const n = Math.min(a.nfotos || 0, 10);
+    for (let i = 1; i <= n; i++) {
+      const r = await fetch(`${base(a)}/${String(i).padStart(2, '0')}.jpg`);
+      if (r.ok) archivos.push(new File([await r.blob()], `${a.marca}-${a.modelo}-${i}.jpg`, { type: 'image/jpeg' }));
+    }
+  } catch (e) {}
+  try {
+    if (archivos.length && navigator.canShare && navigator.canShare({ files: archivos })) return await navigator.share({ files: archivos, text: texto });
+    if (navigator.share) return await navigator.share({ text: texto });
+  } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(texto); avisar('Texto copiado: pégalo en tu publicación'); } catch (e) { prompt('Copia este texto:', texto); }
+}
 </script>
 </body>
 </html>
