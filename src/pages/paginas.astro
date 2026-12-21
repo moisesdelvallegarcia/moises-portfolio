@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import { whatsappUrl } from '../lib/site';
 
 const pedir = (plan: string) => whatsappUrl('es', `Hola Moisés, vi tu página de páginas web y me interesa la ${plan}. Mi negocio es: `);
+const formulario = (plan = '') => `/paginas/pedir/${plan ? `?plan=${encodeURIComponent(plan)}` : ''}`;
 
 const planes = [
   {
@@ -19,7 +20,7 @@ const planes = [
       'Botón de WhatsApp en toda la página',
       'Mapa, horario y cómo llegar',
       'Se ve bien en celular y computadora',
-      'Lista en 48 horas desde que me mandas tu info',
+      'Muestra lista en 24 horas desde que me mandas tu info',
     ],
   },
   {
@@ -30,6 +31,7 @@ const planes = [
     destacado: true,
     incluye: [
       'Todo lo de la Básica',
+      'Tu dominio .com incluido el primer año',
       'Catálogo de productos o servicios con fotos y precios',
       'Enlace propio para compartir cada producto',
       'Panel para que tú marques lo vendido o lo agotado',
@@ -63,14 +65,14 @@ const ejemplos = [
 
 const pasos = [
   ['Me escribes', 'Por WhatsApp me cuentas de tu negocio y me mandas tu logo, fotos y datos.'],
-  ['La armo', 'En 48 horas te mando el enlace para que la veas en tu celular.'],
+  ['Apartas con $200', 'Se descuentan del precio. En 24 horas te mando el enlace para que la veas en tu celular.'],
   ['La ajustamos', 'Cambiamos lo que no te guste hasta que quede como quieres.'],
-  ['La pagas y es tuya', 'Pagas cuando ya la viste lista y te la publico.'],
+  ['La pagas y es tuya', 'Pagas el resto cuando ya la viste lista y te la publico.'],
 ];
 
 const preguntas = [
-  ['¿Tengo que pagar antes?', 'No. Primero la ves terminada en tu celular. Pagas cuando te guste y la publicamos.'],
-  ['¿Y el dominio (tunegocio.com)?', 'Es opcional. Sin dominio propio, tu página vive en una dirección mía y no pagas nada extra. Si quieres tu propio nombre, cuesta como $250 al año, queda a tu nombre y yo lo conecto.'],
+  ['¿Tengo que pagar antes?', 'Solo $200 para apartar, que se descuentan del precio. En 24 horas te mando la muestra; si te gusta, pagas el resto y la publicamos.'],
+  ['¿Y el dominio (tunegocio.com)?', 'En la Página Negocio va incluido el primer año. En la Básica es opcional: sin dominio, tu página vive en una dirección mía sin costo extra; con tu propio nombre cuesta como $250 al año y yo lo conecto.'],
   ['¿Pago renta por el hosting?', 'No. Tu página se publica en un servicio rápido y gratuito. El mantenimiento de $199 es solo si quieres que yo haga los cambios.'],
   ['¿Puedo cambiar cosas después?', 'Sí. Con mantenimiento, me mandas el cambio por WhatsApp y lo hago. Sin mantenimiento, cada cambio se cotiza aparte.'],
   ['¿Sale en Google?', 'Sí, la preparo para que Google la encuentre. Aparecer en los primeros lugares toma semanas y depende de tu competencia; no prometo el primer lugar.'],
@@ -80,20 +82,20 @@ const preguntas = [
 <Base
   lang="es"
   title="Páginas web para negocios desde $999"
-  description="Tu página web lista en 48 horas, con WhatsApp, catálogo y panel para tu negocio. Primero la ves, luego pagas. Desde $999 pago único, en Morelia y todo México."
+  description="Tu página web en 24 horas, con WhatsApp, catálogo y panel para tu negocio. Apartas con $200. Desde $999 pago único, en Morelia y todo México."
   alternates={{ es: '/paginas/' }}
 >
   <PageHeader
     eyebrow="Páginas web para negocios"
-    title="Tu página web lista en 48 horas, desde $999"
-    intro="Una página que no solo se ve bonita: te trae mensajes por WhatsApp y te ayuda a vender. Primero la ves en tu celular, luego pagas."
+    title="Tu página web en 24 horas, desde $999"
+    intro="Una página que no solo se ve bonita: te trae mensajes por WhatsApp y te ayuda a vender. Apartas con $200 y en 24 horas la ves en tu celular."
   >
     <ul class="mt-8 flex flex-wrap gap-2 text-sm font-semibold">
-      <li class="flex items-center gap-2 rounded-full bg-sand px-4 py-2"><Icon name="check" class="h-4 w-4 text-leaf" />Primero la ves, luego pagas</li>
-      <li class="flex items-center gap-2 rounded-full bg-sand px-4 py-2"><Icon name="check" class="h-4 w-4 text-leaf" />Lista en 48 horas</li>
+      <li class="flex items-center gap-2 rounded-full bg-sand px-4 py-2"><Icon name="check" class="h-4 w-4 text-leaf" />Muestra en 24 horas</li>
+      <li class="flex items-center gap-2 rounded-full bg-sand px-4 py-2"><Icon name="check" class="h-4 w-4 text-leaf" />$200 para apartar, se descuentan</li>
       <li class="flex items-center gap-2 rounded-full bg-sand px-4 py-2"><Icon name="check" class="h-4 w-4 text-leaf" />Sin rentas escondidas</li>
     </ul>
-    <a href={pedir('página')} target="_blank" rel="noopener" class="btn btn-whatsapp mt-8"><Icon name="whatsapp" />Quiero mi página</a>
+    <div class="mt-8 flex flex-wrap gap-3"><a href={formulario()} class="btn btn-primary">Pedir mi muestra</a><a href={pedir('página')} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="whatsapp" />Preguntar por WhatsApp</a></div>
   </PageHeader>
 
   <section class="container-site mt-16" aria-labelledby="precios">
@@ -109,7 +111,9 @@ const preguntas = [
           <ul class="mt-5 flex-1 space-y-2">
             {p.incluye.map((i) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-leaf" />{i}</li>)}
           </ul>
-          <a href={pedir(p.nombre)} target="_blank" rel="noopener" class:list={['btn mt-6', p.destacado ? 'btn-whatsapp' : 'btn-ghost']}><Icon name="whatsapp" />Me interesa</a>
+          {p.nombre === 'Mantenimiento'
+            ? <a href={pedir(p.nombre)} target="_blank" rel="noopener" class="btn btn-ghost mt-6"><Icon name="whatsapp" />Me interesa</a>
+            : <a href={formulario(p.nombre)} class:list={['btn mt-6', p.destacado ? 'btn-primary' : 'btn-ghost']}>Pedir esta</a>}
         </li>
       ))}
     </ul>
@@ -162,7 +166,7 @@ const preguntas = [
     <div class="card text-center">
       <h2 class="text-3xl font-bold">¿Platicamos de tu negocio?</h2>
       <p class="mx-auto mt-3 max-w-xl text-lg text-muted">Escríbeme por WhatsApp. Te contesto yo, Moisés, no un robot.</p>
-      <a href={pedir('página')} target="_blank" rel="noopener" class="btn btn-whatsapp mt-6"><Icon name="whatsapp" />Quiero mi página</a>
+      <div class="mt-6 flex flex-wrap justify-center gap-3"><a href={formulario()} class="btn btn-primary">Pedir mi muestra</a><a href={pedir('página')} target="_blank" rel="noopener" class="btn btn-whatsapp"><Icon name="whatsapp" />WhatsApp</a></div>
     </div>
   </section>
 </Base>
