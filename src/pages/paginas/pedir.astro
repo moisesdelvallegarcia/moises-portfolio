@@ -67,7 +67,12 @@ const etiqueta = 'block font-semibold';
       </div>
       <div>
         <label class={etiqueta} for="colores">Colores o estilo que te gustan</label>
-        <input id="colores" name="colores" maxlength="160" placeholder="Ej. los de mi logo, negro y dorado" class={campo} />
+        <input id="colores" name="colores" maxlength="80" placeholder="Ej. los de mi logo, negro y dorado" class={campo} />
+      </div>
+      <div>
+        <label class={etiqueta} for="animal">¿O un animal que te guste? 🦜</label>
+        <input id="animal" name="animal" maxlength="60" placeholder="Ej. colibrí, jaguar, ajolote" class={campo} />
+        <p class="mt-1 text-sm text-muted">Si no sabes qué colores, armamos tu página con los colores de tu animal.</p>
       </div>
       <div>
         <label class={etiqueta} for="redes">Tu Facebook o Instagram (si tienes)</label>
@@ -111,6 +116,8 @@ const etiqueta = 'block font-semibold';
     err.textContent = '';
     const datos = Object.fromEntries(new FormData(f));
     datos.origen = origen || 'directo';
+    if (datos.animal) datos.colores = [datos.colores, 'Animal: ' + datos.animal].filter(Boolean).join(' · ');
+    delete datos.animal;
     const tel = (datos.whatsapp || '').replace(/\D/g, '');
     if (!datos.negocio.trim()) { err.textContent = 'Escribe el nombre de tu negocio.'; f.negocio.focus(); return; }
     if (tel.length < 10) { err.textContent = 'Revisa tu WhatsApp: deben ser al menos 10 dígitos.'; f.whatsapp.focus(); return; }
