@@ -1,0 +1,139 @@
+---
+// Formulario de solicitud de página web. Lo manda al servicio paginas-api (Cloudflare),
+// que guarda la solicitud y le avisa a Moisés por Telegram. Fotos y logo llegan después por WhatsApp.
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../lib/site';
+
+const campo = 'mt-1 w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base focus:border-leaf focus:outline-none';
+const etiqueta = 'block font-semibold';
+---
+<Base
+  lang="es"
+  title="Pide tu página web"
+  description="Cuéntame de tu negocio en 2 minutos y en 24 horas te mando una muestra de tu página web."
+  alternates={{ es: '/paginas/pedir/' }}
+  noindex
+>
+  <PageHeader
+    eyebrow="Pide tu página"
+    title="Cuéntame de tu negocio"
+    intro="Son 2 minutos. Con esto te armo una muestra de tu página y te la mando por WhatsApp en 24 horas."
+  />
+
+  <section class="container-site mt-10 mb-20 max-w-2xl">
+    <form id="pedir" class="card space-y-5" novalidate>
+      <div>
+        <label class={etiqueta} for="plan">¿Qué página quieres?</label>
+        <select id="plan" name="plan" class={campo}>
+          <option value="Página Básica">Básica · $999 (para que te encuentren y te escriban)</option>
+          <option value="Página Negocio">Negocio · $1,999 (con catálogo y panel)</option>
+          <option value="No sé todavía">No sé todavía, ayúdame a escoger</option>
+        </select>
+      </div>
+      <div>
+        <label class={etiqueta} for="negocio">Nombre de tu negocio *</label>
+        <input id="negocio" name="negocio" required maxlength="120" class={campo} autocomplete="organization" />
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label class={etiqueta} for="giro">¿A qué se dedica?</label>
+          <input id="giro" name="giro" maxlength="120" placeholder="Ej. taquería, taller de bicis" class={campo} />
+        </div>
+        <div>
+          <label class={etiqueta} for="ciudad">Ciudad</label>
+          <input id="ciudad" name="ciudad" maxlength="80" placeholder="Ej. Morelia" class={campo} autocomplete="address-level2" />
+        </div>
+      </div>
+      <div>
+        <label class={etiqueta} for="whatsapp">Tu WhatsApp *</label>
+        <input id="whatsapp" name="whatsapp" required inputmode="tel" maxlength="30" placeholder="10 dígitos" class={campo} autocomplete="tel" />
+        <p class="mt-1 text-sm text-muted">Ahí te mando la muestra.</p>
+      </div>
+      <div>
+        <label class={etiqueta} for="que_vende">¿Qué vendes o qué servicios das?</label>
+        <textarea id="que_vende" name="que_vende" rows="3" maxlength="600" class={campo} placeholder="Lo principal, con precios si quieres que salgan"></textarea>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label class={etiqueta} for="direccion">Dirección (si tienes local)</label>
+          <input id="direccion" name="direccion" maxlength="200" class={campo} autocomplete="street-address" />
+        </div>
+        <div>
+          <label class={etiqueta} for="horario">Horario</label>
+          <input id="horario" name="horario" maxlength="160" placeholder="Ej. L a S, 9 a 7" class={campo} />
+        </div>
+      </div>
+      <div>
+        <label class={etiqueta} for="colores">Colores o estilo que te gustan</label>
+        <input id="colores" name="colores" maxlength="80" placeholder="Ej. los de mi logo, negro y dorado" class={campo} />
+      </div>
+      <div>
+        <label class={etiqueta} for="animal">¿O un animal que te guste? 🦜</label>
+        <input id="animal" name="animal" maxlength="60" placeholder="Ej. colibrí, jaguar, ajolote" class={campo} />
+        <p class="mt-1 text-sm text-muted">Si no sabes qué colores, armamos tu página con los colores de tu animal.</p>
+      </div>
+      <div>
+        <label class={etiqueta} for="redes">Tu Facebook o Instagram (si tienes)</label>
+        <input id="redes" name="redes" maxlength="300" class={campo} />
+      </div>
+      <div>
+        <label class={etiqueta} for="notas">¿Algo más que deba saber?</label>
+        <textarea id="notas" name="notas" rows="2" maxlength="800" class={campo}></textarea>
+      </div>
+      <div class="hidden" aria-hidden="true">
+        <label for="sitio">No llenar</label>
+        <input id="sitio" name="sitio" tabindex="-1" autocomplete="off" />
+      </div>
+      <p class="rounded-xl bg-sand p-4 text-sm"><b>Para apartar son $200</b>, que se descuentan del precio. Te paso los datos para depositar por WhatsApp y en 24 horas tienes tu muestra.</p>
+      <p class="text-sm text-muted">Tu logo y tus fotos me los mandas por WhatsApp después. Uso tus datos solo para hacer tu página; ve el <a href="/aviso-de-privacidad/" class="underline">aviso de privacidad</a>.</p>
+      <p id="error" class="font-semibold text-red-700" role="alert"></p>
+      <button id="enviar" type="submit" class="btn btn-whatsapp w-full justify-center">Mandar y pedir mi muestra</button>
+    </form>
+
+    <div id="gracias" class="card text-center" hidden>
+      <p class="text-5xl">🙌</p>
+      <h2 class="mt-3 text-3xl font-bold">¡Listo, ya me llegó!</h2>
+      <p class="mt-3 text-lg text-muted">Te escribo por WhatsApp para mandarte tu muestra. Mientras, mándame tu logo y unas fotos de tu negocio.</p>
+      <a id="fotos" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp mt-6"><Icon name="whatsapp" />Mandar logo y fotos</a>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ wa: SITE.whatsapp }}>
+  const API = 'https://paginas-api.transcriptor.workers.dev/solicitud';
+  const f = document.getElementById('pedir');
+  const err = document.getElementById('error');
+  const boton = document.getElementById('enviar');
+  const q = new URLSearchParams(location.search);
+  if (q.get('plan')) { const o = [...f.plan.options].find(x => x.value === q.get('plan')); if (o) f.plan.value = o.value; }
+  let origen = q.get('utm_source') || '';
+  try { if (!origen && document.referrer) origen = new URL(document.referrer).hostname; } catch (e) {}
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const datos = Object.fromEntries(new FormData(f));
+    datos.origen = origen || 'directo';
+    if (datos.animal) datos.colores = [datos.colores, 'Animal: ' + datos.animal].filter(Boolean).join(' · ');
+    delete datos.animal;
+    const tel = (datos.whatsapp || '').replace(/\D/g, '');
+    if (!datos.negocio.trim()) { err.textContent = 'Escribe el nombre de tu negocio.'; f.negocio.focus(); return; }
+    if (tel.length < 10) { err.textContent = 'Revisa tu WhatsApp: deben ser al menos 10 dígitos.'; f.whatsapp.focus(); return; }
+    boton.disabled = true; boton.textContent = 'Mandando…';
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+      if (!r.ok) throw new Error(r.status === 429 ? 'Espera un minuto e inténtalo otra vez.' : 'No se pudo mandar.');
+      const texto = `Hola Moisés, ya llené el formulario para mi página de ${datos.negocio.trim()}. Te mando mi logo y fotos:`;
+      document.getElementById('fotos').href = `https://wa.me/${wa}?text=${encodeURIComponent(texto)}`;
+      f.hidden = true; document.getElementById('gracias').hidden = false;
+      document.getElementById('gracias').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (x) {
+      err.innerHTML = '';
+      err.append(`${x.message} Si sigue fallando, escríbeme por WhatsApp: `);
+      const a = document.createElement('a'); a.href = `https://wa.me/${wa}`; a.className = 'underline'; a.textContent = '443 342 8744'; err.append(a);
+      boton.disabled = false; boton.textContent = 'Mandar y pedir mi muestra';
+    }
+  });
+</script>

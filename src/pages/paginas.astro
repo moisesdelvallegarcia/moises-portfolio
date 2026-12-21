@@ -1,0 +1,172 @@
+---
+// Página de ventas de páginas web: a esta llegan los anuncios de Facebook e Instagram.
+// Precios, ejemplos y preguntas viven aquí arriba; para cambiar algo, solo se toca esta parte.
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappUrl } from '../lib/site';
+
+const pedir = (plan: string) => whatsappUrl('es', `Hola Moisés, vi tu página de páginas web y me interesa la ${plan}. Mi negocio es: `);
+const formulario = (plan = '') => `/paginas/pedir/${plan ? `?plan=${encodeURIComponent(plan)}` : ''}`;
+
+const planes = [
+  {
+    nombre: 'Página Básica',
+    precio: '$999',
+    nota: 'pago único',
+    para: 'Para que te encuentren y te escriban.',
+    incluye: [
+      'Una página con tu logo, fotos y colores',
+      'Botón de WhatsApp en toda la página',
+      'Mapa, horario y cómo llegar',
+      'Se ve bien en celular y computadora',
+      'Muestra lista en 24 horas desde que me mandas tu info',
+    ],
+  },
+  {
+    nombre: 'Página Negocio',
+    precio: '$1,999',
+    nota: 'pago único',
+    para: 'Para vender desde la página.',
+    destacado: true,
+    incluye: [
+      'Todo lo de la Básica',
+      'Tu dominio .com incluido el primer año',
+      'Catálogo de productos o servicios con fotos y precios',
+      'Enlace propio para compartir cada producto',
+      'Panel para que tú marques lo vendido o lo agotado',
+      'Contador: cuánta gente entró y cuántos te escribieron',
+    ],
+  },
+  {
+    nombre: 'Mantenimiento',
+    precio: '$199',
+    nota: 'al mes · opcional',
+    para: 'Para que tú no te preocupes de nada.',
+    incluye: [
+      'Cambios de precios, fotos y textos cuando los necesites',
+      'Te aviso si algo deja de funcionar',
+      'Me encargo de tu dominio y de que siga en línea',
+      'Cancelas cuando quieras',
+    ],
+  },
+];
+
+const ejemplos = [
+  { foto: 'valpuesta', nombre: 'Autos Valpuesta', tipo: 'Lote de autos · cliente real', url: 'https://autosvalpuesta.com/', real: true },
+  { foto: 'altar', nombre: 'Altar El Vuelo del Cóndor', tipo: 'Ceremonias · página real', url: 'https://altarelvuelodelcondoryelaguila.com/', real: true },
+  { foto: 'ferchos', nombre: "Fercho's Taquería", tipo: 'Restaurante · ejemplo', url: '/demos/ferchos/' },
+  { foto: 'la-mascota', nombre: 'Clínica La Mascota', tipo: 'Veterinaria · ejemplo', url: '/demos/la-mascota/' },
+  { foto: 'mundo-acer', nombre: 'Mundo Acer', tipo: 'Acero y construcción · ejemplo', url: '/demos/mundo-acer/' },
+  { foto: 'smith', nombre: 'Óptica Smith', tipo: 'Óptica · ejemplo', url: '/demos/smith/' },
+  { foto: 'munay', nombre: 'Munay Pachamama', tipo: 'Tienda natural · ejemplo', url: '/demos/munay/' },
+  { foto: 'bionina', nombre: 'Bionina', tipo: 'Cosmética · ejemplo', url: '/demos/bionina/' },
+];
+
+const pasos = [
+  ['Me escribes', 'Por WhatsApp me cuentas de tu negocio y me mandas tu logo, fotos y datos.'],
+  ['Apartas con $200', 'Se descuentan del precio. En 24 horas te mando el enlace para que la veas en tu celular.'],
+  ['La ajustamos', 'Cambiamos lo que no te guste hasta que quede como quieres.'],
+  ['La pagas y es tuya', 'Pagas el resto cuando ya la viste lista y te la publico.'],
+];
+
+const preguntas = [
+  ['¿Tengo que pagar antes?', 'Solo $200 para apartar, que se descuentan del precio. En 24 horas te mando la muestra; si te gusta, pagas el resto y la publicamos.'],
+  ['¿Y el dominio (tunegocio.com)?', 'En la Página Negocio va incluido el primer año. En la Básica es opcional: sin dominio, tu página vive en una dirección mía sin costo extra; con tu propio nombre cuesta como $250 al año y yo lo conecto.'],
+  ['¿Pago renta por el hosting?', 'No. Tu página se publica en un servicio rápido y gratuito. El mantenimiento de $199 es solo si quieres que yo haga los cambios.'],
+  ['¿Puedo cambiar cosas después?', 'Sí. Con mantenimiento, me mandas el cambio por WhatsApp y lo hago. Sin mantenimiento, cada cambio se cotiza aparte.'],
+  ['¿Sale en Google?', 'Sí, la preparo para que Google la encuentre. Aparecer en los primeros lugares toma semanas y depende de tu competencia; no prometo el primer lugar.'],
+  ['¿Trabajas fuera de Morelia?', 'Sí, todo se hace por WhatsApp, para cualquier parte de México.'],
+];
+---
+<Base
+  lang="es"
+  title="Páginas web para negocios desde $999"
+  description="Tu página web en 24 horas, con WhatsApp, catálogo y panel para tu negocio. Apartas con $200. Desde $999 pago único, en Morelia y todo México."
+  alternates={{ es: '/paginas/' }}
+>
+  <PageHeader
+    eyebrow="Páginas web para negocios"
+    title="Tu página web en 24 horas, desde $999"
+    intro="Una página que no solo se ve bonita: te trae mensajes por WhatsApp y te ayuda a vender. Apartas con $200 y en 24 horas la ves en tu celular."
+  >
+    <ul class="mt-8 flex flex-wrap gap-2 text-sm font-semibold">
+      <li class="flex items-center gap-2 rounded-full bg-sand px-4 py-2"><Icon name="check" class="h-4 w-4 text-leaf" />Muestra en 24 horas</li>
+      <li class="flex items-center gap-2 rounded-full bg-sand px-4 py-2"><Icon name="check" class="h-4 w-4 text-leaf" />$200 para apartar, se descuentan</li>
+      <li class="flex items-center gap-2 rounded-full bg-sand px-4 py-2"><Icon name="check" class="h-4 w-4 text-leaf" />Sin rentas escondidas</li>
+    </ul>
+    <div class="mt-8 flex flex-wrap gap-3"><a href={formulario()} class="btn btn-primary">Pedir mi muestra</a><a href={pedir('página')} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="whatsapp" />Preguntar por WhatsApp</a></div>
+  </PageHeader>
+
+  <section class="container-site mt-16" aria-labelledby="precios">
+    <h2 id="precios" class="text-3xl font-bold">Precios claros</h2>
+    <p class="mt-3 text-lg text-muted">Sin letras chiquitas. Escoges lo que necesitas hoy y le agregas después.</p>
+    <ul class="mt-8 grid gap-5 lg:grid-cols-3">
+      {planes.map((p) => (
+        <li class:list={['card flex flex-col', p.destacado && 'ring-2 ring-leaf']}>
+          {p.destacado && <p class="mb-2 text-sm font-bold uppercase tracking-wide text-leaf">La más pedida</p>}
+          <h3 class="text-xl font-bold">{p.nombre}</h3>
+          <p class="mt-1 text-muted">{p.para}</p>
+          <p class="mt-4"><span class="text-4xl font-extrabold">{p.precio}</span> <span class="text-muted">MXN · {p.nota}</span></p>
+          <ul class="mt-5 flex-1 space-y-2">
+            {p.incluye.map((i) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-leaf" />{i}</li>)}
+          </ul>
+          {p.nombre === 'Mantenimiento'
+            ? <a href={pedir(p.nombre)} target="_blank" rel="noopener" class="btn btn-ghost mt-6"><Icon name="whatsapp" />Me interesa</a>
+            : <a href={formulario(p.nombre)} class:list={['btn mt-6', p.destacado ? 'btn-primary' : 'btn-ghost']}>Pedir esta</a>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container-site mt-16" aria-labelledby="ejemplos">
+    <h2 id="ejemplos" class="text-3xl font-bold">Páginas que he hecho</h2>
+    <p class="mt-3 text-lg text-muted">Ábrelas en tu celular. Las marcadas como ejemplo son propuestas de diseño para negocios de Morelia.</p>
+    <ul class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {ejemplos.map((e) => (
+        <li>
+          <a href={e.url} target="_blank" rel="noopener" class="card group block !p-0 overflow-hidden">
+            <img src={`/paginas/${e.foto}.jpg`} alt={`Página de ${e.nombre} en celular`} width="430" height="640" loading="lazy" class="aspect-[43/64] w-full object-cover object-top transition group-hover:scale-[1.02]" />
+            <div class="p-3">
+              <p class="font-bold leading-tight">{e.nombre}</p>
+              <p class:list={['mt-1 text-sm', e.real ? 'font-semibold text-leaf' : 'text-muted']}>{e.tipo}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container-site mt-16" aria-labelledby="como">
+    <h2 id="como" class="text-3xl font-bold">Cómo funciona</h2>
+    <ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {pasos.map(([t, d], i) => (
+        <li class="card">
+          <p class="text-3xl font-extrabold text-leaf">{i + 1}</p>
+          <h3 class="mt-2 text-lg font-bold">{t}</h3>
+          <p class="mt-1 text-muted">{d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container-site mt-16" aria-labelledby="dudas">
+    <h2 id="dudas" class="text-3xl font-bold">Preguntas frecuentes</h2>
+    <div class="mt-6 max-w-3xl space-y-3">
+      {preguntas.map(([q, a]) => (
+        <details class="card">
+          <summary class="cursor-pointer text-lg font-bold">{q}</summary>
+          <p class="mt-3 text-muted">{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-site my-16">
+    <div class="card text-center">
+      <h2 class="text-3xl font-bold">¿Platicamos de tu negocio?</h2>
+      <p class="mx-auto mt-3 max-w-xl text-lg text-muted">Escríbeme por WhatsApp. Te contesto yo, Moisés, no un robot.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3"><a href={formulario()} class="btn btn-primary">Pedir mi muestra</a><a href={pedir('página')} target="_blank" rel="noopener" class="btn btn-whatsapp"><Icon name="whatsapp" />WhatsApp</a></div>
+    </div>
+  </section>
+</Base>
